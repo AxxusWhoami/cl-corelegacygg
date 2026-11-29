@@ -528,12 +528,12 @@
     /* ===== Steps (4 cards) ===== */
     .mp-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
       margin: 1.5rem 0 0.5rem;
     }
     .mp-step-card {
-      padding: 1.5rem 1.5rem 1.75rem;
+      padding: 1.25rem 1rem 1.5rem;
       border: 1px solid rgba(212,175,55,0.15);
       border-radius: 12px;
       background: linear-gradient(180deg, rgba(8,20,36,0.7) 0%, rgba(5,13,24,0.5) 100%);
@@ -928,7 +928,7 @@
     @media (max-width: 768px) {
       .mp-panel-body { padding: 1.25rem 1rem 1.5rem; }
       .mp-trust { grid-template-columns: 1fr; }
-      .mp-steps { grid-template-columns: 1fr; }
+      .mp-steps { grid-template-columns: repeat(2, 1fr); }
       .mp-affix-grid { grid-template-columns: 1fr; }
       .mp-dungeons { grid-template-columns: 1fr; }
       .mp-hud-list { grid-template-columns: 1fr; }

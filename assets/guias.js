@@ -11,7 +11,7 @@
       icon: '🖥️'
     },
     'guia-playerbots-ia-wow-wotlk-solitario': {
-      title: 'Guía Definitiva de Playerbots: Cómo Jugar WoW WotLK en Solitario con IA',
+      title: 'Guía Definitiva de Playerbots IA: Reclutamiento, Comandos y Bandas en Solitario',
       icon: '🤖'
     },
     'guia-addon-dungeonclear': {

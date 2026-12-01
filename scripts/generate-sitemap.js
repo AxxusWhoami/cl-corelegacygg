@@ -34,7 +34,6 @@ const pages = [
   { url: '/guias/guia-buscar-playerbots-grupo-banda', file: 'guias/guia-buscar-playerbots-grupo-banda.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-addon-dungeonclear', file: 'guias/guia-addon-dungeonclear.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-aumentar-fps-dxvk-vulkan', file: 'guias/guia-aumentar-fps-dxvk-vulkan.html', priority: '0.7', changefreq: 'monthly' },
-  { url: '/guias/guia-bots-reclutamiento-comandos', file: 'guias/guia-bots-reclutamiento-comandos.html', priority: '0.7', changefreq: 'monthly' },
 ];
 
 let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guía Completa de Bots en CoRe Legacy: Reclutamiento y Comandos | CoRe Legacy</title>
-  <meta name="description" content="Aprende a reclutar playerbots con los reclutadores NPC, invocarlos con .summonbots y dirigirlos con todos los comandos de movimiento, combate, roles y macros en WoW WotLK 3.3.5a." />
-  <meta name="keywords" content="guia bots core legacy, reclutar playerbots, comando summonbots, comandos bots wow, follow stay guard, comandos rol tank heal dps, macros bots wotlk, botfinder core legacy" />
+  <meta name="description" content="Guía completa de playerbots en CoRe Legacy (WoW WotLK 3.3.5a): dónde reclutar bots con los NPC Sumo Sacerdote Arion, Urga Viento Cruel y Gran Gatsby, cómo invocarlos con .summonbots y todos los comandos de movimiento, combate, roles (@tank, @heal, @dps), estrategias co/nc y macros listas para copiar." />
+  <meta name="keywords" content="guia bots core legacy, reclutar playerbots, botfinder, comando summonbots, comandos bots wow wotlk, follow stay guard flee formation, comandos rol @tank @heal @dps, estrategias co nc aoe threat, macros bots wotlk copiar pegar, sumo sacerdote arion, urga viento cruel, gran gatsby dalaran, playerbots wow 3.3.5a" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="CoRe Legacy" />
   <meta name="publisher" content="CoRe Legacy" />
@@ -13,6 +13,10 @@
   <meta name="revisit-after" content="30 days" />
   <meta property="og:title" content="Guía Completa de Bots en CoRe Legacy: Reclutamiento y Comandos | CoRe Legacy" />
   <meta property="og:description" content="Aprende a reclutar playerbots con los reclutadores NPC, invocarlos con .summonbots y dirigirlos con todos los comandos de movimiento, combate, roles y macros en WoW WotLK 3.3.5a." />
+  <meta property="article:section" content="Guías" />
+  <meta property="article:tag" content="playerbots" />
+  <meta property="article:tag" content="comandos" />
+  <meta property="article:tag" content="WoW WotLK 3.3.5a" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://corelegacy.gg/guias/guia-bots-reclutamiento-comandos" />
   <meta property="og:site_name" content="CoRe Legacy" />
@@ -25,6 +29,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Guía Completa de Bots en CoRe Legacy: Reclutamiento y Comandos | CoRe Legacy" />
   <meta name="twitter:description" content="Aprende a reclutar playerbots con los reclutadores NPC, invocarlos con .summonbots y dirigirlos con todos los comandos de movimiento, combate, roles y macros en WoW WotLK 3.3.5a." />
+  <meta name="twitter:image:width" content="1200" />
+  <meta name="twitter:image:height" content="630" />
   <meta name="twitter:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
   <meta name="twitter:image:alt" content="CoRe Legacy — Guía de reclutamiento y comandos de bots" />
   <link rel="canonical" href="https://corelegacy.gg/guias/guia-bots-reclutamiento-comandos" />
@@ -60,7 +66,45 @@
     "inLanguage": "es-ES",
     "author": {"@type":"Organization","name":"CoRe Legacy","url":"https://corelegacy.gg/"},
     "publisher": {"@type":"Organization","name":"CoRe Legacy","url":"https://corelegacy.gg/"},
+    "mainEntityOfPage": "https://corelegacy.gg/guias/guia-bots-reclutamiento-comandos",
+    "image": "https://corelegacy.gg/assets/corelegacy_og-fb_images.png",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-12-01",
+    "keywords": "playerbots, reclutar bots, summonbots, comandos bots, macros, WoW WotLK 3.3.5a",
     "about": "Playerbots recruitment and command guide for World of Warcraft: Wrath of the Lich King 3.3.5a"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Dónde recluto playerbots en CoRe Legacy?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Habla con los reclutadores NPC: Sumo Sacerdote Arion en Ventormenta (Alianza), Urga Viento Cruel en Orgrimmar (Horda) o 'Gran' Gatsby en Dalaran (neutral). Elige el rol (Tanque, Healer o DPS), selecciona el bot de la lista del BotFinder y paga 1 oro por bot."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo invoco a mis bots a mi posición?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Escribe .summonbots en el chat, sin barra (/), y todos los bots de tu grupo se teletransportarán a tu posición."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué mis bots no me siguen cuando escribo /follow?",
+        "acceptedAnswer": {"@type": "Answer", "text": "El comando /follow con barra ejecuta la acción local en tu propio personaje y los bots no la reciben. Debes escribir follow sin barra en el canal de grupo (/p follow), de banda (/r follow) o por susurro (/w NombreDelBot follow)."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo doy una orden solo a los tanques o a los sanadores?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Prefija el comando con @ seguido del rol, la clase o el subgrupo: por ejemplo /r @tank pull, /r @heal drink o /r @dps attack. También funcionan @melee, @ranged y clases como @warrior, @mage o @druid."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué hago si un bot se comporta de forma extraña?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Usa el comando reset (por ejemplo /r reset) para reiniciar la IA del bot. También revisa tus estrategias con co +aoe, co -aoe o co ±threat, ya que cambiarlas puede alterar el comportamiento del bot."}
+      }
+    ]
   }
   </script>
 </head>
@@ -103,6 +147,9 @@
   <main>
     <div class="guia-page-wrap">
       <div class="guia-page-header">
+        <nav aria-label="Migas de pan" style="font-size:0.8rem; color:#8dd6f5; margin-bottom:0.75rem;">
+          <a href="/" style="color:#8dd6f5; text-decoration:none;">Inicio</a> <span style="color:#4a6a80;">/</span> <a href="/comunidad" style="color:#8dd6f5; text-decoration:none;">Comunidad</a> <span style="color:#4a6a80;">/</span> <span style="color:#c0c0c0;">Guía Completa de Bots: Reclutamiento y Comandos</span>
+        </nav>
         <h1 class="guia-page-title">Guía Completa de Bots en CoRe Legacy: Reclutamiento y Comandos</h1>
         <div class="frost-divider mx-auto" style="max-width: 300px;"></div>
         <a href="/comunidad" class="guia-page-back">
@@ -343,6 +390,16 @@
             </table>
           </div>
           <p class="guia-note"><em>Recuerda: las macros se envían por el canal de grupo y de banda a la vez, así funcionan tanto en mazmorras como en bandas sin cambiar nada.</em></p>
+        </section>
+        <section class="guia-section">
+          <h2 class="guia-step-title">Preguntas Frecuentes</h2>
+          <ul class="guia-list">
+            <li><strong>¿Dónde recluto playerbots?</strong><br />En los reclutadores NPC: Sumo Sacerdote Arion (Ventormenta, Alianza), Urga Viento Cruel (Orgrimmar, Horda) o "Gran" Gatsby (Dalaran, neutral). Cuesta 1 oro por bot.</li>
+            <li><strong>¿Cómo invoco a mis bots?</strong><br />Escribe <code>.summonbots</code> en el chat, sin barra, y acudirán a tu posición.</li>
+            <li><strong>¿Por qué mis bots no me siguen con /follow?</strong><br />Porque <code>/follow</code> con barra actúa sobre tu personaje. Escribe <code>follow</code> sin barra en <code>/p</code>, <code>/r</code> o por susurro.</li>
+            <li><strong>¿Cómo doy una orden solo a los tanques o sanadores?</strong><br />Usa el prefijo <code>@</code>: <code>/r @tank pull</code>, <code>/r @heal drink</code> o <code>/r @dps attack</code>.</li>
+            <li><strong>¿Qué hago si un bot se comporta de forma extraña?</strong><br />Usa el comando <code>reset</code> para reiniciar su IA.</li>
+          </ul>
         </section>
         <p class="guia-footer">¡Nos vemos dentro del juego!</p>
       </div>

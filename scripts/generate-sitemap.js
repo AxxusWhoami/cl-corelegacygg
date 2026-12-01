@@ -30,7 +30,6 @@ const pages = [
   { url: '/guias/guia-de-descarga-e-inicio-rapido', file: 'guias/guia-de-descarga-e-inicio-rapido.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/requisitos-de-hardware', file: 'guias/requisitos-de-hardware.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-playerbots-ia-wow-wotlk-solitario', file: 'guias/guia-playerbots-ia-wow-wotlk-solitario.html', priority: '0.7', changefreq: 'monthly' },
-  { url: '/guias/guia-de-cero-a-heroe-playerbots', file: 'guias/guia-de-cero-a-heroe-playerbots.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-buscar-playerbots-grupo-banda', file: 'guias/guia-buscar-playerbots-grupo-banda.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-addon-dungeonclear', file: 'guias/guia-addon-dungeonclear.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/guia-aumentar-fps-dxvk-vulkan', file: 'guias/guia-aumentar-fps-dxvk-vulkan.html', priority: '0.7', changefreq: 'monthly' },

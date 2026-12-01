@@ -29,6 +29,10 @@
     'guia-buscar-playerbots-grupo-banda': {
       title: 'Buscar Playerbots para tu Grupo o Banda',
       icon: '🔍'
+    },
+    'guia-bots-reclutamiento-comandos': {
+      title: 'Guía Completa de Bots: Reclutamiento y Comandos',
+      icon: '📜'
     }
   };
 

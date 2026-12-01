@@ -375,6 +375,57 @@
         </section>
 
         <section class="guia-section">
+          <h2 class="guia-step-title">Ejemplos Prácticos en Banda: Cómo Dirigir a tus Bots en Jefes Clave</h2>
+
+          <h3 class="guia-step-title" style="font-size:1.05rem; margin-top:1.5rem;">Ejemplo 1: Gemelas Val'kyr (Prueba del Cruzado)</h3>
+          <figure style="margin:1.5rem 0; text-align:center;">
+            <img src="/assets/twin-valkyr-custom.png" alt="Gemelas Val'kyr Fjola y Eydis en la Prueba del Cruzado de WoW WotLK" loading="lazy" style="max-width:100%; border-radius:8px; border:1px solid rgba(86,200,240,0.25); box-shadow:0 4px 16px rgba(0,0,0,0.4);" />
+            <figcaption style="margin-top:0.5rem; font-size:0.85rem; color:#c0c0c0;">Gemelas Val'kyr — Prueba del Cruzado</figcaption>
+          </figure>
+          <p>En este combate la clave es mantener a la banda agrupada, controlar el cambio de foco en los escudos y evitar que los bots rompan la formación persiguiendo orbes.</p>
+          <p><strong>Posicionamiento inicial (antes del pull):</strong> Colócate cerca de uno de los portales de esencia (Luz u Oscuridad) y agrupa a todos los bots contigo:</p>
+          <pre class="guia-code-block"><code>/r formation near
+/r follow</code></pre>
+          <p>Cuando estén a tu lado, fija a los sanadores y DPS a distancia en esa posición segura:</p>
+          <pre class="guia-code-block"><code>/r @ranged stay
+/r @heal stay</code></pre>
+          <p><strong>Apertura controlada:</strong> Selecciona a una de las gemelas (por ejemplo, Fjola Penívea) y ordena a los tanques abrir el combate:</p>
+          <pre class="guia-code-block"><code>/r @tank pull</code></pre>
+          <p>Una vez asegurada la amenaza, centra el daño:</p>
+          <pre class="guia-code-block"><code>/r @dps attack</code></pre>
+          <p><strong>Cambio de foco en Escudo de Luz / Oscuridad:</strong> En cuanto una de las gemelas active su escudo y empiece a canalizar la cura, selecciónala al instante y fuerza el cambio de objetivo de toda la banda:</p>
+          <pre class="guia-code-block"><code>/r @dps attack</code></pre>
+          <p class="guia-note"><em>Si el daño en área está distrayendo a tus DPS o generando amenaza extra, desactívalo con <code>/r co -aoe</code> durante la fase de escudo.</em></p>
+          <p><strong>Vórtice (Luz / Oscuridad):</strong> Si necesitas mover a toda la banda de golpe hacia el portal contrario para cambiar de esencia, rompe el anclaje con:</p>
+          <pre class="guia-code-block"><code>/r follow</code></pre>
+          <p>Cruza hasta el portal, toma la esencia y vuelve a clavar a los rangos con <code>/r @ranged stay</code>.</p>
+
+          <h3 class="guia-step-title" style="font-size:1.05rem; margin-top:2rem;">Ejemplo 2: Bloques de Hielo en Sindragosa (Ciudadela de la Corona de Hielo)</h3>
+          <figure style="margin:1.5rem 0; text-align:center;">
+            <img src="/assets/Sindragosa.webp" alt="Sindragosa, la Reina Escarcha, en la Ciudadela de la Corona de Hielo de WoW WotLK" loading="lazy" style="max-width:100%; border-radius:8px; border:1px solid rgba(86,200,240,0.25); box-shadow:0 4px 16px rgba(0,0,0,0.4);" />
+            <figcaption style="margin-top:0.5rem; font-size:0.85rem; color:#c0c0c0;">Sindragosa — Ciudadela de la Corona de Hielo</figcaption>
+          </figure>
+          <p>El mayor peligro en Sindragosa con bots es que se queden expuestos durante las Bombas de Escarcha en fase aérea o que rompan las Tumbas de Hielo demasiado pronto (o demasiado tarde) en fase 3.</p>
+          <p><strong>Fase 1 — Frío Virulento (alejarte del jefe):</strong> Cuando Sindragosa atraiga a toda la banda hacia ella y empiece a castear Frío virulento, usa inmediatamente tu macro de huida o movimiento para sacar a los bots del área letal:</p>
+          <pre class="guia-code-block"><code>/r flee</code></pre>
+          <p>En cuanto explote el área, reagrupa y retoma el combate:</p>
+          <pre class="guia-code-block"><code>/r follow
+/r @dps attack</code></pre>
+          <p><strong>Fase 2 (Aérea) — Esconderse tras las Tumbas de Hielo:</strong> Cuando los jugadores marcados se conviertan en bloques de hielo, colócate tú mismo detrás de una Tumba de Hielo (rompiendo la línea de visión con el centro de la sala) y llama a toda la banda hacia tu posición:</p>
+          <pre class="guia-code-block"><code>/r follow</code></pre>
+          <p>En cuanto los bots estén pegados a ti detrás del bloque, clávalos en el sitio para que no salgan a recibir las Bombas de Escarcha:</p>
+          <pre class="guia-code-block"><code>/r stay</code></pre>
+          <p class="guia-note"><em>Muy importante: desactiva el daño en área con <code>/r co -aoe</code> para que tus bots no destruyan la tumba antes de que caiga la cuarta bomba.</em></p>
+          <p><strong>Romper las Tumbas de Hielo al terminar la fase aérea:</strong> Cuando caiga la última Bomba de Escarcha, selecciona la Tumba de Hielo y ordena liberarla rápido:</p>
+          <pre class="guia-code-block"><code>/r @dps attack</code></pre>
+          <p>Una vez rota y con Sindragosa de vuelta en tierra, reactiva el movimiento normal con <code>/r follow</code> y <code>/r @tank pull</code>.</p>
+          <p><strong>Fase 3 (menos del 35% de vida) — Limpiar acumulaciones de Sacudida mística:</strong> En la fase final, cuando aparezca una Tumba de Hielo cerca de la banda, colócate detrás de ella para limpiar tus marcas y las de tus healers usando:</p>
+          <pre class="guia-code-block"><code>/r @heal follow
+/r @ranged follow</code></pre>
+          <p>Cuando las acumulaciones se reinicien, vuelve a abrir DPS sobre el bloque con <code>/r @dps attack</code> y después de nuevo sobre Sindragosa.</p>
+        </section>
+
+        <section class="guia-section">
           <h2 class="guia-step-title">Macros de Supervivencia PvE con Bots (Copiar y Pegar)</h2>
           <p>Crea estas macros en el menú del juego (<code>/m</code>) y colócalas en tu barra de acción para reaccionar en décimas de segundo:</p>
 

@@ -609,10 +609,14 @@
     .tbc-intro-text { flex: 1; min-width: 0; }
     .tbc-intro-img {
       flex-shrink: 0;
-      width: 220px;
+      width: 230px;
       align-self: center;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
     }
+    .tbc-intro-location { margin-top: 0; }
     .tbc-intro-img-thumb {
       border-radius: 12px;
       overflow: hidden;
@@ -960,12 +964,26 @@
                 </ul>
               </div>
               <div class="tbc-intro-img">
-                <div class="tbc-intro-img-thumb" id="vaelenThumb" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo">
-                  <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Dalaran">
+                  <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo en Dalaran, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
                 </div>
                 <div class="tbc-intro-location">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                   Dalaran
+                </div>
+                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_stomwind.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Ventormenta">
+                  <img src="/assets/archimago_morfeo_stomwind.png" alt="Archimago Morfeo en Ventormenta, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                </div>
+                <div class="tbc-intro-location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Ventormenta
+                </div>
+                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_ogrimmar.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Orgrimmar">
+                  <img src="/assets/archimago_morfeo_ogrimmar.png" alt="Archimago Morfeo en Orgrimmar, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                </div>
+                <div class="tbc-intro-location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Orgrimmar
                 </div>
               </div>
             </div>
@@ -1482,7 +1500,7 @@
   <div class="tbc-img-modal" id="vaelenModal" role="dialog" aria-modal="true" aria-label="Imagen ampliada del Archimago Morfeo">
     <button class="tbc-img-modal-close" type="button" aria-label="Cerrar">&times;</button>
     <div class="tbc-img-modal-inner">
-      <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo — vista ampliada" />
+      <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo — vista ampliada" id="vaelenModalImg" />
     </div>
   </div>
 
@@ -1623,12 +1641,19 @@
   <script>
   (function () {
     'use strict';
-    var thumb = document.getElementById('vaelenThumb');
+    var thumbs = document.querySelectorAll('.tbc-intro-img-thumb');
     var modal = document.getElementById('vaelenModal');
-    if (!thumb || !modal) return;
+    if (!thumbs.length || !modal) return;
+    var modalImg = modal.querySelector('#vaelenModalImg');
     var closeBtn = modal.querySelector('.tbc-img-modal-close');
 
-    function open() {
+    function open(thumb) {
+      var full = thumb.getAttribute('data-full');
+      var img = thumb.querySelector('img');
+      if (modalImg && full) {
+        modalImg.src = full;
+        modalImg.alt = (img ? img.alt : 'Archimago Morfeo') + ' — vista ampliada';
+      }
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1637,10 +1662,14 @@
       document.body.style.overflow = '';
     }
 
-    thumb.addEventListener('click', open);
-    thumb.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
+    for (var i = 0; i < thumbs.length; i++) {
+      (function (thumb) {
+        thumb.addEventListener('click', function () { open(thumb); });
+        thumb.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(thumb); }
+        });
+      })(thumbs[i]);
+    }
 
     if (closeBtn) closeBtn.addEventListener('click', close);
     modal.addEventListener('click', function (e) {

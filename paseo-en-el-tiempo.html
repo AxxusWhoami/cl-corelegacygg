@@ -616,7 +616,13 @@
       align-items: center;
       gap: 1.25rem;
     }
-    .tbc-intro-location { margin-top: 0; }
+    .tbc-intro-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tbc-intro-figure .tbc-intro-location { margin-top: 0; }
     .tbc-intro-img-thumb {
       border-radius: 12px;
       overflow: hidden;
@@ -964,26 +970,32 @@
                 </ul>
               </div>
               <div class="tbc-intro-img">
-                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Dalaran">
-                  <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo en Dalaran, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                <div class="tbc-intro-figure">
+                  <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Dalaran">
+                    <img src="/assets/archimago_morfeo.png" alt="Archimago Morfeo en Dalaran, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                  </div>
+                  <div class="tbc-intro-location">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Dalaran
+                  </div>
                 </div>
-                <div class="tbc-intro-location">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  Dalaran
+                <div class="tbc-intro-figure">
+                  <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_stomwind.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Ventormenta">
+                    <img src="/assets/archimago_morfeo_stomwind.png" alt="Archimago Morfeo en Ventormenta, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                  </div>
+                  <div class="tbc-intro-location">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Ventormenta
+                  </div>
                 </div>
-                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_stomwind.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Ventormenta">
-                  <img src="/assets/archimago_morfeo_stomwind.png" alt="Archimago Morfeo en Ventormenta, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
-                </div>
-                <div class="tbc-intro-location">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  Ventormenta
-                </div>
-                <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_ogrimmar.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Orgrimmar">
-                  <img src="/assets/archimago_morfeo_ogrimmar.png" alt="Archimago Morfeo en Orgrimmar, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
-                </div>
-                <div class="tbc-intro-location">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  Orgrimmar
+                <div class="tbc-intro-figure">
+                  <div class="tbc-intro-img-thumb" data-full="/assets/archimago_morfeo_ogrimmar.png" role="button" tabindex="0" aria-label="Ampliar imagen del Archimago Morfeo en Orgrimmar">
+                    <img src="/assets/archimago_morfeo_ogrimmar.png" alt="Archimago Morfeo en Orgrimmar, NPC que gestiona el Paseo en el Tiempo" loading="lazy" />
+                  </div>
+                  <div class="tbc-intro-location">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Orgrimmar
+                  </div>
                 </div>
               </div>
             </div>

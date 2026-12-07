@@ -296,9 +296,27 @@
       width: 84px;
       height: 84px;
       object-fit: cover;
-      border: 1px solid rgba(77,189,232,0.35);
-      border-radius: 10px;
-      box-shadow: 0 0 18px rgba(77,189,232,0.3);
+      border-radius: 8px;
+      border: 2px solid rgba(10,25,45,0.9);
+      outline: 1px solid rgba(141,214,245,0.45);
+      outline-offset: 1px;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.25),
+        inset 0 -10px 14px -6px rgba(0,0,0,0.55),
+        inset 0 8px 10px -6px rgba(255,255,255,0.18),
+        0 3px 8px rgba(0,0,0,0.55),
+        0 0 18px rgba(77,189,232,0.3);
+    }
+    a.dc-mount-link { position: relative; display: inline-block; border-radius: 8px; }
+    a.dc-mount-link::before {
+      content: ''; position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+      background: linear-gradient(160deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 28%, rgba(0,0,0,0.12) 62%, rgba(0,0,0,0.32) 100%);
+      mix-blend-mode: soft-light;
+    }
+    a.dc-mount-link::after {
+      content: ''; position: absolute; left: 1px; right: 1px; top: 1px; height: 46%;
+      border-radius: 7px 7px 55% 55% / 7px 7px 14px 14px; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
     }
     .dc-mount-slot {
       position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%);
@@ -326,8 +344,8 @@
     }
     .dc-mount-body h3 a.dc-mount-link { color: inherit; text-decoration: none; transition: color 0.25s ease, text-shadow 0.25s ease; }
     .dc-mount-body h3 a.dc-mount-link:hover { text-decoration: underline; color: #d4f0ff; text-shadow: 0 0 12px rgba(77,189,232,0.5); }
-    a.dc-mount-link img { transition: box-shadow 0.3s ease, transform 0.3s ease; }
-    a.dc-mount-link:hover img { box-shadow: 0 0 30px rgba(138,150,255,0.7); transform: scale(1.06); }
+    a.dc-mount-link img { transition: box-shadow 0.3s ease, transform 0.3s ease, filter 0.3s ease; }
+    a.dc-mount-link:hover img { box-shadow: 0 0 30px rgba(138,150,255,0.7), inset 0 0 0 1px rgba(255,255,255,0.35); transform: scale(1.06); filter: brightness(1.08); }
     @media (max-width: 900px) {
       .dc-mount-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
     }

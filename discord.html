@@ -866,11 +866,52 @@
 
     var boltLayer = document.getElementById('dcLightning');
     if (boltLayer) {
+      var audioCtx = null;
+      function unlockAudio() {
+        if (!audioCtx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        document.removeEventListener('pointerdown', unlockAudio);
+        document.removeEventListener('keydown', unlockAudio);
+      }
+      document.addEventListener('pointerdown', unlockAudio);
+      document.addEventListener('keydown', unlockAudio);
+
+      function playThunder() {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        var duration = 2.6;
+        var sampleRate = audioCtx.sampleRate;
+        var buffer = audioCtx.createBuffer(1, sampleRate * duration, sampleRate);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < data.length; i++) {
+          var t = i / sampleRate;
+          var decay = Math.exp(-3.2 * t);
+          data[i] = (Math.random() * 2 - 1) * decay;
+        }
+        var noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        var lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(220, audioCtx.currentTime);
+        lp.frequency.exponentialRampToValueAtTime(70, audioCtx.currentTime + duration);
+        var swell = audioCtx.createGain();
+        swell.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        swell.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 0.12);
+        swell.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        noise.connect(lp);
+        lp.connect(swell);
+        swell.connect(audioCtx.destination);
+        noise.start();
+      }
+
       function scheduleBolt() {
         setTimeout(function () {
           boltLayer.classList.remove('flash');
           void boltLayer.offsetWidth;
           boltLayer.classList.add('flash');
+          playThunder();
           scheduleBolt();
         }, 20000 + Math.random() * 20000);
       }

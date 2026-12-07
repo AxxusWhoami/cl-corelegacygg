@@ -154,6 +154,67 @@
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(to bottom, rgba(0,10,25,0.5) 0%, rgba(0,5,15,0.3) 40%, rgba(5,13,24,0.98) 100%);
     }
+    .dc-snow {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      overflow: hidden;
+    }
+    .dc-snowflake {
+      position: absolute; top: -4vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(212,240,255,0.6) 55%, transparent 75%);
+      animation: dc-snowfall linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes dc-snowfall {
+      0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.9; }
+      92% { opacity: 0.7; }
+      100% { transform: translate3d(var(--drift, 24px), 104vh, 0) rotate(260deg); opacity: 0; }
+    }
+    .dc-lightning {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 0%, rgba(190,225,255,0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 45% at 85% 5%, rgba(170,210,255,0.75) 0%, transparent 65%),
+        rgba(200,230,255,0.22);
+      opacity: 0;
+    }
+    .dc-lightning.flash {
+      animation: dc-flash 0.9s ease-out;
+    }
+    @keyframes dc-flash {
+      0% { opacity: 0; }
+      6% { opacity: 1; }
+      14% { opacity: 0.15; }
+      24% { opacity: 0.85; }
+      40% { opacity: 0.05; }
+      52% { opacity: 0.5; }
+      70% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .dc-hero-logo {
+      margin: 0 auto 1.75rem auto;
+      width: 244px; height: 244px;
+      max-width: 56vw; max-height: 56vw;
+      object-fit: contain;
+      cursor: pointer;
+      filter: drop-shadow(0 0 30px rgba(88,101,242,0.6));
+      transition: transform 0.45s cubic-bezier(0.22,0.9,0.32,1.2), filter 0.45s ease;
+      animation: dc-logo-float 5.5s ease-in-out infinite;
+    }
+    .dc-hero-logo:hover {
+      transform: scale(1.14) rotate(-1.5deg);
+      filter: drop-shadow(0 0 52px rgba(138,150,255,0.95)) drop-shadow(0 0 90px rgba(88,101,242,0.6));
+    }
+    @keyframes dc-logo-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    .dc-hero-logo:hover { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .dc-snowflake, .dc-lightning, .dc-hero-logo { animation: none; }
+      .dc-hero-logo { transition: none; }
+    }
     .dc-content-wrap {
       background: linear-gradient(180deg, #050d18 0%, #081420 50%, #050d18 100%);
     }
@@ -400,9 +461,10 @@
     <!-- Hero -->
     <section class="dc-hero pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div class="dc-hero-overlay"></div>
-      <div class="relative max-w-4xl mx-auto text-center">
-        <img src="/assets/logo_discord_512.png" alt="Logotipo de Discord — Integración oficial con CoRe Legacy" width="220" height="220"
-             style="margin:0 auto 1.75rem auto; width:220px; height:220px; max-width:52vw; max-height:52vw; object-fit:contain; filter:drop-shadow(0 0 30px rgba(88,101,242,0.6));" />
+      <div class="dc-snow" id="dcSnow" aria-hidden="true"></div>
+      <div class="dc-lightning" id="dcLightning" aria-hidden="true"></div>
+      <div class="relative max-w-4xl mx-auto text-center" style="position:relative; z-index:3;">
+        <img src="/assets/logo_discord_512.png" class="dc-hero-logo" alt="Logotipo de Discord — Integración oficial con CoRe Legacy" width="244" height="244" />
         <!--          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           Integración Oficial · CoRe Legacy × Discord
         -->
@@ -781,6 +843,39 @@
     }
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
+
+    var snowLayer = document.getElementById('dcSnow');
+    if (snowLayer) {
+      var flakeCount = window.innerWidth < 640 ? 34 : 62;
+      var frag = document.createDocumentFragment();
+      for (var f = 0; f < flakeCount; f++) {
+        var flake = document.createElement('span');
+        var size = 2 + Math.random() * 6;
+        flake.className = 'dc-snowflake';
+        flake.style.left = (Math.random() * 100) + '%';
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+        flake.style.setProperty('--drift', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
+        flake.style.animationDuration = (7 + Math.random() * 11).toFixed(2) + 's';
+        flake.style.animationDelay = (-Math.random() * 18).toFixed(2) + 's';
+        frag.appendChild(flake);
+      }
+      snowLayer.appendChild(frag);
+    }
+
+    var boltLayer = document.getElementById('dcLightning');
+    if (boltLayer) {
+      function scheduleBolt() {
+        setTimeout(function () {
+          boltLayer.classList.remove('flash');
+          void boltLayer.offsetWidth;
+          boltLayer.classList.add('flash');
+          scheduleBolt();
+        }, 5200 + Math.random() * 7500);
+      }
+      scheduleBolt();
+    }
   })();
   </script>
 </body>

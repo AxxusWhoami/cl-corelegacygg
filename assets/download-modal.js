@@ -120,7 +120,7 @@
     + '<h3 style="font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif; font-size:1rem; font-weight:700;'
     + ' color:#7dd8f8; margin:0 0 0.35rem; letter-spacing:0.02em; text-shadow:0 0 8px rgba(77,189,232,0.2);">Cliente HD</h3>'
     + '<p style="font-family:\'Cinzel\',Georgia,serif; font-size:0.8rem; line-height:1.6; color:#b8d4e8;'
-    + ' margin:0 0 1.25rem; flex:1;">Texturas HD, agua moderna, iluminaci\u00f3n avanzada y m\u00e1s FPS.</p>'
+    + ' margin:0 0 1.25rem; flex:1;">Modelos y Texturas HD, agua moderna, iluminaci\u00f3n avanzada, reflejos y m\u00e1s FPS.</p>'
     + '<a href="' + HD_PAGE + '" data-dl="hd"'
     + ' style="display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;'
     + ' padding:0.65rem 1.5rem; font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif;'

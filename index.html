@@ -1649,6 +1649,7 @@
       <div class="realm-status-row"><span>Reino</span><strong id="rs-status" style="color:#4ade80;">&hellip;</strong></div>
       <div class="realm-status-row"><span>Jugadores</span><strong id="rs-players">&hellip;</strong></div>
       <div class="realm-status-row"><span>Latencia media</span><strong id="rs-latency">&hellip;</strong></div>
+      <div class="realm-status-row"><span>Disponibilidad 7 días</span><strong id="rs-availability">&hellip;</strong></div>
       <div class="realm-status-updated" id="rs-updated">Actualizando&hellip;</div>
     </div>
 
@@ -1686,6 +1687,7 @@
         <div class="realm-status-row"><span>Reino</span><strong id="rs-status-m" style="color:#4ade80;">&hellip;</strong></div>
         <div class="realm-status-row"><span>Jugadores</span><strong id="rs-players-m">&hellip;</strong></div>
         <div class="realm-status-row"><span>Latencia media</span><strong id="rs-latency-m">&hellip;</strong></div>
+        <div class="realm-status-row"><span>Disponibilidad 7 días</span><strong id="rs-availability-m">&hellip;</strong></div>
         <div class="realm-status-updated" id="rs-updated-m">Actualizando&hellip;</div>
       </div>
       <p style="font-family:'Cinzel',Georgia,serif; font-size:clamp(0.78rem,1.6vw,0.95rem); color:#8dd6f5; letter-spacing:0.08em; max-width:640px; margin:0 auto; line-height:1.6; text-shadow:0 0 10px rgba(86,200,240,0.4);">
@@ -2782,8 +2784,6 @@
       }
       function render(status, players, latency, updated) {
         var online = Number(status) === 1;
-        var ids = { 'rs-status': null, 'rs-players': null, 'rs-latency': null, 'rs-updated': null,
-                    'rs-status-m': null, 'rs-players-m': null, 'rs-latency-m': null, 'rs-updated-m': null };
         [['rs-status', online ? 'En l\u00ednea' : 'Desconectado', online ? '#4ade80' : '#f87171'],
          ['rs-status-m', online ? 'En l\u00ednea' : 'Desconectado', online ? '#4ade80' : '#f87171'],
          ['rs-players', players], ['rs-players-m', players],
@@ -2795,11 +2795,28 @@
           if (pair[2]) el.style.color = pair[2];
         });
       }
+      function renderAvailability(pct) {
+        var value = typeof pct === 'number' && isFinite(pct) && pct >= 0 && pct <= 100 ? pct.toFixed(2) + '%' : 'N/D';
+        ['rs-availability', 'rs-availability-m'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = value;
+          el.style.color = value === 'N/D' ? '#8a9098' : (pct >= 99 ? '#4ade80' : '#f0c850');
+        });
+      }
+      fetch('/status.php')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) {
+          var availability = json && json.data && json.data.availability_7d;
+          renderAvailability(availability && typeof availability.pct === 'number' ? availability.pct : null);
+        })
+        .catch(function () { renderAvailability(null); });
       fetch('/api/online-history.php')
         .then(function (r) { return r.json(); })
         .then(function (json) {
           if (!json || !json.ok || !json.data) {
             render(0, 'N/D', 'N/D', 'Sin datos');
+            renderAvailability(null);
             return;
           }
           render(json.data.server_status !== undefined ? json.data.server_status : 1,
@@ -2807,7 +2824,10 @@
                  json.data.latency_ms != null ? json.data.latency_ms + ' ms' : 'N/D',
                  fmtTime(json.data.updated_at));
         })
-        .catch(function () { render(0, 'N/D', 'N/D', 'Sin datos'); });
+        .catch(function () {
+          render(0, 'N/D', 'N/D', 'Sin datos');
+          renderAvailability(null);
+        });
     })();
 
     // ===== Animate rate bars on scroll =====

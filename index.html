@@ -2803,7 +2803,7 @@
             return;
           }
           render(json.data.server_status !== undefined ? json.data.server_status : 1,
-                 json.data.players_online,
+                 json.data.display_players_online !== undefined ? json.data.display_players_online : json.data.players_online,
                  json.data.latency_ms != null ? json.data.latency_ms + ' ms' : 'N/D',
                  fmtTime(json.data.updated_at));
         })

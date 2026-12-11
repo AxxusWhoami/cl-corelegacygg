@@ -13,6 +13,7 @@ const pages = [
   { url: '/', file: 'index.html', priority: '1.0', changefreq: 'daily' },
   { url: '/noticias', file: 'noticias.html', priority: '0.9', changefreq: 'daily' },
   { url: '/comunidad', file: 'comunidad.html', priority: '0.9', changefreq: 'weekly' },
+  { url: '/arenas', file: 'arenas.html', priority: '0.8', changefreq: 'daily' },
   { url: '/info-changelog', file: 'info-changelog.html', priority: '0.8', changefreq: 'weekly' },
   { url: '/calculadora', file: 'calculadora.html', priority: '0.8', changefreq: 'weekly' },
   { url: '/tops', file: 'tops.html', priority: '0.6', changefreq: 'monthly' },

@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estadísticas de Arena y PvP — Rankings WotLK 3.3.5a | CoRe Legacy</title>
+  <meta name="description" content="Rankings de Arena 2v2, 3v3 y 5v5 de CoRe Legacy en tiempo real. Consulta los ratings de los mejores equipos PvP de WotLK 3.3.5a y prepárate para el Gladiador." />
+  <meta name="keywords" content="arena wotlk, rankings arena wotlk, pvp wotlk 3.3.5a, arena 2v2, arena 3v3, arena 5v5, rating arena wow, gladiador wotlk, teams arena core legacy, estadisticas pvp" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="CoRe Legacy" />
+  <meta name="publisher" content="CoRe Legacy" />
+  <meta name="language" content="es-ES" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="theme-color" content="#050d18" />
+  <link rel="canonical" href="https://corelegacy.gg/arenas" />
+  <link rel="alternate" hreflang="es-ES" href="https://corelegacy.gg/arenas" />
+  <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/arenas" />
+  <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/arenas" />
+
+  <meta property="og:title" content="Estadísticas de Arena y PvP — Rankings WotLK 3.3.5a | CoRe Legacy" />
+  <meta property="og:description" content="Rankings de Arena 2v2, 3v3 y 5v5 de CoRe Legacy en tiempo real. Consulta los ratings de los mejores equipos PvP de WotLK 3.3.5a." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://corelegacy.gg/arenas" />
+  <meta property="og:site_name" content="CoRe Legacy" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_419" />
+  <meta property="og:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
+  <meta property="og:image:alt" content="Rankings de Arena PvP de CoRe Legacy" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Estadísticas de Arena y PvP — Rankings WotLK 3.3.5a | CoRe Legacy" />
+  <meta name="twitter:description" content="Rankings de Arena 2v2, 3v3 y 5v5 de CoRe Legacy en tiempo real. Consulta los ratings de los mejores equipos PvP de WotLK 3.3.5a." />
+  <meta name="twitter:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
+
+  <link rel="preload" as="image" href="/assets/logotipo_corelegacy.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://accounts.corelegacy.gg" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-29RVG4TWST"></script>
+  <script defer>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-29RVG4TWST');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Estadísticas de Arena y PvP — CoRe Legacy",
+    "description": "Rankings de Arena 2v2, 3v3 y 5v5 en tiempo real del servidor de WoW WotLK 3.3.5a CoRe Legacy.",
+    "url": "https://corelegacy.gg/arenas",
+    "inLanguage": "es-ES",
+    "isPartOf": { "@type": "WebSite", "name": "CoRe Legacy", "url": "https://corelegacy.gg/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://corelegacy.gg/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Arena y PvP",
+        "item": "https://corelegacy.gg/arenas"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cada cuánto se actualizan las estadísticas de arena?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La clasificación se actualiza automáticamente cada hora, por lo que los ratings y las victorias que ves son siempre recientes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué rating necesito para ser Gladiador en WotLK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En la expansión Wrath of the Lich King el título de Gladiador se otorga a los equipos que terminan la temporada entre el 0,5% superior de rating de su bracket, normalmente por encima de los 2500 puntos de rating."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué diferencia hay entre los brackets 2v2, 3v3 y 5v5?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cada bracket es una modalidad independiente con su propio rating y clasificación. El 3v3 es el formato más popular por su equilibrio entre composición de equipo y velocidad de partida."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo creo un equipo de arena en WotLK 3.3.5a?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Habla con un NPC de organizador de arena en Dalaran o Rasganorte, crea el equipo con tu grupo, registra a los miembros y espera a que el servidor registre el equipo antes de jugar partidas clasificatorias."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="CoRe Legacy" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preload" href="/assets/tailwind.css" as="style" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/core.css" />
+  <style>
+    .nav-link {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ice-200);
+      padding: 0.6rem 1.2rem;
+      position: relative;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      color: var(--frost);
+      text-shadow: 0 0 12px var(--ice-300);
+      text-decoration: underline;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ice-300), transparent);
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 80%;
+      left: 10%;
+    }
+    .nav-link.active {
+      color: var(--frost);
+      text-shadow: 0 0 12px var(--ice-300);
+    }
+    .nav-link.active::after {
+      width: 80%;
+      left: 10%;
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      background: linear-gradient(180deg, #ffffff 0%, #a8e4ff 40%, #1a9fd4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px #56c8f055;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== Arena Stats panel (frost) ===== */
+    .arena-panel {
+      position: relative;
+      border: 1px solid #4bbde844;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(8,18,30,0.92) 0%, rgba(4,10,20,0.96) 100%);
+      box-shadow: 0 0 25px rgba(77,189,232,0.1), 0 12px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(77,189,232,0.03);
+    }
+    .arena-panel::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(77,189,232,0.3) 0%, rgba(26,159,212,0.1) 50%, rgba(13,110,168,0.25) 100%);
+      z-index: -1; opacity: 0.5; pointer-events: none;
+    }
+    .arena-panel-header {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(180deg, rgba(77,189,232,0.15) 0%, rgba(4,10,20,0.3) 100%);
+      border-bottom: 1px solid #4bbde833;
+    }
+    .arena-panel-title {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 1rem; color: var(--ice-100);
+      letter-spacing: 0.06em; text-shadow: 0 0 10px rgba(77,189,232,0.3);
+    }
+    .arena-panel-body {
+      padding: 1.5rem 1.5rem 2rem;
+    }
+    .arena-intro {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.9rem; line-height: 1.8; color: #a8c8d8;
+      margin-bottom: 1.5rem; text-align: center;
+    }
+    .arena-tabs {
+      display: flex; gap: 0.5rem; margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .arena-tab {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid #4bbde833;
+      border-radius: 8px;
+      background: rgba(8,22,36,0.5);
+      color: #6a8a98;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .arena-tab:hover {
+      border-color: #4bbde866;
+      color: #8dd6f5;
+      box-shadow: 0 0 12px rgba(77,189,232,0.1);
+    }
+    .arena-tab.active {
+      border-color: #4bbde8;
+      color: #d4f0ff;
+      background: linear-gradient(180deg, rgba(77,189,232,0.15) 0%, rgba(13,110,168,0.08) 100%);
+      box-shadow: 0 0 16px rgba(77,189,232,0.2), inset 0 0 8px rgba(77,189,232,0.05);
+    }
+    .arena-table-wrap {
+      max-height: 560px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #1a3a5a44;
+      scrollbar-width: thin;
+      scrollbar-color: #4bbde855 transparent;
+    }
+    .arena-table-wrap::-webkit-scrollbar { width: 8px; }
+    .arena-table-wrap::-webkit-scrollbar-track { background: transparent; }
+    .arena-table-wrap::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4bbde855, #1a3a5a33);
+      border-radius: 4px;
+    }
+    .arena-table-wrap::-webkit-scrollbar-thumb:hover { background: #4bbde888; }
+    .arena-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.82rem;
+    }
+    .arena-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #071b2c;
+      color: #8dd6f5;
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.75rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid #4bbde888;
+      box-shadow: 0 4px 8px rgba(2,10,20,0.85);
+      white-space: nowrap;
+    }
+    .arena-table thead th.center { text-align: center; }
+    .arena-table tbody tr {
+      border-bottom: 1px solid #1a3a5a22;
+      transition: background 0.2s ease;
+    }
+    .arena-table tbody tr:hover {
+      background: rgba(77,189,232,0.05);
+    }
+    .arena-table tbody td {
+      padding: 0.65rem 0.85rem;
+      color: #b8d4e8;
+      vertical-align: middle;
+    }
+    .arena-table tbody td.center { text-align: center; }
+    .arena-rank {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.8rem; height: 1.8rem; border-radius: 50%;
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 800; font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .arena-rank-1 { background: linear-gradient(135deg, rgba(240,200,80,0.25), rgba(180,120,30,0.1)); border: 1px solid #f0c850; color: #f0c850; box-shadow: 0 0 10px rgba(240,200,80,0.3); }
+    .arena-rank-2 { background: linear-gradient(135deg, rgba(192,192,192,0.2), rgba(128,128,128,0.1)); border: 1px solid #c0c0c0; color: #d0d0d0; }
+    .arena-rank-3 { background: linear-gradient(135deg, rgba(205,127,50,0.2), rgba(140,80,30,0.1)); border: 1px solid #cd7f32; color: #cd7f32; }
+    .arena-rank-default { background: rgba(77,189,232,0.08); border: 1px solid #4bbde833; color: #6a8a98; }
+    .arena-team-name {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; color: #d4f0ff;
+      font-size: 0.85rem; letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .arena-rating {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 800; font-size: 0.95rem;
+      color: #8dd6f5;
+      text-shadow: 0 0 8px rgba(77,189,232,0.3);
+    }
+    .arena-members {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+    }
+    .arena-member {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(8,22,36,0.4);
+      border: 1px solid #1a3a5a33;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      transition: border-color 0.2s ease;
+    }
+    .arena-member:hover {
+      border-color: #4bbde866;
+    }
+    .arena-member-name { font-weight: 600; }
+    .arena-member-rating {
+      color: #6a8a98; font-size: 0.7rem;
+    }
+    .arena-winrate {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.78rem;
+    }
+    .arena-winrate-bar {
+      width: 60px; height: 5px; border-radius: 3px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .arena-winrate-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.6s ease;
+    }
+    .arena-empty {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.82rem;
+      color: #6a8a98;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .arena-loading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.82rem;
+      color: #6a8a98;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 3rem 1rem;
+      animation: achPulse 1.5s ease-in-out infinite;
+    }
+    .arena-error {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.82rem;
+      color: #a05050;
+      text-align: center;
+      padding: 2rem 1rem;
+      letter-spacing: 0.05em;
+    }
+    .arena-refresh-note {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.7rem;
+      color: #4a6580;
+      letter-spacing: 0.05em;
+      text-align: right;
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    /* ===== SEO article sections ===== */
+    .seo-section {
+      position: relative;
+      border: 1px solid #4bbde844;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(8,18,30,0.92) 0%, rgba(4,10,20,0.96) 100%);
+      box-shadow: 0 0 25px rgba(77,189,232,0.1), 0 12px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(77,189,232,0.03);
+      margin-top: 2.5rem;
+    }
+    .seo-section-body { padding: 2rem 2rem 2.25rem; }
+    .seo-section h2 {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 1.25rem; color: var(--ice-100);
+      letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(77,189,232,0.3);
+      margin-bottom: 1.1rem;
+    }
+    .seo-section h3 {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 1rem; color: #8dd6f5;
+      letter-spacing: 0.04em; margin: 1.5rem 0 0.6rem;
+    }
+    .seo-section p {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.9rem; line-height: 1.85; color: #b8d4e8;
+      margin-bottom: 1rem;
+    }
+    .seo-section ul {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem; line-height: 1.8; color: #b8d4e8;
+      list-style: none; padding: 0; margin: 0 0 1rem;
+    }
+    .seo-section ul li {
+      margin-bottom: 0.55rem; padding-left: 1.4rem; position: relative;
+    }
+    .seo-section ul li::before {
+      content: '\25C6'; position: absolute; left: 0; color: #4bbde8; font-size: 0.7rem; top: 0.35em;
+    }
+    .seo-section strong { color: #d4f0ff; }
+    .faq-item { border-bottom: 1px solid #1a3a5a33; padding: 1rem 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 0.95rem; color: #d4f0ff;
+      margin-bottom: 0.5rem; letter-spacing: 0.03em;
+    }
+    .faq-a {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.86rem; line-height: 1.8; color: #a8c8d8; margin: 0;
+    }
+
+    .arena-cta {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      margin-top: 2.5rem;
+      border: 1px solid #4bbde844;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(77,189,232,0.08) 0%, rgba(4,10,20,0.96) 100%);
+    }
+    .arena-cta h2 {
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-weight: 700; font-size: 1.2rem; color: var(--ice-100);
+      letter-spacing: 0.05em; margin-bottom: 0.75rem;
+      text-shadow: 0 0 10px rgba(77,189,232,0.3);
+    }
+    .arena-cta p {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem; line-height: 1.8; color: #a8c8d8;
+      max-width: 640px; margin: 0 auto 1.5rem;
+    }
+    .arena-cta-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.75rem;
+      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
+      color: #d4f0ff; background: linear-gradient(180deg, rgba(77,189,232,0.2) 0%, rgba(13,110,168,0.1) 100%);
+      border: 1px solid #4bbde8; border-radius: 10px;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 0 16px rgba(77,189,232,0.15);
+      transition: all 0.3s ease;
+    }
+    .arena-cta-btn:hover {
+      box-shadow: 0 0 24px rgba(77,189,232,0.35);
+      transform: translateY(-2px);
+    }
+    .arena-cta-btn.gold {
+      color: #1a1208; background: linear-gradient(135deg,#f0c850 0%,#d4a843 50%,#b8861e 100%);
+      border-color: #f0c85088;
+      box-shadow: 0 0 20px rgba(212,168,67,0.3), 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .arena-cta-btn.gold:hover {
+      box-shadow: 0 0 32px rgba(212,168,67,0.5), 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 768px) {
+      .arena-panel-body { padding: 1rem 0.75rem 1.5rem; }
+      .arena-intro { font-size: 0.78rem; line-height: 1.6; margin-bottom: 1rem; }
+      .arena-tabs { gap: 0.35rem; margin-bottom: 1rem; }
+      .arena-tab { font-size: 0.75rem; padding: 0.45rem 1rem; }
+      .arena-table-wrap { max-height: 400px; -webkit-overflow-scrolling: touch; }
+      .arena-table { min-width: 480px; }
+      .arena-table thead th { font-size: 0.62rem; padding: 0.5rem 0.4rem; }
+      .arena-table tbody td { padding: 0.4rem 0.4rem; }
+      .arena-members { gap: 0.2rem; }
+      .arena-member { font-size: 0.66rem; padding: 0.12rem 0.35rem; }
+      .arena-winrate-bar { width: 36px; }
+      .arena-refresh-note { font-size: 0.62rem; }
+      .seo-section-body { padding: 1.25rem 1rem 1.5rem; }
+      .seo-section h2 { font-size: 1.05rem; }
+      .seo-section p, .seo-section ul { font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Snowfall -->
+  <div id="snowContainer" aria-hidden="true"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="header"
+    style="background: linear-gradient(180deg, rgba(2,14,30,0.92) 0%, rgba(2,14,30,0.6) 80%, transparent 100%); backdrop-filter: blur(6px); border-bottom: 1px solid transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-1" id="navMenu">
+          <a class="nav-link" href="/">Inicio</a>
+          <a class="nav-link" href="/noticias">Noticias</a>
+          <a class="nav-link" href="/comunidad">Comunidad</a>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a></div></div>
+          <a class="nav-link" href="/soporte">Soporte</a>
+          <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+          <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
+        </nav>
+
+        <!-- Mobile toggle -->
+        <div class="flex items-center gap-3">
+          <button id="mobileToggle" class="md:hidden text-ice-200 p-2" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobileNav">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav -->
+      <div id="mobileNav" class="md:hidden hidden pb-4 flex-col gap-1" style="display:none;">
+        <a class="nav-link block" href="/">Inicio</a>
+        <a class="nav-link block" href="/noticias">Noticias</a>
+        <a class="nav-link block" href="/comunidad">Comunidad</a>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a></div>
+        <a class="nav-link block" href="/soporte">Soporte</a>
+        <a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+        <a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-28 pb-20 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #050d18 0%, #081420 50%, #050d18 100%);">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Breadcrumb -->
+      <nav class="mb-6" aria-label="Migas de pan">
+        <ol class="flex items-center gap-2 text-xs" style="font-family:'Cinzel',Georgia,serif;color:#5a7a8a;letter-spacing:0.08em;list-style:none;padding:0;margin:0;">
+          <li><a href="/" style="color:#5a7a8a;text-decoration:none;" onmouseover="this.style.color='var(--ice-200)'" onmouseout="this.style.color='#5a7a8a'">Inicio</a></li>
+          <li style="color:#3a5a6a;" aria-hidden="true">&rsaquo;</li>
+          <li style="color:var(--ice-200);" aria-current="page">Arena y PvP</li>
+        </ol>
+      </nav>
+
+      <!-- Title -->
+      <header class="text-center mb-10">
+        <h1 class="section-title mb-3">Estadísticas de Arena y PvP</h1>
+        <p style="font-family:'Cinzel',Georgia,serif;font-size:0.92rem;color:#8aaaba;letter-spacing:0.04em;line-height:1.7;max-width:640px;margin:0 auto;">
+          La clasificación de los mejores gladiadores de CoRe Legacy: rankings en tiempo real de Arena 2v2, 3v3 y 5v5 del servidor de WoW WotLK 3.3.5a.
+        </p>
+      </header>
+
+      <div class="frost-divider mb-10" aria-hidden="true"></div>
+
+      <!-- ===== Ranking panel ===== -->
+      <section class="arena-panel" aria-labelledby="arena-heading">
+        <div class="arena-panel-header">
+          <span style="font-size:1.6rem; line-height:1; filter: drop-shadow(0 0 8px rgba(77,189,232,0.5));">&#9876;</span>
+          <h2 id="arena-heading" class="arena-panel-title">Rankings de Arena</h2>
+        </div>
+        <div class="arena-panel-body">
+          <p class="arena-intro">
+            Los mejores gladiadores de CoRe Legacy se enfrentan en las arenas de Rasganorte. Consulta la clasificación en tiempo real de los equipos mejor valorados de cada modalidad.
+          </p>
+          <div class="arena-tabs" id="arenaTabs">
+            <button class="arena-tab active" type="button" data-bracket="2v2">2v2</button>
+            <button class="arena-tab" type="button" data-bracket="3v3">3v3</button>
+            <button class="arena-tab" type="button" data-bracket="5v5">5v5</button>
+          </div>
+          <div class="arena-table-wrap">
+            <table class="arena-table">
+              <thead>
+                <tr>
+                  <th style="width:3rem;">#</th>
+                  <th>Equipo</th>
+                  <th class="center" style="width:4.5rem;">Rating</th>
+                  <th>Miembros</th>
+                  <th class="center" style="width:5rem;">V/D Temp.</th>
+                  <th class="center" style="width:5rem;">% Win</th>
+                </tr>
+              </thead>
+              <tbody id="arenaTableBody">
+                <tr><td colspan="6"><div class="arena-loading">Cargando clasificación...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="arena-refresh-note" id="arenaRefreshNote" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- ===== SEO: Qué son las arenas ===== -->
+      <section class="seo-section" aria-labelledby="seo-what">
+        <div class="seo-section-body">
+          <h2 id="seo-what">¿Qué son las Arenas en WoW WotLK?</h2>
+          <p>
+            Las <strong>Arenas</strong> son el máximo exponente del <strong>PvP competitivo en World of Warcraft: Wrath of the Lich King 3.3.5a</strong>. Se trata de partidas clasificatorias por equipos de 2, 3 o 5 jugadores en escenarios cerrados como el <strong>Círculo de Invocación de Nagrand</strong>, la <strong> Fortaleza de la Costa de la Forja de Fondo Blanco</strong> o las <strong>Arenas de Dalaran</strong>, donde la coordinación, el control de tiempos de reutilización y la composición de equipo deciden la victoria.
+          </p>
+          <p>
+            A diferencia de los campos de batalla, en las arenas no hay objetivos: solo hay dos equipos y un ganador. Cada victoria aumenta el <strong>rating de tu equipo</strong> y cada derrota lo reduce, lo que crea una escala competitiva natural donde solo los mejores alcanzan los rangos de <strong>Rival, Duelista y Gladiador</strong>.
+          </p>
+          <h3>Los tres brackets clasificatorios</h3>
+          <ul>
+            <li><strong>2v2:</strong> la modalidad más táctica. Cada jugador debe cubrir varios roles, y las composiciones como Corrector/Curarro o Mago/Pícaro se definen en pequeños detalles.</li>
+            <li><strong>3v3:</strong> el formato rey del PvP de WotLK. Equilibra composiciones de equipo (TSG, KFC, Shadowplay, WLD) con una velocidad de juego frenética.</li>
+            <li><strong>5v5:</strong> el caos organizado. Partidas masivas donde las facciones de control y los bursting coordinados marcan la diferencia.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SEO: Ratings y MMR ===== -->
+      <section class="seo-section" aria-labelledby="seo-rating">
+        <div class="seo-section-body">
+          <h2 id="seo-rating">Ratings, MMR y títulos: cómo funciona la escala competitiva</h2>
+          <p>
+            Cada equipo tiene un <strong>rating de equipo</strong> que empieza en 0 y sube o baja con cada partida. El sistema empareja equipos con ratings similares para garantizar partidas ajustadas, y el número de puntos obtenidos o perdidos depende del rating del oponente: vencer a un equipo con más rating te da más puntos.
+          </p>
+          <p>En CoRe Legacy la clasificación que ves arriba refleja exactamente ese rating. Los hitos más reconocidos del PvP de WotLK 3.3.5a son:</p>
+          <ul>
+            <li><strong>1550 rating:</strong> acceso a las mejores piezas del conjunto de honor de la temporada.</li>
+            <li><strong>1800 rating:</strong> requisito para el <strong>arma brutal / furiosa</strong> de la temporada y el título de <strong>Rival</strong> al cierre.</li>
+            <li><strong>2200 rating:</strong> territorio de Duelista: el top de cada reino empieza a notarse.</li>
+            <li><strong>2500+ rating:</strong> la élite absoluta: el umbral del título de <strong>Gladiador</strong>, reservado al 0,5% superior de cada brétema.</li>
+          </ul>
+          <p>
+            Al final de cada temporada, los equipos mejor clasificados reciben títulos temporales y recompensas exclusivas. Por eso, cada punto de rating cuenta: consulta el ranking de esta página, estudia a tus rivales y planifica tu camino hacia el Gladiador.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== SEO: Cómo subir rating ===== -->
+      <section class="seo-section" aria-labelledby="seo-tips">
+        <div class="seo-section-body">
+          <h2 id="seo-tips">Cómo subir rating de arena en WotLK 3.3.5a</h2>
+          <p>
+            Subir de rating en la arena es una habilidad que se aprende. Estos son los pilares que comparten todos los equipos de alto rating:
+          </p>
+          <ul>
+            <li><strong>Dominio de tu clase:</strong> conoce tus macros, tus tiempos de reutilización defensivos y ofensivos, y tus combos de daño. En 3.3.5a, el sistema de doble especificación te permite tener una composición dedicada al PvP.</li>
+            <li><strong>Composición de equipo:</strong> no elijas tus clases favoritas, elige una composición que funcione. TSG (Guerrero, Caballero de la Muerte, Sanador), Shadowplay (Sacerdote de las Sombras, Brujo de Destrucción, Sanador) o KFC (Caballero de la Muerte, Guerrero, Sanador) son clásicos que siguen funcionando.</li>
+            <li><strong>Comunicación:</strong> usa el canal de voz. Anunciar el foco, los tiempos de stun y los defensivos enemigos vale tanto como una buena rotación.</li>
+            <li><strong>Estudio de rivales:</strong> usa la clasificación de esta página y la <strong>Armería de CoRe Legacy</strong> para espiar el equipo, los talentos y el gear de tus oponentes antes de la partida.</li>
+            <li><strong>Constancia:</strong> el rating sube con el volumen de partidas. Un equipo que juega 100 partidas por semana siempre superará al que juega 10, con el mismo nivel de habilidad.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SEO: FAQ ===== -->
+      <section class="seo-section" aria-labelledby="seo-faq">
+        <div class="seo-section-body">
+          <h2 id="seo-faq">Preguntas frecuentes sobre las Arenas de CoRe Legacy</h2>
+          <div class="faq-item">
+            <h3 class="faq-q">¿Cada cuánto se actualizan las estadísticas de arena?</h3>
+            <p class="faq-a">La clasificación se refresca automáticamente cada hora, por lo que los ratings y las victorias que ves aquí son siempre recientes. La hora de la última actualización se muestra bajo la tabla.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">¿Qué rating necesito para ser Gladiador en WotLK?</h3>
+            <p class="faq-a">El título de Gladiador se otorga a los equipos que terminan la temporada entre el 0,5% superior de su modalidad, lo que en la práctica se sitúa a partir de los 2500 puntos de rating.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">¿Qué diferencia hay entre los brackets 2v2, 3v3 y 5v5?</h3>
+            <p class="faq-a">Cada modalidad es independiente y tiene su propio rating, su propia clasificación y sus propias recompensas. El 3v3 es el formato más popular por su equilibrio entre composición de equipo y velocidad de partida.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">¿Cómo creo un equipo de arena en WotLK 3.3.5a?</h3>
+            <p class="faq-a">Habla con un organizador de arena en Dalaran o Rasganorte, crea el equipo con tu grupo, registra a los miembros y espera a que el servidor valide el equipo antes de jugar partidas clasificatorias.</p>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q">¿Dónde puedo consultar el equipo de otro jugador?</h3>
+            <p class="faq-a">En la <strong>Armería de CoRe Legacy</strong> puedes buscar cualquier personaje y ver su equipamiento, sus logros y sus ratings de arena, tanto de temporada como personales.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <section class="arena-cta" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">¿Listo para el campo de batalla?</h2>
+        <p>
+          Crea tu cuenta, descarga el cliente de WotLK 3.3.5a y empieza a escalar el ranking de arena. Tu camino hacia el título de Gladiador empieza con una sola partida.
+        </p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer" class="arena-cta-btn gold">
+            Crear cuenta gratis
+          </a>
+          <a href="/descargar-wow-wotlk-hd" class="arena-cta-btn">
+            Descargar el cliente
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="site-footer-bg">
+      <div class="site-footer-content">
+        <p class="site-footer-disclaimer">
+          CoRe Legacy es un servidor privado de World of Warcraft: Wrath of the Lich King 3.3.5a.
+          Todo el contenido relacionado con WoW es propiedad de Blizzard Entertainment.
+        </p>
+        <div class="site-footer-links">
+          <button class="site-footer-link" data-legal="tos">Términos de Servicio</button>
+          <span class="site-footer-sep">·</span>
+          <button class="site-footer-link" data-legal="privacy">Política de Privacidad</button>
+          <span class="site-footer-sep">·</span>
+          <a class="site-footer-link" href="/sobre-nosotros">Sobre nosotros</a>
+        </div>
+        <div class="site-footer-social">
+          <a class="site-footer-social-link" href="https://www.facebook.com/corelegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook de CoRe Legacy">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a class="site-footer-social-link" href="https://discord.gg/62pvRzGhGM" target="_blank" rel="noopener noreferrer nofollow" aria-label="Discord de CoRe Legacy">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </a>
+          <a class="site-footer-social-link" href="https://www.instagram.com/corelegacygg/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Instagram de CoRe Legacy">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a class="site-footer-social-link" href="https://www.youtube.com/@CoReLegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="YouTube de CoRe Legacy">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+        <p class="site-footer-copy">© 2026 CoRe Legacy. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Legal Modals ===== -->
+  <div id="legalTosModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTosTitle">
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <h1 class="legal-modal-title" id="legalTosTitle">Términos de Servicio</h1>
+        <button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-modal-body"></div>
+      <div class="legal-modal-footer">
+        <span class="legal-modal-note">CoRe Legacy — Términos de Servicio</span>
+        <button class="legal-modal-accept" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+  <div id="legalPrivacyModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyTitle">
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <h1 class="legal-modal-title" id="legalPrivacyTitle">Política de Privacidad</h1>
+        <button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-modal-body"></div>
+      <div class="legal-modal-footer">
+        <span class="legal-modal-note">CoRe Legacy — Política de Privacidad</span>
+        <button class="legal-modal-accept" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/core.js"></script>
+
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <button class="back-to-top" type="button" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="/assets/legal.js"></script>
+  <script>
+    // Reading progress bar
+    (function () {
+      'use strict';
+      var bar = document.getElementById('readingProgress');
+      if (!bar) return;
+      function updateProgress() {
+        var st = window.scrollY || document.documentElement.scrollTop;
+        var sh = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = sh > 0 ? (st / sh) * 100 : 0;
+        bar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    // Arena stats: fetch on page load
+    (function () {
+      'use strict';
+
+      var arenaData = null;
+      var activeBracket = '2v2';
+      var bodyEl = document.getElementById('arenaTableBody');
+      var noteEl = document.getElementById('arenaRefreshNote');
+      var tabsEl = document.getElementById('arenaTabs');
+      if (!bodyEl || !tabsEl) return;
+
+      function escapeHtml(s) {
+        var d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function rankClass(rank) {
+        if (rank === 1) return 'arena-rank-1';
+        if (rank === 2) return 'arena-rank-2';
+        if (rank === 3) return 'arena-rank-3';
+        return 'arena-rank-default';
+      }
+
+      function renderBracket(bracket) {
+        var teams = (arenaData && arenaData.brackets && arenaData.brackets[bracket]) || [];
+        if (teams.length === 0) {
+          bodyEl.innerHTML = '<tr><td colspan="6"><div class="arena-empty">Aún no hay equipos clasificados en esta modalidad. ¡Crea tu equipo y sé el primero!</div></td></tr>';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < teams.length; i++) {
+          var t = teams[i];
+          var rank = i + 1;
+          var winRate = t.season_games > 0 ? Math.round((t.season_wins / t.season_games) * 100) : 0;
+          var winColor = winRate >= 60 ? '#1eff00' : winRate >= 40 ? '#f0c850' : '#a05050';
+
+          html += '<tr>';
+          html += '<td><span class="arena-rank ' + rankClass(rank) + '">' + rank + '</span></td>';
+          html += '<td><span class="arena-team-name">' + escapeHtml(t.name || '') + '</span></td>';
+          html += '<td class="center"><span class="arena-rating">' + t.rating + '</span></td>';
+          html += '<td><div class="arena-members">';
+          for (var m = 0; m < t.members.length; m++) {
+            var mb = t.members[m];
+            html += '<span class="arena-member" style="color:' + mb.class_color + ';">';
+            html += '<span class="arena-member-name">' + escapeHtml(mb.name || '') + '</span>';
+            html += '<span class="arena-member-rating">' + mb.personal_rating + '</span>';
+            html += '</span>';
+          }
+          html += '</div></td>';
+          html += '<td class="center" style="white-space:nowrap;">' + t.season_wins + '/' + t.season_games + '</td>';
+          html += '<td class="center"><div class="arena-winrate">';
+          html += '<div class="arena-winrate-bar"><div class="arena-winrate-fill" style="width:' + winRate + '%; background:' + winColor + ';"></div></div>';
+          html += '<span style="color:' + winColor + ';">' + winRate + '%</span>';
+          html += '</div></td>';
+          html += '</tr>';
+        }
+        bodyEl.innerHTML = html;
+
+        if (arenaData && arenaData.updated_at && noteEl) {
+          var d = arenaData.updated_at;
+          var dp = d.split(/[- :]/);
+          var fmt = '';
+          if (dp.length >= 3) fmt = dp[2] + '/' + dp[1] + '/' + dp[0] + ' ' + (dp[3] || '') + ':' + (dp[4] || '00');
+          noteEl.textContent = 'Última actualización: ' + fmt;
+          noteEl.style.display = 'block';
+        }
+      }
+
+      function renderError(msg) {
+        bodyEl.innerHTML = '<tr><td colspan="6"><div class="arena-error">' + escapeHtml(msg || 'No se pudieron cargar las estadísticas de arena.') + '</div></td></tr>';
+      }
+
+      function switchBracket(bracket) {
+        activeBracket = bracket;
+        var tabs = tabsEl.querySelectorAll('.arena-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-bracket') === bracket) {
+            tabs[i].classList.add('active');
+          } else {
+            tabs[i].classList.remove('active');
+          }
+        }
+        if (arenaData) {
+          renderBracket(bracket);
+        }
+      }
+
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.arena-tab');
+        if (!btn) return;
+        var bracket = btn.getAttribute('data-bracket');
+        if (bracket && bracket !== activeBracket) {
+          switchBracket(bracket);
+        }
+      });
+
+      function fetchArenaStats() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/arenastats.php', true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) return;
+          if (xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              if (data && data.ok) {
+                arenaData = data;
+                renderBracket(activeBracket);
+                return;
+              }
+            } catch (e) {}
+            renderError();
+          } else {
+            renderError();
+          }
+        };
+        xhr.send();
+      }
+
+      fetchArenaStats();
+    })();
+  </script>
+</body>
+</html>

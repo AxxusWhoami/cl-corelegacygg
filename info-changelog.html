@@ -394,6 +394,21 @@
     .status-row-state.online { color: #2ecc40; text-shadow: 0 0 8px #2ecc4066; }
     .status-row-state.offline { color: #ff4136; text-shadow: 0 0 8px #ff413666; }
     .status-row-state.loading { color: #8a9098; }
+    .status-row-state.warning { color: #d4a843; text-shadow: 0 0 8px #d4a84366; }
+    .status-dot-warning {
+      background: #d4a843;
+      box-shadow: 0 0 8px #d4a843, 0 0 16px #d4a84388;
+      animation: pulseGold 2s ease-in-out infinite;
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 6px #d4a843, 0 0 12px #d4a84366; }
+      50%      { box-shadow: 0 0 14px #d4a843, 0 0 28px #d4a843aa; }
+    }
+    .status-dot-neutral {
+      background: #5a6878;
+      box-shadow: 0 0 6px #5a687866;
+      animation: none;
+    }
     .status-row-desc {
       font-family: 'Cinzel',Georgia,serif; font-size: 0.72rem; color: #6a7888; line-height: 1.5;
     }
@@ -517,6 +532,14 @@
                     <span class="status-row-title">Reino CoRe Legacy</span>
                     <span class="status-row-state loading">CONECTANDO…</span>
                     <span class="status-row-desc">Mundo activo, guardando progreso</span>
+                  </div>
+                </div>
+                <div class="status-row" id="statusAvailability">
+                  <span class="status-dot status-dot-neutral"></span>
+                  <div class="status-row-text">
+                    <span class="status-row-title">Disponibilidad 7 días</span>
+                    <span class="status-row-state loading">CONECTANDO…</span>
+                    <span class="status-row-desc">Tiempo en línea durante la última semana</span>
                   </div>
                 </div>
               </div>
@@ -814,6 +837,7 @@
       var API_URL = '/api/server-status.php';
       var loginRow = document.getElementById('statusLogin');
       var realmRow = document.getElementById('statusRealm');
+      var availRow = document.getElementById('statusAvailability');
       var meta = document.getElementById('statusMeta');
 
       function setRow(row, online) {
@@ -822,6 +846,45 @@
         dot.className = 'status-dot ' + (online ? 'status-dot-online' : 'status-dot-offline');
         state.className = 'status-row-state ' + (online ? 'online' : 'offline');
         state.textContent = online ? 'ONLINE' : 'OFFLINE';
+      }
+
+      function setAvailability(pct) {
+        var dot = availRow.querySelector('.status-dot');
+        var state = availRow.querySelector('.status-row-state');
+        if (typeof pct !== 'number' || isNaN(pct) || pct < 0 || pct > 100) {
+          dot.className = 'status-dot status-dot-neutral';
+          state.className = 'status-row-state loading';
+          state.textContent = 'N/D';
+          return;
+        }
+        if (pct >= 99) {
+          dot.className = 'status-dot status-dot-online';
+          state.className = 'status-row-state online';
+        } else if (pct >= 95) {
+          dot.className = 'status-dot status-dot-warning';
+          state.className = 'status-row-state warning';
+        } else {
+          dot.className = 'status-dot status-dot-offline';
+          state.className = 'status-row-state offline';
+        }
+        state.textContent = pct.toFixed(2) + '%';
+      }
+
+      function updateAvailability() {
+        fetch('/status.php')
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (res) {
+            var pct = res && res.data && res.data.availability_7d && typeof res.data.availability_7d.pct === 'number'
+              ? res.data.availability_7d.pct
+              : null;
+            setAvailability(pct);
+          })
+          .catch(function () {
+            setAvailability(null);
+          });
       }
 
       function update() {
@@ -853,7 +916,8 @@
       }
 
       update();
-      setInterval(update, 60000);
+      updateAvailability();
+      setInterval(function () { update(); updateAvailability(); }, 60000);
     })();
 
     // ===== Copy realmlist to clipboard =====

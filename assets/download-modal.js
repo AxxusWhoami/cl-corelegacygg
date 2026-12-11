@@ -35,9 +35,10 @@
     + ' overflow:hidden;">'
     + '<style>'
     + '@media (max-width:700px) {'
-    + '#downloadChoiceModal > div { max-height:calc(100vh - 2rem); overflow-y:auto; }'
-    + '#downloadChoiceModal .download-choice-options { flex-direction:column; padding:1.25rem; gap:1rem; }'
-    + '#downloadChoiceModal .download-choice-divider { width:100%; height:1px; align-self:auto; }'
+    + '#downloadChoiceModal > div { max-height:calc(100vh - 2rem) !important; overflow-y:auto !important; }'
+    + '#downloadChoiceModal .download-choice-options { flex-direction:column !important; padding:1.25rem !important; gap:1rem !important; }'
+    + '#downloadChoiceModal .download-choice-divider { width:100% !important; height:1px !important; align-self:auto !important; }'
+    + '#downloadChoiceModal .download-choice-options > div:not(.download-choice-divider) { width:100% !important; box-sizing:border-box !important; }'
     + '}'
     + '</style>'
     + '<div style="display:flex; align-items:center; justify-content:space-between; padding:1.5rem 2rem;'
@@ -50,10 +51,10 @@
     + ' style="background:none; border:none; cursor:pointer; color:#7dd8f8; font-size:1.5rem; line-height:1;'
     + ' padding:0; transition:color 0.3s ease;">&times;</button>'
     + '</div>'
-    + '<div class="download-choice-options" style="display:flex; padding:1.75rem 2rem; gap:1.5rem; align-items:stretch;">'
+    + '<div class="download-choice-options" style="display:flex; flex-wrap:wrap; padding:1.75rem 2rem; gap:1.5rem; align-items:stretch;">'
 
     // Normal column
-    + '<div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'
+    + '<div style="flex:1 1 240px; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'
     + ' padding:1.5rem 1rem; border:1px solid #1a3a5a44; border-radius:12px;'
     + ' background:linear-gradient(180deg, rgba(8,20,36,0.6) 0%, rgba(5,13,24,0.8) 100%);">'
     + '<span style="position:absolute; top:0.6rem; right:0.6rem; display:inline-flex; align-items:center; gap:0.25rem;'
@@ -94,7 +95,7 @@
     + '<div class="download-choice-divider" style="width:1px; align-self:stretch; background:linear-gradient(180deg, transparent, #4bbde844, transparent);"></div>'
 
     // HD column
-    + '<div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'
+    + '<div style="flex:1 1 240px; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'
     + ' padding:1.5rem 1rem; border:1px solid #4bbde866; border-radius:12px;'
     + ' background:linear-gradient(180deg, rgba(13,110,168,0.1) 0%, rgba(5,13,24,0.8) 100%);'
     + ' box-shadow:0 0 20px rgba(77,189,232,0.08);">'

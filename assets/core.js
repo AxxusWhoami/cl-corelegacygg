@@ -55,6 +55,62 @@
     });
   })();
 
+  // ===== Reino dropdown (desktop hover/click + mobile accordion) =====
+  (function reinoDropdown() {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (dropdowns.length === 0) return;
+    dropdowns.forEach(function (dd) {
+      var toggle = dd.querySelector('.nav-dropdown-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dd.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        dropdowns.forEach(function (other) {
+          if (other !== dd) {
+            other.classList.remove('open');
+            var t = other.querySelector('.nav-dropdown-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      dropdowns.forEach(function (dd) {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('open');
+          var t = dd.querySelector('.nav-dropdown-toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        dropdowns.forEach(function (dd) {
+          dd.classList.remove('open');
+          var t = dd.querySelector('.nav-dropdown-toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  })();
+
+  // ===== Mobile Reino accordion =====
+  (function reinoMobileAccordion() {
+    var toggles = document.querySelectorAll('.nav-mobile-dropdown-toggle');
+    if (toggles.length === 0) return;
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var panel = toggle.nextElementSibling;
+        if (!panel) return;
+        var open = panel.style.display === 'block';
+        panel.style.display = open ? 'none' : 'block';
+        toggle.setAttribute('aria-expanded', String(!open));
+        toggle.classList.toggle('open', !open);
+      });
+    });
+  })();
+
   // ===== Reading progress bar (shared) =====
   (function readingProgress() {
     var bar = document.getElementById('readingProgress');

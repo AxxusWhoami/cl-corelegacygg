@@ -33,6 +33,13 @@
     + ' box-shadow:0 0 50px rgba(77,189,232,0.15), 0 20px 60px rgba(0,0,0,0.7);'
     + ' background:linear-gradient(180deg, rgba(8,20,36,0.98) 0%, rgba(5,13,24,0.99) 100%);'
     + ' overflow:hidden;">'
+    + '<style>'
+    + '@media (max-width:700px) {'
+    + '#downloadChoiceModal > div { max-height:calc(100vh - 2rem); overflow-y:auto; }'
+    + '#downloadChoiceModal .download-choice-options { flex-direction:column; padding:1.25rem; gap:1rem; }'
+    + '#downloadChoiceModal .download-choice-divider { width:100%; height:1px; align-self:auto; }'
+    + '}'
+    + '</style>'
     + '<div style="display:flex; align-items:center; justify-content:space-between; padding:1.5rem 2rem;'
     + ' border-bottom:1px solid #4bbde833;">'
     + '<h2 id="downloadChoiceTitle" style="font-family:\'Cinzel Decorative\',Georgia,serif; font-size:1.25rem;'
@@ -43,7 +50,7 @@
     + ' style="background:none; border:none; cursor:pointer; color:#7dd8f8; font-size:1.5rem; line-height:1;'
     + ' padding:0; transition:color 0.3s ease;">&times;</button>'
     + '</div>'
-    + '<div style="display:flex; padding:1.75rem 2rem; gap:1.5rem; align-items:stretch;">'
+    + '<div class="download-choice-options" style="display:flex; padding:1.75rem 2rem; gap:1.5rem; align-items:stretch;">'
 
     // Normal column
     + '<div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'
@@ -84,7 +91,7 @@
     + '</div>'
 
     // Divider
-    + '<div style="width:1px; align-self:stretch; background:linear-gradient(180deg, transparent, #4bbde844, transparent);"></div>'
+    + '<div class="download-choice-divider" style="width:1px; align-self:stretch; background:linear-gradient(180deg, transparent, #4bbde844, transparent);"></div>'
 
     // HD column
     + '<div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;'

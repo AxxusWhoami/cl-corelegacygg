@@ -23,6 +23,7 @@ const pages = [
   { url: '/descargar-wow-wotlk-hd', file: 'descargar-wow-wotlk-hd.html', priority: '0.8', changefreq: 'weekly' },
   { url: '/discord', file: 'discord.html', priority: '0.8', changefreq: 'weekly' },
   { url: '/migraciones', file: 'migraciones.html', priority: '0.6', changefreq: 'monthly' },
+  { url: '/recluta-a-un-amigo', file: 'recluta-a-un-amigo.html', priority: '0.6', changefreq: 'monthly' },
   { url: '/challenge-modes', file: 'challenge-modes.html', priority: '0.7', changefreq: 'weekly' },
   { url: '/challenge-tops', file: 'challenge-tops.html', priority: '0.7', changefreq: 'daily' },
   { url: '/challenge-calculator', file: 'challenge-calculator.html', priority: '0.7', changefreq: 'monthly' },

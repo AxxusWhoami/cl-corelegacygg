@@ -68,6 +68,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^migraciones/?$ /migraciones.html [L]
 
+# Clean URL: /recluta-a-un-amigo -> /recluta-a-un-amigo.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^recluta-a-un-amigo/?$ /recluta-a-un-amigo.html [L]
+
 # Clean URL: /descargar-wow-wotlk-hd -> /descargar-wow-wotlk-hd.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

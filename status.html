@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estado del servidor | CoreLegacy</title>
-  <meta name="description" content="Consulta el estado en tiempo real y la disponibilidad de los últimos 7 días de CoreLegacy.">
+  <meta name="description" content="Consulta el estado en tiempo real y la disponibilidad de los últimos 14 días de CoreLegacy.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/core.css">
   <style>
@@ -93,7 +93,7 @@
     <div class="status-intro">
       <span class="status-kicker">Monitor público del reino</span>
       <h1>Estado del servidor</h1>
-      <p>Consulta el estado actual de CoreLegacy y su disponibilidad registrada durante los últimos siete días.</p>
+      <p>Consulta el estado actual de CoreLegacy y su disponibilidad registrada durante los últimos catorce días.</p>
     </div>
 
     <section class="status-panel" aria-live="polite">
@@ -113,7 +113,7 @@
       </div>
 
       <div class="availability">
-        <span class="availability-label">Disponibilidad últimos 7 días</span>
+        <span class="availability-label">Disponibilidad últimos 14 días</span>
         <strong class="availability-value" id="availability">Sin datos aún</strong>
       </div>
 
@@ -174,8 +174,8 @@
         elements.latency.textContent = data.latency_ms === null || data.latency_ms === undefined ? 'n/s' : data.latency_ms + ' ms';
         elements.uptime.textContent = valueOrFallback(data.uptime_human, 'n/s');
 
-        if (data.availability_7d) {
-          elements.availability.textContent = Number(data.availability_7d.pct).toFixed(2) + '%';
+        if (data.availability_14d) {
+          elements.availability.textContent = Number(data.availability_14d.pct).toFixed(2) + '%';
         } else {
           elements.availability.textContent = 'Sin datos aún';
         }

@@ -161,7 +161,7 @@ try {
         'players_online' => $redis->get('corelegacy:players_online'),
         'maxplayers' => $redis->get('corelegacy:maxplayers'),
         'uptime' => $redis->get('corelegacy:uptime'),
-        'uptime_7d' => $redis->get('corelegacy:uptime_7d'),
+        'uptime_14d' => $redis->get('corelegacy:uptime_14d'),
         'online_history' => $redis->get('corelegacy:online_history'),
     ];
 } catch (Throwable $e) {
@@ -175,8 +175,8 @@ $maxPlayers = normalizeInt($values['maxplayers'], 0, 10000000);
 $uptimeSeconds = normalizeInt($values['uptime'], 0, 4102444800);
 
 $availability = null;
-if (is_string($values['uptime_7d']) && trim($values['uptime_7d']) !== '') {
-    $availabilitySource = json_decode($values['uptime_7d'], true);
+if (is_string($values['uptime_14d']) && trim($values['uptime_14d']) !== '') {
+    $availabilitySource = json_decode($values['uptime_14d'], true);
     if (is_array($availabilitySource)) {
         $pct = normalizeFloat($availabilitySource['pct'] ?? null, 0, 100);
         $onlineSamples = normalizeInt($availabilitySource['online_samples'] ?? null, 0, 1000000000);
@@ -225,7 +225,7 @@ echo json_encode([
         'latency_ms' => $latencyMs,
         'uptime_seconds' => $uptimeSeconds,
         'uptime_human' => humanUptime($uptimeSeconds),
-        'availability_7d' => $availability,
+        'availability_14d' => $availability,
         'last_update' => $lastUpdate,
         'last_update_iso' => isoTimestamp($lastUpdate),
         'seconds_since_update' => $secondsSinceUpdate,

@@ -67,7 +67,7 @@
     + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     + '<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'
     + '<line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>'
-    + '16,5 GB</span>'
+    + '18 GB</span>'
     + '<div style="font-size:2rem; margin-bottom:0.5rem;">&#128187;</div>'
     + '<h3 style="font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif; font-size:1rem; font-weight:700;'
     + ' color:#d4f0ff; margin:0 0 0.35rem; letter-spacing:0.02em;">Cliente Normal</h3>'
@@ -115,7 +115,7 @@
     + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     + '<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'
     + '<line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>'
-    + '35,2 GB</span>'
+    + '37 GB</span>'
     + '<div style="font-size:2rem; margin-bottom:0.5rem;">&#127918;</div>'
     + '<h3 style="font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif; font-size:1rem; font-weight:700;'
     + ' color:#7dd8f8; margin:0 0 0.35rem; letter-spacing:0.02em; text-shadow:0 0 8px rgba(77,189,232,0.2);">Cliente HD</h3>'
@@ -233,7 +233,7 @@
     + '<tr style="border-bottom:1px solid #d4a84322;"><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#d4c080; font-weight:600;">Procesador (CPU)</td><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#b8a060; line-height:1.6;">Procesador Quad Core moderno (Intel Core i3/i5 o AMD Ryzen 3/5)</td></tr>'
     + '<tr style="border-bottom:1px solid #d4a84322;"><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#d4c080; font-weight:600;">Memoria RAM</td><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#b8a060; line-height:1.6;">8 GB de RAM (El cliente necesita 4 GB dedicados)</td></tr>'
     + '<tr style="border-bottom:1px solid #d4a84322;"><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#d4c080; font-weight:600;">Tarjeta Gr\u00e1fica (GPU)</td><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#b8a060; line-height:1.6;">Tarjeta gr\u00e1fica dedicada con soporte para API modernas (NVIDIA GTX Serie 1050+ / AMD RX Serie 400+ o superior)</td></tr>'
-    + '<tr><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#d4c080; font-weight:600;">Almacenamiento</td><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#b8a060; line-height:1.6;">~40 GB de espacio libre (Recomendado encarecidamente SSD / NVMe para reducir tiempos de carga)</td></tr>'
+    + '<tr><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#d4c080; font-weight:600;">Almacenamiento</td><td style="padding:0.75rem 1rem; font-size:0.85rem; color:#b8a060; line-height:1.6;">~37 GB de espacio libre (Recomendado encarecidamente SSD / NVMe para reducir tiempos de carga)</td></tr>'
     + '</tbody></table>'
     + '<div style="margin-top:1.5rem; padding:1.25rem 1.5rem; background:rgba(212,168,67,0.06);'
     + ' border:1px solid #d4a84333; border-radius:10px;">'
@@ -271,7 +271,7 @@
     + ' font-family:\'Cinzel Decorative\',Georgia,serif; font-size:0.95rem; font-weight:800; color:#050d18;'
     + ' background:linear-gradient(135deg,#d4f0ff,#4bbde8); border:1px solid #8dd8f5;">1</div>'
     + '<div><h3 style="font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif; font-size:1rem; font-weight:700; color:#d4f0ff; margin:0 0 0.35rem;">Esperar que termine la descarga</h3>'
-    + '<p style="font-family:\'Cinzel\',Georgia,serif; font-size:0.85rem; line-height:1.65; color:#b8d4e8; margin:0;">Tu descarga del archivo <strong id="installGuideFile" style="color:#7dd8f8;">CoRe_Legacy.zip</strong> (<span id="installGuideSize">~16,5 GB</span>) ya se ha iniciado. Espera a que se complete completamente antes de continuar.</p></div>'
+    + '<p style="font-family:\'Cinzel\',Georgia,serif; font-size:0.85rem; line-height:1.65; color:#b8d4e8; margin:0;">Tu descarga del archivo <strong id="installGuideFile" style="color:#7dd8f8;">CoRe_Legacy.zip</strong> (<span id="installGuideSize">~18 GB</span>) ya se ha iniciado. Espera a que se complete completamente antes de continuar.</p></div>'
     + '</div>'
     + '<div style="display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid #4bbde822;">'
     + '<div style="flex-shrink:0; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;'
@@ -327,7 +327,7 @@
       closeChoice();
       installModal.querySelector('#installGuideTitle').textContent = 'Gu\u00eda de Instalaci\u00f3n R\u00e1pida';
       installModal.querySelector('#installGuideFile').textContent = 'CoRe_Legacy.zip';
-      installModal.querySelector('#installGuideSize').textContent = '~16,5 GB';
+      installModal.querySelector('#installGuideSize').textContent = '~18 GB';
       installModal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
       triggerDownload(NORMAL_URL);
@@ -338,7 +338,7 @@
       closeChoice();
       installModal.querySelector('#installGuideTitle').textContent = 'Gu\u00eda de Instalaci\u00f3n R\u00e1pida (HD)';
       installModal.querySelector('#installGuideFile').textContent = 'CoRe_Legacy_HD.zip';
-      installModal.querySelector('#installGuideSize').textContent = '~40 GB';
+      installModal.querySelector('#installGuideSize').textContent = '~37 GB';
       installModal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
       triggerDownload(HD_URL);

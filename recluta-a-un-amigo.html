@@ -221,6 +221,12 @@
       background-position: center;
       background-attachment: scroll;
     }
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffd76a, transparent);
+      box-shadow: 0 0 12px rgba(255,200,80,0.5);
+      border-radius: 2px;
+    }
     .raa-hero-overlay {
       position: absolute;
       inset: 0;
@@ -241,19 +247,19 @@
     }
     .raa-panel::before {
       content: ''; position: absolute; inset: -2px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(77,189,232,0.2) 0%, rgba(26,159,212,0.08) 50%, rgba(13,110,168,0.15) 100%);
-      z-index: -1; opacity: 0.5; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,215,0,0.16) 0%, rgba(30,255,0,0.07) 50%, rgba(212,175,55,0.12) 100%);
+      z-index: -1; opacity: 0.6; pointer-events: none;
     }
     .raa-panel-header {
       display: flex; align-items: center; gap: 0.75rem;
       padding: 1rem 1.25rem;
-      background: linear-gradient(180deg, rgba(26,159,212,0.12) 0%, rgba(5,13,24,0.3) 100%);
-      border-bottom: 1px solid #1a3a5a33;
+      background: linear-gradient(180deg, rgba(212,175,55,0.12) 0%, rgba(5,13,24,0.3) 100%);
+      border-bottom: 1px solid rgba(255,215,0,0.22);
     }
     .raa-panel-title {
       font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
-      font-weight: 700; font-size: 1rem; color: var(--frost);
-      letter-spacing: 0.06em; text-shadow: 0 0 10px rgba(77,189,232,0.3);
+      font-weight: 700; font-size: 1rem; color: #ffd76a;
+      letter-spacing: 0.06em; text-shadow: 0 0 10px rgba(255,200,80,0.35);
     }
     .raa-panel-body {
       padding: 2rem 2.5rem 2.5rem;
@@ -266,7 +272,7 @@
     }
     .raa-panel-body h2:first-child { margin-top: 0; }
     .raa-panel-body p { margin-bottom: 0.75rem; line-height: 1.8; color: #b8d4e8; }
-    .raa-panel-body strong { color: var(--frost); }
+    .raa-panel-body strong { color: #ffd76a; }
 
     .raa-steps {
       display: flex; flex-direction: column; gap: 1.5rem;
@@ -281,8 +287,8 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     }
     .raa-step:hover {
-      border-color: #4bbde844;
-      box-shadow: 0 0 20px rgba(77,189,232,0.12);
+      border-color: rgba(255,215,0,0.45);
+      box-shadow: 0 0 20px rgba(255,200,80,0.15);
       transform: translateY(-2px);
     }
     .raa-step-num {
@@ -290,12 +296,12 @@
       display: flex; align-items: center; justify-content: center;
       width: 44px; height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(77,189,232,0.25) 0%, rgba(26,159,212,0.15) 100%);
-      border: 1px solid #4bbde855;
+      background: linear-gradient(135deg, rgba(255,215,0,0.28) 0%, rgba(212,160,23,0.15) 100%);
+      border: 1px solid rgba(255,215,0,0.45);
       font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
       font-weight: 700; font-size: 1.1rem;
-      color: var(--frost);
-      text-shadow: 0 0 8px rgba(77,189,232,0.3);
+      color: #ffd76a;
+      text-shadow: 0 0 8px rgba(255,200,80,0.4);
     }
     .raa-step-body h3 {
       font-family: 'Cinzel','Cinzel Decorative',Georgia,serif;
@@ -325,17 +331,32 @@
       text-align: center;
     }
     .raa-feature-card:hover {
-      border-color: #4bbde844;
-      box-shadow: 0 0 24px rgba(77,189,232,0.12);
+      border-color: rgba(30,255,0,0.4);
+      box-shadow: 0 0 24px rgba(30,255,0,0.12);
       transform: translateY(-3px);
+    }
+    .raa-feature-card.gold-card {
+      border-color: rgba(255,215,0,0.4);
+      background: linear-gradient(180deg, rgba(60,45,8,0.5) 0%, rgba(5,13,24,0.5) 100%);
+    }
+    .raa-feature-card.gold-card:hover {
+      border-color: rgba(255,215,0,0.7);
+      box-shadow: 0 0 28px rgba(255,200,80,0.25);
     }
     .raa-feature-icon {
       display: inline-flex; align-items: center; justify-content: center;
       width: 48px; height: 48px; margin-bottom: 1rem;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(77,189,232,0.2) 0%, rgba(26,159,212,0.1) 100%);
-      border: 1px solid #4bbde844;
-      color: var(--frost);
+      background: linear-gradient(135deg, rgba(30,255,0,0.16) 0%, rgba(30,255,0,0.05) 100%);
+      border: 1px solid rgba(30,255,0,0.35);
+      color: #7dff5e;
+      box-shadow: 0 0 14px rgba(30,255,0,0.12);
+    }
+    .raa-feature-icon.gold-icon {
+      background: linear-gradient(135deg, rgba(255,215,0,0.22) 0%, rgba(212,160,23,0.1) 100%);
+      border: 1px solid rgba(255,215,0,0.4);
+      color: #ffd76a;
+      box-shadow: 0 0 14px rgba(255,200,80,0.18);
     }
     .raa-feature-title {
       font-family: 'Cinzel','Cinzel Decorative',Georgia,serif;
@@ -352,6 +373,7 @@
     .raa-faq-item {
       padding: 1.25rem 1.5rem;
       border: 1px solid #1a3a5a44;
+      border-left: 3px solid rgba(30,255,0,0.35);
       border-radius: 12px;
       background: linear-gradient(180deg, rgba(8,20,36,0.6) 0%, rgba(5,13,24,0.4) 100%);
       margin-bottom: 1rem;
@@ -359,7 +381,7 @@
     .raa-faq-item h3 {
       font-family: 'Cinzel','Cinzel Decorative',Georgia,serif;
       font-weight: 700; font-size: 0.95rem;
-      color: var(--ice-100);
+      color: #8dff70;
       margin-bottom: 0.5rem;
       letter-spacing: 0.02em;
     }
@@ -458,13 +480,13 @@
       <div class="text-center reveal">
         <h1 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-weight:900;
           font-size: clamp(2rem,5.5vw,4rem); line-height:1.1;
-          background: linear-gradient(180deg,#fff 0%,#d4f0ff 15%,#8dd6f5 30%,#4bbde8 50%,#1a9fd4 70%,#0d6ea8 85%,#063d6b 100%);
+          background: linear-gradient(180deg,#fffbeb 0%,#fff3c4 15%,#ffe08a 30%,#ffd76a 50%,#e6b422 70%,#c99700 85%,#7a5c00 100%);
           -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
           animation: textGlow 3s ease-in-out infinite; margin-bottom:1rem;">Recluta a un Amigo</h1>
-        <div class="frost-divider" style="width:120px; margin:0 auto 2rem;"></div>
+        <div class="gold-divider" style="width:120px; margin:0 auto 2rem;"></div>
         <div style="max-width:780px; margin:0 auto;">
           <p class="raa-hero-subtitle" style="font-family:'Cinzel',Georgia,serif; font-size:1.05rem; line-height:1.8; color:#c8e0f0;">
-            Sube a nivel 80 con <strong style="color:var(--frost);">XP x3</strong> y gana <strong style="color:var(--frost);">50 créditos</strong>.
+            Sube a nivel 80 con <strong style="color:#8dff70;">XP x3</strong> y gana <strong style="color:#ffd76a;">50 créditos</strong>.
             Explorar Azeroth siempre es mejor en compañía. Con el programa Recluta a un Amigo de CoRe Legacy, tú y tus compañeros de batalla podéis disfrutar juntos de nuestra experiencia Wrath of the Lich King (3.3.5a) desde el primer minuto, desbloqueando bonificaciones exclusivas dentro del juego y recompensas directas para la tienda.
           </p>
           <div style="margin-top:2rem;">
@@ -472,11 +494,11 @@
                class="btn-cta-primary"
                style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 2rem;
                       font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.95rem; font-weight:800; letter-spacing:0.06em;
-                      color:#050d18; background:linear-gradient(135deg,#d4f0ff 0%,#8dd6f5 40%,#4bbde8 100%);
-                      border:1px solid #8dd6f5; border-radius:10px; text-decoration:none; cursor:pointer;
-                      box-shadow:0 0 24px rgba(77,189,232,0.35), 0 4px 16px rgba(0,0,0,0.3); transition:all 0.3s ease;"
-               onmouseover="this.style.boxShadow='0 0 36px rgba(77,189,232,0.55), 0 6px 20px rgba(0,0,0,0.4)'; this.style.transform='translateY(-2px)';"
-               onmouseout="this.style.boxShadow='0 0 24px rgba(77,189,232,0.35), 0 4px 16px rgba(0,0,0,0.3)'; this.style.transform='translateY(0)';">
+                      color:#2a1a00; background:linear-gradient(135deg,#fff3c4 0%,#ffd76a 45%,#d4a017 100%);
+                      border:1px solid #ffd76a; border-radius:10px; text-decoration:none; cursor:pointer;
+                      box-shadow:0 0 24px rgba(255,200,80,0.4), 0 4px 16px rgba(0,0,0,0.3); transition:all 0.3s ease;"
+               onmouseover="this.style.boxShadow='0 0 36px rgba(255,200,80,0.6), 0 6px 20px rgba(0,0,0,0.4)'; this.style.transform='translateY(-2px)';"
+               onmouseout="this.style.boxShadow='0 0 24px rgba(255,200,80,0.4), 0 4px 16px rgba(0,0,0,0.3)'; this.style.transform='translateY(0)';">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                 <circle cx="9" cy="7" r="4"/>
@@ -526,8 +548,8 @@
               <div class="raa-feature-title">Regalar Niveles</div>
               <p class="raa-feature-desc">Premiamos al jugador veterano por acompañar a sus amigos. Por cada dos niveles que suba el jugador reclutado, acumulará un nivel de regalo que podrá otorgar al instante a cualquier personaje de menor nivel de su reclutador. Es la mecánica ideal para subir personajes alternativos a la vez.</p>
             </div>
-            <div class="raa-feature-card">
-              <div class="raa-feature-icon">
+            <div class="raa-feature-card gold-card">
+              <div class="raa-feature-icon gold-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               </div>
               <div class="raa-feature-title">Recompensa de 50 créditos para ambos</div>
@@ -582,11 +604,11 @@
                class="btn-cta-secondary"
                style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 2rem;
                       font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.95rem; font-weight:800; letter-spacing:0.06em;
-                      color:#d4f0ff; background:transparent;
-                      border:1px solid #4bbde866; border-radius:10px; cursor:pointer;
-                      box-shadow:0 0 16px rgba(77,189,232,0.15); transition:all 0.3s ease; text-decoration:none;"
-               onmouseover="this.style.borderColor='#4bbde8'; this.style.background='rgba(77,189,232,0.08)'; this.style.boxShadow='0 0 28px rgba(77,189,232,0.3)'; this.style.transform='translateY(-2px)';"
-               onmouseout="this.style.borderColor='#4bbde866'; this.style.background='transparent'; this.style.boxShadow='0 0 16px rgba(77,189,232,0.15)'; this.style.transform='translateY(0)';">
+                      color:#d8ffd0; background:transparent;
+                      border:1px solid rgba(30,255,0,0.35); border-radius:10px; cursor:pointer;
+                      box-shadow:0 0 16px rgba(30,255,0,0.15); transition:all 0.3s ease; text-decoration:none;"
+               onmouseover="this.style.borderColor='#1eff00'; this.style.background='rgba(30,255,0,0.08)'; this.style.boxShadow='0 0 28px rgba(30,255,0,0.3)'; this.style.transform='translateY(-2px)';"
+               onmouseout="this.style.borderColor='rgba(30,255,0,0.35)'; this.style.background='transparent'; this.style.boxShadow='0 0 16px rgba(30,255,0,0.15)'; this.style.transform='translateY(0)';">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"/>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -631,11 +653,11 @@
   <!-- ===== CTA Final ===== -->
   <section style="padding:3rem 1.5rem 3.5rem; background:linear-gradient(180deg, #020a14 0%, #050d18 60%, #020a14 100%); border-top:1px solid #1a3a5a33;">
     <div style="max-width:640px; margin:0 auto; text-align:center;">
-      <div class="frost-divider" style="width:120px; margin:0 auto 1.5rem;"></div>
+      <div class="gold-divider" style="width:120px; margin:0 auto 1.5rem;"></div>
       <h2 style="font-family:'Cinzel Decorative',Georgia,serif; font-size:clamp(1.3rem,3vw,1.8rem); font-weight:800; line-height:1.3; margin-bottom:1rem;
-        background:linear-gradient(180deg,#fff 0%,#d4f0ff 20%,#8dd6f5 50%,#4bbde8 100%);
+        background:linear-gradient(180deg,#fffbeb 0%,#ffe08a 30%,#ffd76a 60%,#c99700 100%);
         -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-        text-shadow:0 0 24px rgba(77,189,232,0.2); letter-spacing:0.02em;">
+        text-shadow:0 0 24px rgba(255,200,80,0.25); letter-spacing:0.02em;">
         Explorar Azeroth Es Mejor en Compañía
       </h2>
       <p style="font-family:'Cinzel',Georgia,serif; font-size:0.92rem; line-height:1.8; color:#b8d4e8; margin-bottom:2rem;">
@@ -646,11 +668,11 @@
            class="btn-cta-primary"
            style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 2rem;
                   font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.95rem; font-weight:800; letter-spacing:0.06em;
-                  color:#050d18; background:linear-gradient(135deg,#d4f0ff 0%,#8dd6f5 40%,#4bbde8 100%);
-                  border:1px solid #8dd6f5; border-radius:10px; text-decoration:none; cursor:pointer;
-                  box-shadow:0 0 24px rgba(77,189,232,0.35), 0 4px 16px rgba(0,0,0,0.3); transition:all 0.3s ease;"
-           onmouseover="this.style.boxShadow='0 0 36px rgba(77,189,232,0.55), 0 6px 20px rgba(0,0,0,0.4)'; this.style.transform='translateY(-2px)';"
-           onmouseout="this.style.boxShadow='0 0 24px rgba(77,189,232,0.35), 0 4px 16px rgba(0,0,0,0.3)'; this.style.transform='translateY(0)';">
+                  color:#2a1a00; background:linear-gradient(135deg,#fff3c4 0%,#ffd76a 45%,#d4a017 100%);
+                  border:1px solid #ffd76a; border-radius:10px; text-decoration:none; cursor:pointer;
+                  box-shadow:0 0 24px rgba(255,200,80,0.4), 0 4px 16px rgba(0,0,0,0.3); transition:all 0.3s ease;"
+           onmouseover="this.style.boxShadow='0 0 36px rgba(255,200,80,0.6), 0 6px 20px rgba(0,0,0,0.4)'; this.style.transform='translateY(-2px)';"
+           onmouseout="this.style.boxShadow='0 0 24px rgba(255,200,80,0.4), 0 4px 16px rgba(0,0,0,0.3)'; this.style.transform='translateY(0)';">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
@@ -663,11 +685,11 @@
            class="btn-cta-secondary"
            style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 2rem;
                   font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.95rem; font-weight:800; letter-spacing:0.06em;
-                  color:#d4f0ff; background:transparent;
-                  border:1px solid #4bbde866; border-radius:10px; cursor:pointer;
-                  box-shadow:0 0 16px rgba(77,189,232,0.15); transition:all 0.3s ease; text-decoration:none;"
-           onmouseover="this.style.borderColor='#4bbde8'; this.style.background='rgba(77,189,232,0.08)'; this.style.boxShadow='0 0 28px rgba(77,189,232,0.3)'; this.style.transform='translateY(-2px)';"
-           onmouseout="this.style.borderColor='#4bbde866'; this.style.background='transparent'; this.style.boxShadow='0 0 16px rgba(77,189,232,0.15)'; this.style.transform='translateY(0)';">
+                  color:#d8ffd0; background:transparent;
+                  border:1px solid rgba(30,255,0,0.35); border-radius:10px; cursor:pointer;
+                  box-shadow:0 0 16px rgba(30,255,0,0.15); transition:all 0.3s ease; text-decoration:none;"
+           onmouseover="this.style.borderColor='#1eff00'; this.style.background='rgba(30,255,0,0.08)'; this.style.boxShadow='0 0 28px rgba(30,255,0,0.3)'; this.style.transform='translateY(-2px)';"
+           onmouseout="this.style.borderColor='rgba(30,255,0,0.35)'; this.style.background='transparent'; this.style.boxShadow='0 0 16px rgba(30,255,0,0.15)'; this.style.transform='translateY(0)';">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>

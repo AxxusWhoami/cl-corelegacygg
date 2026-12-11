@@ -72,7 +72,7 @@
     + '<h3 style="font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif; font-size:1rem; font-weight:700;'
     + ' color:#d4f0ff; margin:0 0 0.35rem; letter-spacing:0.02em;">Cliente Normal</h3>'
     + '<p style="font-family:\'Cinzel\',Georgia,serif; font-size:0.8rem; line-height:1.6; color:#b8d4e8;'
-    + ' margin:0 0 1.25rem; flex:1;">Gr\u00e1ficos cl\u00e1sicos originales. Ideal para equipos modestos.</p>'
+    + ' margin:0 0 1.25rem; flex:1;">Gr\u00e1ficos cl\u00e1sicos originales con todas las funcionalidades. Ideal para equipos modestos.</p>'
     + '<button type="button" data-dl="normal"'
     + ' style="display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;'
     + ' padding:0.65rem 1.5rem; font-family:\'Cinzel Decorative\',\'Cinzel\',Georgia,serif;'

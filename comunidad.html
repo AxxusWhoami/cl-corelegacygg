@@ -364,44 +364,6 @@
       opacity: 0.7;
     }
 
-    /* ===== Arena Stats panel (frost) ===== */
-    .arena-panel {
-      position: relative;
-      border: 1px solid #4bbde844;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(8,18,30,0.92) 0%, rgba(4,10,20,0.96) 100%);
-      box-shadow: 0 0 25px rgba(77,189,232,0.1), 0 12px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(77,189,232,0.03);
-    }
-    .arena-panel::before {
-      content: ''; position: absolute; inset: -2px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(77,189,232,0.3) 0%, rgba(26,159,212,0.1) 50%, rgba(13,110,168,0.25) 100%);
-      z-index: -1; opacity: 0.5; pointer-events: none;
-    }
-    .arena-panel-header {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(180deg, rgba(77,189,232,0.15) 0%, rgba(4,10,20,0.3) 100%);
-      border-bottom: 1px solid #4bbde833;
-    }
-    .arena-panel-title {
-      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
-      font-weight: 700; font-size: 1rem; color: var(--ice-100);
-      letter-spacing: 0.06em; text-shadow: 0 0 10px rgba(77,189,232,0.3);
-    }
-    .arena-panel-body {
-      padding: 1.5rem 1.5rem 2rem;
-    }
-    .arena-intro {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.9rem; line-height: 1.8; color: #a8c8d8;
-      margin-bottom: 1.5rem; text-align: center;
-    }
-    @media (max-width: 768px) {
-      .arena-panel-body { padding: 1rem 0.75rem 1.5rem; }
-      .arena-intro { font-size: 0.78rem; line-height: 1.6; margin-bottom: 1rem; }
-    }
-
     /* ===== Banner horizontal: Armería ===== */
     .armery-banner {
       position: relative;
@@ -934,7 +896,7 @@
           <a class="nav-link" href="/" data-section="inicio">Inicio</a>
           <a class="nav-link" href="/noticias">Noticias</a>
           <a class="nav-link active" href="/comunidad">Comunidad</a>
-          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a></div></div>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/arenas">Arenas</a></div></div>
           <a class="nav-link" href="/soporte">Soporte</a>
           <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
           <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
@@ -955,7 +917,7 @@
         <a class="nav-link block" href="/">Inicio</a>
         <a class="nav-link block" href="/noticias">Noticias</a>
         <a class="nav-link block active" href="/comunidad">Comunidad</a>
-        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a></div>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/arenas">Arenas</a></div>
         <a class="nav-link block" href="/soporte">Soporte</a>
         <a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
         <a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
@@ -1040,22 +1002,6 @@
             </div>
           </div>
 
-          <!-- ===== Tarjeta de Estadísticas de Arena ===== -->
-          <div class="arena-panel" style="width:100%; margin-top:2.5rem;">
-            <div class="arena-panel-header">
-              <span style="font-size:1.6rem; line-height:1; filter: drop-shadow(0 0 8px rgba(77,189,232,0.5));">&#9876;</span>
-              <span class="arena-panel-title">Estadísticas de Arena</span>
-            </div>
-            <div class="arena-panel-body" style="text-align:center;">
-              <p class="arena-intro" style="margin-bottom:1.5rem;">
-                Los mejores gladiadores de CoRe Legacy se enfrentan en las arenas de Rasganorte. Consulta la clasificación en tiempo real de los equipos mejor valorados de cada modalidad.
-              </p>
-              <a href="/arenas" class="armery-banner-btn" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.8rem 1.6rem; font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.82rem; font-weight:700; letter-spacing:0.06em; color:#d4f0ff; background:linear-gradient(180deg, rgba(77,189,232,0.2) 0%, rgba(13,110,168,0.1) 100%); border:1px solid #4bbde8; border-radius:10px; cursor:pointer; white-space:nowrap; box-shadow:0 0 16px rgba(77,189,232,0.15); transition:all 0.3s ease;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                Ver estadísticas de arena
-              </a>
-            </div>
-          </div>
         </div>
 
         <!-- ===== Right column (30%): Guías + Ayuda y soporte ===== -->

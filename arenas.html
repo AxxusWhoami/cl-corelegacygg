@@ -33,7 +33,7 @@
   <meta name="twitter:description" content="Rankings de Arena 2v2, 3v3 y 5v5 de CoRe Legacy en tiempo real. Consulta los ratings de los mejores equipos PvP de WotLK 3.3.5a." />
   <meta name="twitter:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
 
-  <link rel="preload" as="image" href="/assets/logotipo_corelegacy.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/public/hero-citadel.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://accounts.corelegacy.gg" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -546,7 +546,35 @@
     </div>
   </header>
 
-  <main class="relative z-10 pt-28 pb-20 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #050d18 0%, #081420 50%, #050d18 100%);">
+  <main class="relative z-10">
+  <!-- ===== Hero ===== -->
+  <section class="relative flex flex-col items-center justify-center overflow-hidden"
+    style="min-height: 70vh; background-image: url('/public/hero-citadel.webp'); background-size: cover; background-position: center; background-attachment: scroll;">
+    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(0,10,25,0.5) 0%, rgba(0,5,15,0.3) 40%, rgba(5,13,24,0.98) 100%);"></div>
+    <div class="max-w-7xl mx-auto relative z-10 w-full" style="padding: 8rem 1rem 3rem;">
+      <div class="text-center reveal">
+        <h1 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-weight:900;
+          font-size: clamp(2rem,5.5vw,4.5rem); line-height:1.1;
+          background: linear-gradient(180deg,#fff 0%,#d4f0ff 15%,#8dd6f5 30%,#4bbde8 50%,#1a9fd4 70%,#0d6ea8 85%,#063d6b 100%);
+          -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+          animation: textGlow 3s ease-in-out infinite; margin-bottom:1rem;">Arenas y PvP</h1>
+        <div class="frost-divider" style="width:120px; margin:0 auto 2.5rem;"></div>
+        <div style="max-width:780px; margin:0 auto;">
+          <h2 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:clamp(1.1rem,2.5vw,1.6rem); font-weight:800; line-height:1.3; margin-bottom:1.5rem;
+            background: linear-gradient(180deg,#d4f0ff 0%,#8dd6f5 40%,#4bbde8 80%,#2a8ec8 100%);
+            -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+            text-shadow:0 0 24px rgba(77,189,232,0.2); letter-spacing:0.02em;">
+            El campo de batalla de los gladiadores
+          </h2>
+          <p style="font-family:'Cinzel',Georgia,serif; font-size:0.95rem; line-height:1.85; color:#b8d4e8;">
+            La clasificación de los mejores gladiadores de CoRe Legacy: rankings en tiempo real de Arena 2v2, 3v3 y 5v5 del servidor de WoW WotLK 3.3.5a.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative pt-10 pb-20 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #050d18 0%, #081420 50%, #050d18 100%);">
     <div class="max-w-5xl mx-auto">
 
       <!-- Breadcrumb -->
@@ -558,17 +586,7 @@
         </ol>
       </nav>
 
-      <!-- Title -->
-      <header class="text-center mb-10">
-        <h1 class="section-title mb-3">Estadísticas de Arena y PvP</h1>
-        <p style="font-family:'Cinzel',Georgia,serif;font-size:0.92rem;color:#8aaaba;letter-spacing:0.04em;line-height:1.7;max-width:640px;margin:0 auto;">
-          La clasificación de los mejores gladiadores de CoRe Legacy: rankings en tiempo real de Arena 2v2, 3v3 y 5v5 del servidor de WoW WotLK 3.3.5a.
-        </p>
-      </header>
-
-      <div class="frost-divider mb-10" aria-hidden="true"></div>
-
-      <!-- ===== Ranking panel ===== -->
+      <!-- Ranking panel -->
       <section class="arena-panel" aria-labelledby="arena-heading">
         <div class="arena-panel-header">
           <span style="font-size:1.6rem; line-height:1; filter: drop-shadow(0 0 8px rgba(77,189,232,0.5));">&#9876;</span>
@@ -704,6 +722,7 @@
       </section>
 
     </div>
+  </section>
   </main>
 
   <!-- ===== Footer ===== -->

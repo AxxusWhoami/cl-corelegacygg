@@ -20,9 +20,10 @@
     var href = link.getAttribute('href') || '';
     if (href.indexOf('cdn.corelegacy.gg') === -1) return;
 
-    if (href.indexOf('CoRe_Legacy_HD.zip') !== -1) {
+    var isHd = href.indexOf('CoRe%20Legacy%20HD.zip') !== -1 || href.indexOf('CoRe_Legacy_HD.zip') !== -1;
+    if (isHd) {
       trackDownload(2);
-    } else if (href.indexOf('CoRe_Legacy.zip') !== -1) {
+    } else if (href.indexOf('CoRe%20Legacy.zip') !== -1 || href.indexOf('CoRe_Legacy.zip') !== -1) {
       trackDownload(1);
     }
   }, { passive: true });

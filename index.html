@@ -1640,6 +1640,18 @@
       Migraciones: <span style="color:#4ade80; text-shadow:0 0 8px rgba(74,222,128,0.5);">abiertas</span>
     </a>
 
+    <!-- Estado del reino - Desktop: right-aligned at subtitle height -->
+    <div class="realm-status-desktop" aria-live="polite">
+      <div class="realm-status-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#4bbde8;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Estado del Reino
+      </div>
+      <div class="realm-status-row"><span>Reino</span><strong id="rs-status" style="color:#4ade80;">&hellip;</strong></div>
+      <div class="realm-status-row"><span>Jugadores</span><strong id="rs-players">&hellip;</strong></div>
+      <div class="realm-status-row"><span>Latencia media</span><strong id="rs-latency">&hellip;</strong></div>
+      <div class="realm-status-updated" id="rs-updated">Actualizando&hellip;</div>
+    </div>
+
     <div class="relative z-10 flex flex-col items-center gap-6 px-6 text-center max-w-4xl">
       <div class="logo-float">
         <img src="/assets/logotipo_corelegacy.webp" alt="Logotipo de CoRe Legacy" width="1352" height="1005" fetchpriority="high" decoding="async" loading="eager" style="max-width: min(500px, 80vw); max-height: 45vh; object-fit: contain; width: auto;" />
@@ -1665,6 +1677,17 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#4bbde8;"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         Migraciones: <span style="color:#4ade80; text-shadow:0 0 8px rgba(74,222,128,0.5);">abiertas</span>
       </a>
+      <!-- Estado del reino - Mobile: centered below badges -->
+      <div class="realm-status-mobile" aria-live="polite">
+        <div class="realm-status-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#4bbde8;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Estado del Reino
+        </div>
+        <div class="realm-status-row"><span>Reino</span><strong id="rs-status-m" style="color:#4ade80;">&hellip;</strong></div>
+        <div class="realm-status-row"><span>Jugadores</span><strong id="rs-players-m">&hellip;</strong></div>
+        <div class="realm-status-row"><span>Latencia media</span><strong id="rs-latency-m">&hellip;</strong></div>
+        <div class="realm-status-updated" id="rs-updated-m">Actualizando&hellip;</div>
+      </div>
       <p style="font-family:'Cinzel',Georgia,serif; font-size:clamp(0.78rem,1.6vw,0.95rem); color:#8dd6f5; letter-spacing:0.08em; max-width:640px; margin:0 auto; line-height:1.6; text-shadow:0 0 10px rgba(86,200,240,0.4);">
         Juega gratis a World of Warcraft (WoW) en nuestro servidor privado de WoW WotLK 3.3.5a con IA, mundo vivo, PvE y PvP. Crea tu cuenta gratis y descarga el cliente para empezar a jugar hoy mismo.
       </p>
@@ -2747,6 +2770,44 @@
           l.classList.toggle('active', l.dataset.section === active);
         });
       });
+    })();
+
+    // ===== Estado del reino (Redis Armory: online_history) =====
+    (function realmStatus() {
+      function fmtTime(iso) {
+        var d = new Date(String(iso).replace(' ', 'T'));
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) + ' ' +
+               d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      }
+      function render(status, players, latency, updated) {
+        var online = Number(status) === 1;
+        var ids = { 'rs-status': null, 'rs-players': null, 'rs-latency': null, 'rs-updated': null,
+                    'rs-status-m': null, 'rs-players-m': null, 'rs-latency-m': null, 'rs-updated-m': null };
+        [['rs-status', online ? 'En l\u00ednea' : 'Desconectado', online ? '#4ade80' : '#f87171'],
+         ['rs-status-m', online ? 'En l\u00ednea' : 'Desconectado', online ? '#4ade80' : '#f87171'],
+         ['rs-players', players], ['rs-players-m', players],
+         ['rs-latency', latency], ['rs-latency-m', latency],
+         ['rs-updated', updated], ['rs-updated-m', updated]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (!el) return;
+          el.textContent = pair[1];
+          if (pair[2]) el.style.color = pair[2];
+        });
+      }
+      fetch('/api/online-history.php')
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+          if (!json || !json.ok || !json.data) {
+            render(0, 'N/D', 'N/D', 'Sin datos');
+            return;
+          }
+          render(1,
+                 json.data.players_online,
+                 json.data.latency_ms != null ? json.data.latency_ms + ' ms' : 'N/D',
+                 fmtTime(json.data.updated_at));
+        })
+        .catch(function () { render(0, 'N/D', 'N/D', 'Sin datos'); });
     })();
 
     // ===== Animate rate bars on scroll =====

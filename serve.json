@@ -12,8 +12,6 @@
     { "source": "/soporte/", "destination": "/soporte.html" },
     { "source": "/noticias", "destination": "/noticias.html" },
     { "source": "/noticias/", "destination": "/noticias.html" },
-    { "source": "/tops", "destination": "/tops.html" },
-    { "source": "/tops/", "destination": "/tops.html" },
     { "source": "/historia-wow-core", "destination": "/historia-wow-core.html" },
     { "source": "/historia-wow-core/", "destination": "/historia-wow-core.html" },
     { "source": "/migraciones", "destination": "/migraciones.html" },

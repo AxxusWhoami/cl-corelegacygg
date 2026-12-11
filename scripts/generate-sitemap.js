@@ -16,7 +16,6 @@ const pages = [
   { url: '/arenas', file: 'arenas.html', priority: '0.8', changefreq: 'daily' },
   { url: '/info-changelog', file: 'info-changelog.html', priority: '0.8', changefreq: 'weekly' },
   { url: '/calculadora', file: 'calculadora.html', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tops', file: 'tops.html', priority: '0.6', changefreq: 'monthly' },
   { url: '/historia-wow-core', file: 'historia-wow-core.html', priority: '0.6', changefreq: 'monthly' },
   { url: '/kyra-brilloetéreo', file: 'kyra-brilloetéreo.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/forja-de-escarcha', file: 'forja-de-escarcha.html', priority: '0.7', changefreq: 'monthly' },

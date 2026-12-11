@@ -58,11 +58,6 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^noticias/?$ /noticias.html [L]
 
-# Clean URLs: /tops -> /tops.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^tops/?$ /tops.html [L]
-
 # Clean URL: /historia-wow-core -> /historia-wow-core.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

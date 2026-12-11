@@ -26,6 +26,28 @@ check_rate_limit($DDOS_REDIS_ENABLE, $DDOS_REDIS_SOCKET, $DDOS_REDIS_PASS, $DDOS
 $history = armory_redis_read($ARMORY_REDIS_PREFIX . 'online_history');
 
 if (!is_array($history) || $history === []) {
+    $serverStatus = armory_redis_read_int($ARMORY_REDIS_PREFIX . 'status');
+    $playersOnline = armory_redis_read_int($ARMORY_REDIS_PREFIX . 'players_online');
+
+    if ($serverStatus !== null || $playersOnline !== null) {
+        http_response_code(200);
+        echo json_encode([
+            'ok' => true,
+            'data' => [
+                'realm_id'       => 1,
+                'server_status'  => $serverStatus ?? 0,
+                'players_online' => $playersOnline ?? 0,
+                'uptime'         => 0,
+                'max_players'    => 0,
+                'latency_ms'     => null,
+                'updated_at'     => date('Y-m-d H:i:s'),
+                'source'         => 'server_status',
+            ],
+            'message' => 'Historial no disponible; mostrando el estado actual del reino.',
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
     http_response_code(200);
     echo json_encode([
         'ok' => true,
@@ -58,7 +80,8 @@ http_response_code(200);
 echo json_encode([
     'ok' => true,
     'data' => [
-        'realm_id'      => (int) $latest[1],
+        'realm_id'       => (int) $latest[1],
+        'server_status'  => 1,
         'players_online' => (int) $latest[2],
         'uptime'        => (int) $latest[3],
         'max_players'   => (int) $latest[4],

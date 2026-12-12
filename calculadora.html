@@ -89,17 +89,46 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="CoRe Legacy" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/tailwind.css" as="style" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
   <link rel="stylesheet" href="/assets/core.css" />
   <style>
     :root { --calc-text:#d4f0ff; --calc-muted:#85a7bf; --calc-accent:#65d3f5; --calc-gold:#f0c850; --calc-success:#72dda9; }
     body { min-height:100vh; background:radial-gradient(ellipse at 50% -10%, rgba(26,128,180,.22), transparent 45%), linear-gradient(180deg,rgba(2,12,23,.72),#050d18 42%), url('/public/hero-citadel.webp') center top/cover fixed; }
     body::before { content:''; position:fixed; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(2,10,20,.45),transparent 35%,transparent 65%,rgba(2,10,20,.45)); z-index:-1; }
-    .calc-shell { width:min(1240px,calc(100% - 32px)); margin:0 auto; padding:24px 0 56px; }
-    .calc-nav { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:10px 0 24px; }
-    .brand { display:flex; align-items:center; gap:12px; color:var(--calc-text); text-decoration:none; font-family:'Cinzel Decorative',serif; font-weight:700; letter-spacing:.04em; }
-    .brand img { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 10px rgba(101,211,245,.6)); }
-    .back-link { color:var(--calc-muted); text-decoration:none; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; transition:color .2s; }
-    .back-link:hover { color:var(--calc-text); }
+    .calc-shell { width:min(1240px,calc(100% - 32px)); margin:0 auto; padding:104px 0 56px; }
+    .nav-link {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ice-200);
+      padding: 0.6rem 1.2rem;
+      position: relative;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      color: var(--frost);
+      text-shadow: 0 0 12px var(--ice-300);
+      text-decoration: underline;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ice-300), transparent);
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 80%;
+      left: 10%;
+    }
     .hero { text-align:center; padding:42px 16px 32px; }
     .eyebrow { color:var(--calc-gold); font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; margin-bottom:14px; }
     h1 { margin:0; font-family:'Cinzel Decorative',serif; font-size:clamp(1.7rem,4vw,3.1rem); line-height:1.15; color:#f0fbff; text-shadow:0 0 26px rgba(101,211,245,.32); }
@@ -173,15 +202,49 @@
     .toast { position:fixed; left:50%; bottom:24px; z-index:5; transform:translate(-50%,20px); padding:11px 16px; border:1px solid rgba(114,221,169,.45); border-radius:8px; background:#082b27; color:#b9ffe3; font-size:.75rem; opacity:0; pointer-events:none; transition:opacity .25s,transform .25s; }
     .toast.visible { opacity:1; transform:translate(-50%,0); }
     @media (max-width:900px) { .workspace { grid-template-columns:1fr; } .class-panel { position:static; } .class-list { grid-template-columns:repeat(5,1fr); } .class-button { flex-direction:column; justify-content:center; gap:5px; padding:8px 4px; text-align:center; } }
-    @media (max-width:680px) { .calc-shell { width:min(100% - 20px,1240px); padding-top:10px; } .calc-nav { padding-bottom:10px; } .brand { font-size:.78rem; } .back-link { font-size:.63rem; } .hero { padding:26px 6px 24px; } .hero p { font-size:.82rem; } .main-panel { padding:13px; } .build-head { flex-direction:column; } .points-box { text-align:left; } .trees { grid-template-columns:1fr; } .class-list { gap:5px; } .class-icon { width:26px; height:26px; } .class-button { font-size:.62rem; } }
+    @media (max-width:680px) { .calc-shell { width:min(100% - 20px,1240px); padding-top:96px; } .hero { padding:26px 6px 24px; } .hero p { font-size:.82rem; } .main-panel { padding:13px; } .build-head { flex-direction:column; } .points-box { text-align:left; } .trees { grid-template-columns:1fr; } .class-list { gap:5px; } .class-icon { width:26px; height:26px; } .class-button { font-size:.62rem; } }
   </style>
 </head>
 <body>
-  <main class="calc-shell">
-    <nav class="calc-nav" aria-label="Navegación principal">
-      <a class="brand" href="/"><span>CoRe Legacy</span></a>
-      <a class="back-link" href="/">Volver al inicio</a>
-    </nav>
+  <a href="#talentMain" class="skip-link" style="position:fixed;top:-100px;left:1rem;z-index:10000;padding:.7rem 1.5rem;background:linear-gradient(135deg,#1a9fd4,#0d6ea8);color:#fff;font-family:'Cinzel',Georgia,serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border-radius:0 0 10px 10px;border:1px solid #7dd8f8;border-top:none;text-decoration:none;transition:top .25s ease;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Saltar al contenido</a>
+
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="header"
+    style="background: linear-gradient(180deg, rgba(2,14,30,0.92) 0%, rgba(2,14,30,0.6) 80%, transparent 100%); backdrop-filter: blur(6px); border-bottom: 1px solid transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <nav class="hidden md:flex items-center gap-1" id="navMenu">
+          <a class="nav-link" href="/">Inicio</a>
+          <a class="nav-link" href="/noticias">Noticias</a>
+          <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div></div>
+          <a class="nav-link" href="/soporte">Soporte</a>
+          <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+          <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button id="mobileToggle" class="md:hidden text-ice-200 p-2" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobileNav">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileNav" class="md:hidden hidden pb-4 flex-col gap-1" style="display:none;">
+        <a class="nav-link block" href="/">Inicio</a>
+        <a class="nav-link block" href="/noticias">Noticias</a>
+        <div class="nav-dropdown-group"><a class="nav-link block" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div>
+        <a class="nav-link block" href="/soporte">Soporte</a>
+        <a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+        <a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="talentMain" class="calc-shell">
     <header class="hero">
       <div class="eyebrow">Wrath of the Lich King · 3.3.5a</div>
       <h1>Calculadora de talentos</h1>
@@ -222,6 +285,7 @@
   <div id="tooltip" class="tooltip" role="tooltip"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="/assets/talent_data.js"></script>
+  <script src="/assets/core.js"></script>
   <script>
     (function () {
       'use strict';

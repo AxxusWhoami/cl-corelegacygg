@@ -32,13 +32,23 @@ if ($rawBody === false || strlen($rawBody) > 24000) {
 
 $payload = json_decode($rawBody, true);
 $class = is_array($payload) && isset($payload['class']) && is_string($payload['class']) ? trim($payload['class']) : '';
+$classId = is_array($payload) && isset($payload['classId']) && is_string($payload['classId']) ? trim($payload['classId']) : '';
 $goal = is_array($payload) && isset($payload['goal']) && is_string($payload['goal']) ? trim($payload['goal']) : '';
 $talents = is_array($payload) && isset($payload['talents']) && is_array($payload['talents']) ? $payload['talents'] : [];
+$total = is_array($payload) && isset($payload['total']) && is_int($payload['total']) ? $payload['total'] : null;
+$distribution = is_array($payload) && isset($payload['distribution']) && is_array($payload['distribution']) ? $payload['distribution'] : [];
 $allowedGoals = ['general', 'icc', 'pvp', 'ia', 'dungeons'];
+$allowedClasses = ['warrior', 'paladin', 'hunter', 'rogue', 'priest', 'deathknight', 'shaman', 'mago', 'warlock', 'druid'];
 
-if ($class === '' || !in_array($goal, $allowedGoals, true) || count($talents) > 120) {
+if ($class === '' || ($classId !== '' && !in_array($classId, $allowedClasses, true)) || !in_array($goal, $allowedGoals, true) || count($talents) > 120) {
     http_response_code(400);
     echo json_encode(['error' => 'Datos de build no válidos']);
+    exit;
+}
+
+if ($total !== null && ($total < 0 || $total > 71)) {
+    http_response_code(400);
+    echo json_encode(['error' => 'El total de puntos no es válido']);
     exit;
 }
 
@@ -50,11 +60,35 @@ foreach ($talents as $talent) {
     if (!is_string($talent['tree']) || !is_string($talent['name']) || !is_int($talent['rank']) || $talent['rank'] < 0 || $talent['rank'] > 5) {
         continue;
     }
+    $maxRank = isset($talent['maxRank']) && is_int($talent['maxRank']) && $talent['maxRank'] >= 1 && $talent['maxRank'] <= 5
+        ? $talent['maxRank']
+        : null;
+    if ($maxRank !== null && $talent['rank'] > $maxRank) {
+        continue;
+    }
     $cleanTalents[] = [
-        'tree' => substr($talent['tree'], 0, 80),
-        'name' => substr($talent['name'], 0, 100),
+        'tree' => mb_substr($talent['tree'], 0, 80, 'UTF-8'),
+        'name' => mb_substr($talent['name'], 0, 100, 'UTF-8'),
         'rank' => $talent['rank'],
+        'maxRank' => $maxRank,
     ];
+}
+
+if (count($cleanTalents) === 0) {
+    http_response_code(400);
+    echo json_encode(['error' => 'La build no tiene talentos que analizar']);
+    exit;
+}
+
+$cleanDistribution = [];
+foreach ($distribution as $entry) {
+    if (!is_array($entry) || !isset($entry['tree'], $entry['points'])) {
+        continue;
+    }
+    if (!is_string($entry['tree']) || !is_int($entry['points']) || $entry['points'] < 0 || $entry['points'] > 71) {
+        continue;
+    }
+    $cleanDistribution[] = ['tree' => mb_substr($entry['tree'], 0, 80, 'UTF-8'), 'points' => $entry['points']];
 }
 
 $goalLabels = [
@@ -66,6 +100,17 @@ $goalLabels = [
 ];
 
 $prompt = 'Analiza esta build de talentos de World of Warcraft Wrath of the Lich King 3.3.5a para ' . $class . '. El objetivo es ' . $goalLabels[$goal] . ".\n\n";
+if ($total !== null) {
+    $prompt .= "Puntos gastados: " . $total . " de 71.\n";
+}
+if (count($cleanDistribution) > 0) {
+    $parts = [];
+    foreach ($cleanDistribution as $entry) {
+        $parts[] = $entry['tree'] . ' (' . $entry['points'] . ')';
+    }
+    $prompt .= 'Reparto por árboles: ' . implode(', ', $parts) . "\n";
+}
+$prompt .= "\n";
 $prompt .= "Responde en español con estas secciones breves y prácticas:\n1. Veredicto (máximo 2 frases).\n2. Lo que funciona (2-3 puntos).\n3. Puntos de eficiencia perdidos (indica los puntos concretos si los hay).\n4. Cambios recomendados (máximo 4 cambios, con nombre del talento).\n5. Distribución sugerida entre árboles.\nNo inventes talentos que no aparezcan en la lista y aclara si la información disponible es insuficiente.\n\nTalentos seleccionados:\n" . json_encode($cleanTalents, JSON_UNESCAPED_UNICODE);
 
 $request = json_encode([

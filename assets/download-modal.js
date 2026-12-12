@@ -152,8 +152,8 @@
 
     + '</div>'
 
-    + '<div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:1rem 2rem 1.75rem;'
-    + ' font-family:\'Cinzel\',Georgia,serif; font-size:0.85rem; font-weight:700; color:#39ff14;'
+    + '<div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0.5rem; padding:1rem 2rem 1.75rem;'
+    + ' font-family:\'Cinzel\',Georgia,serif; font-size:0.85rem; font-weight:700; color:#39ff14; text-align:center;'
     + ' letter-spacing:0.04em; text-shadow:0 0 8px rgba(57,255,20,0.5);">'
     + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"'
     + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(57,255,20,0.6));">'

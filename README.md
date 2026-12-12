@@ -32,6 +32,7 @@ Sitio web del servidor privado de World of Warcraft: Wrath of the Lich King (Wot
 ├── assets/
 │   ├── core.css            # Estilos globales (fuentes, colores, animaciones)
 │   ├── core.js             # Efectos UI: nieve, scroll, nav movil, back-to-top
+│   ├── sso.js              # SSO con accounts.corelegacy.gg (icono de sesión en el menú)
 │   ├── tailwind-input.css  # Entrada de Tailwind (directivas @tailwind)
 │   ├── tailwind.css        # Salida compilada (generada por build)
 │   ├── legal.js            # Modales legales (TOS + Privacidad + deep linking)
@@ -110,6 +111,14 @@ Landing `/guias` con el índice de las 6 guías individuales de `guias/`:
 
 ### `guias/<slug>.html` — Guías individuales
 Seis páginas standalone (cabecera simplificada con enlace activo a `/guias`, botón "Volver a Guías", FAQ acordeón, nav "Guías relacionadas").
+
+### `assets/sso.js`
+Inicio de sesión único (SSO) con `accounts.corelegacy.gg`:
+- Lee la cookie compartida `cl_sso_token` (dominio `.corelegacy.gg`) y valida la sesión vía POST a `https://apis.corelegacy.gg/api.php?function=validate-session` (Bearer token)
+- Muestra un icono de usuario tras "Armería" en el menú: sin sesión → "Iniciar sesión" (redirige a `accounts.corelegacy.gg/?return_to=<url actual>`); con sesión → nombre de usuario + "Mi cuenta" + "Cerrar sesión"
+- Logout: POST a `api.php?function=logout` con Bearer, limpia estado local y recarga
+- Cachea la validación en `sessionStorage` (5 min) para no repetir la llamada en cada página; el token nunca se registra ni se envía a dominios distintos de la API
+- Expone `window.CoreSSO` (readToken, validateSession, logout, loginUrl, clearCache) y el evento `cl:sso-authenticated` para integraciones futuras
 
 ### `assets/legal.js`
 Modales legales (TOS y Politica de Privacidad):

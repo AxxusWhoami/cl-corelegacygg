@@ -956,3 +956,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .reveal.reveal-left.visible { animation: fadeInLeft 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
 .reveal.reveal-right.visible { animation: fadeInRight 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
 .reveal.reveal-scale.visible { animation: scaleInUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ===== SSO: ranura de cuenta en el menú ===== */
+#ssoDropdown .nav-dropdown-toggle { display: inline-flex; align-items: center; gap: 0.45rem; }
+#ssoDropdown .nav-dropdown-toggle svg { filter: drop-shadow(0 0 6px rgba(77,189,232,0.35)); }
+#ssoDropdown #ssoUsername { font-size: 0.78rem; letter-spacing: 0.08em; }
+#ssoPanel .nav-dropdown-item { display: block; }

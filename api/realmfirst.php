@@ -1,7 +1,9 @@
 <?php
 // Endpoint que obtiene los "Primeros del Reino" desde la base de datos de acore.
 // - Peticiones web normales: leen SIEMPRE de Redis (respuesta instantánea).
-// - Peticiones con ?refresh=1: consultan la base de datos, actualizan Redis y devuelven el resultado.
+// - Peticiones con ?refresh=1: consultan la base de datos y ACUMULAN con la caché previa
+//   (un Primeros del Reino ya reclamado nunca se pierde, aunque el personaje desaparezca
+//   de la base de datos) y guardan el resultado en Redis con un TTL de 90 días.
 //   El cron horario debe llamar a /api/realmfirst.php?refresh=1
 // PHP 7.4 · mysqli · Redis (caché vía Unix socket)
 
@@ -98,8 +100,8 @@ $REALM_FIRST_IDS = [
     4576 => 'first_raid_lichking',
 ];
 
-// TTL de 1 hora para el caché de Redis (3600 segundos).
-$CACHE_TTL = 3600;
+// TTL de 90 días para el caché acumulado de Redis (7776000 segundos).
+$CACHE_TTL = 90 * 24 * 3600;
 $cacheKey  = $ARMORY_REDIS_PREFIX . 'realmfirst:v3';
 
 // ¿Es una petición de refresco del cron?
@@ -189,6 +191,49 @@ foreach ($achievementsMap as $achId => $meta) {
         'claimed'        => $row ? true : false,
     ];
     $entries[] = $entry;
+}
+
+// ---- Acumulación: fusionar con la caché previa de Redis ----
+// Los Primeros del Reino son permanentes: si un logro ya estaba reclamado en la caché
+// (o incluso reclamado antes que en la consulta actual), se conserva ese registro.
+if ($ARMORY_REDIS_ENABLE && class_exists('Redis', false)) {
+    try {
+        $redis = new Redis();
+        if ($redis->connect($ARMORY_REDIS_SOCKET, 0, 2) === true) {
+            $redis->select((int) $ARMORY_REDIS_DB);
+            $raw = $redis->get($cacheKey);
+            if (is_string($raw) && $raw !== '') {
+                $cached = json_decode($raw, true);
+                if (is_array($cached) && isset($cached['entries']) && is_array($cached['entries'])) {
+                    $cachedById = [];
+                    foreach ($cached['entries'] as $cachedEntry) {
+                        if (isset($cachedEntry['achievement_id'])) {
+                            $cachedById[(int) $cachedEntry['achievement_id']] = $cachedEntry;
+                        }
+                    }
+                    foreach ($entries as $i => $entry) {
+                        $prev = $cachedById[(int) $entry['achievement_id']] ?? null;
+                        if (!$prev || ($prev['claimed'] ?? false) !== true) {
+                            continue;
+                        }
+                        if (($entry['claimed'] ?? false) !== true) {
+                            // El personaje reclamó antes y ya no está en la BD: conservar de la caché.
+                            $entries[$i] = $prev;
+                        } else {
+                            // Reclamado en ambos: conservar el registro más antiguo.
+                            $prevDate = (string) ($prev['date'] ?? '9999-12-31 23:59:59');
+                            $newDate  = (string) ($entry['date'] ?? '9999-12-31 23:59:59');
+                            if (strcmp($prevDate, $newDate) < 0) {
+                                $entries[$i] = $prev;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } catch (Exception $e) {
+        // Si Redis no está disponible, se devuelve solo el resultado de la consulta.
+    }
 }
 
 $payload = [

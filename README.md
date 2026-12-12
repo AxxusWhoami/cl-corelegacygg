@@ -27,7 +27,7 @@ Sitio web del servidor privado de World of Warcraft: Wrath of the Lich King (Wot
 │
 ├── api/
 │   ├── proxy.php           # Proxy CORS para assets del visor 3D (Wowhead/ZAM)
-│   └── realmfirst.php      # Logros "Realm First" con cache Redis
+│   └── realmfirst.php      # Logros "Realm First" con cache Redis acumulativa (TTL 90 dias)
 │
 ├── assets/
 │   ├── core.css            # Estilos globales (fuentes, colores, animaciones)
@@ -64,7 +64,7 @@ Pagina principal con SEO completo en espanol. Incluye:
 - Redes sociales: Facebook y Discord
 
 ### `comunidad.html` — Comunidad
-- **Muro de Primeros del Reino**: grilla de logros "Realm First" con datos en vivo desde `api/realmfirst.php`
+- **Muro de Primeros del Reino**: tarjeta de acceso a la landing `/primeros-del-reino` (datos en vivo desde `api/realmfirst.php`)
 - **Guias interactivas**: sistema de modales con deep linking (`/guias/<slug>`)
 - Guias disponibles:
   - `guia-de-descarga-e-inicio-rapido` — Descarga e instalacion
@@ -82,7 +82,7 @@ Pagina principal con SEO completo en espanol. Incluye:
 Proxy CORS para assets del visor 3D de modelos WoW. Solo permite hosts de la lista de permitidos (`wow.zamimg.com`, `wotlk.murlocvillage.com`, `wotlk.evowow.com`, `nether.wowhead.com`). Metodo GET, cache de 24h.
 
 ### `api/realmfirst.php`
-Devuelve logros "Realm First" desde la base de datos `acore_characters`. Usa Redis como cache (TTL 1h). Parametro `?refresh=1` para forzar consulta SQL y actualizar cache (uso de cron).
+Devuelve logros "Realm First" desde la base de datos `acore_characters`. Usa Redis como cache acumulada (TTL 90 dias): cada refresco fusiona el resultado SQL con la cache previa, de modo que un logro ya reclamado nunca se pierda (aunque el personaje desaparezca de la base de datos), conservando siempre el registro mas antiguo. Parametro `?refresh=1` para forzar consulta SQL y actualizar cache (uso de cron).
 
 **Respuesta:**
 ```json

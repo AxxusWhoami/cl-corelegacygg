@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comunidad CoRe Legacy: Primeros, Arena y Guías</title>
-  <meta name="description" content="Descubre la comunidad de CoRe Legacy: primeros del reino, rankings de arena, guías, eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
-  <meta name="keywords" content="comunidad core legacy, primeros del reino wow, rankings arena wotlk, guías wow 3.3.5a, eventos wow wotlk, soporte wow servidor privado, comunidad wow español, mazmorras wotlk, bandas wotlk 3.3.5a" />
+  <title>Comunidad CoRe Legacy: Eventos, Arena y Guías</title>
+  <meta name="description" content="Descubre la comunidad de CoRe Legacy: rankings de arena, guías, eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
+  <meta name="keywords" content="comunidad core legacy, rankings arena wotlk, guías wow 3.3.5a, eventos wow wotlk, soporte wow servidor privado, comunidad wow español, mazmorras wotlk, bandas wotlk 3.3.5a" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="CoRe Legacy" />
   <meta name="publisher" content="CoRe Legacy" />
@@ -17,20 +17,20 @@
   <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/comunidad" />
   <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/comunidad" />
 
-  <meta property="og:title" content="Comunidad CoRe Legacy: Primeros, Arena y Guías" />
-  <meta property="og:description" content="Descubre la comunidad de CoRe Legacy: muro de primeros del reino, rankings de arena, guías, calendario de eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
+  <meta property="og:title" content="Comunidad CoRe Legacy: Eventos, Arena y Guías" />
+  <meta property="og:description" content="Descubre la comunidad de CoRe Legacy: rankings de arena, guías, calendario de eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://corelegacy.gg/comunidad" />
   <meta property="og:site_name" content="CoRe Legacy" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="es_419" />
   <meta property="og:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
-  <meta property="og:image:alt" content="CoRe Legacy — Comunidad: primeros del reino, arena y guías" />
+  <meta property="og:image:alt" content="CoRe Legacy — Comunidad: arena y guías" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Comunidad CoRe Legacy: Primeros, Arena y Guías" />
-  <meta name="twitter:description" content="Descubre la comunidad de CoRe Legacy: muro de primeros del reino, rankings de arena, guías, calendario de eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
+  <meta name="twitter:title" content="Comunidad CoRe Legacy: Eventos, Arena y Guías" />
+  <meta name="twitter:description" content="Descubre la comunidad de CoRe Legacy: rankings de arena, guías, calendario de eventos y soporte. Comparte tu contenido WoW WotLK 3.3.5a." />
   <meta name="twitter:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
 
   <link rel="preload" as="image" href="/assets/logotipo_corelegacy.webp" fetchpriority="high" />
@@ -56,7 +56,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Comunidad — CoRe Legacy",
-    "description": "Muro de Primeros del Reino y guías de la comunidad de CoRe Legacy.",
+    "description": "Guías, destacados y novedades de la comunidad de CoRe Legacy.",
     "url": "https://corelegacy.gg/comunidad",
     "inLanguage": "es-ES",
     "isPartOf": { "@type": "WebSite", "name": "CoRe Legacy", "url": "https://corelegacy.gg/" }
@@ -184,184 +184,6 @@
       -webkit-text-fill-color: transparent;
       text-shadow: 0 0 24px #56c8f055;
       letter-spacing: 0.05em;
-    }
-
-    /* ===== Muro panel (gold, like changelog) ===== */
-    .muro-panel {
-      position: relative;
-      border: 1px solid #d4a84344;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(30,22,8,0.92) 0%, rgba(12,10,4,0.96) 100%);
-      box-shadow: 0 0 25px rgba(212,168,67,0.12), 0 12px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(240,200,80,0.04);
-    }
-    .muro-panel::before {
-      content: ''; position: absolute; inset: -2px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(240,200,80,0.3) 0%, rgba(212,168,67,0.1) 50%, rgba(180,120,30,0.2) 100%);
-      z-index: -1; opacity: 0.5; pointer-events: none;
-    }
-    .muro-panel-header {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(180deg, rgba(212,168,67,0.18) 0%, rgba(20,14,4,0.3) 100%);
-      border-bottom: 1px solid #d4a84333;
-    }
-    .muro-panel-header img {
-      width: 36px; height: 36px; object-fit: cover; border-radius: 8px;
-      border: 1px solid #f0c85055; box-shadow: 0 0 10px rgba(240,200,80,0.2);
-    }
-    .muro-panel-title {
-      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
-      font-weight: 700; font-size: 1rem; color: var(--gold-bright);
-      letter-spacing: 0.06em; text-shadow: 0 0 10px rgba(212,168,67,0.3);
-    }
-    .muro-panel-body {
-      padding: 1.5rem 1.5rem 2rem;
-    }
-    .muro-intro {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.9rem; line-height: 1.8; color: #d4c080;
-      margin-bottom: 1.75rem;
-    }
-    .muro-intro strong {
-      color: #f0c850;
-      text-shadow: 0 0 8px rgba(240,200,80,0.2);
-    }
-
-    /* ===== Achievement card placeholder ===== */
-    .achievement-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
-      max-height: 690px;
-      overflow-y: auto;
-      padding-right: 0.5rem;
-      scrollbar-width: thin;
-      scrollbar-color: #d4a84355 transparent;
-    }
-    .achievement-grid::-webkit-scrollbar { width: 8px; }
-    .achievement-grid::-webkit-scrollbar-track { background: transparent; }
-    .achievement-grid::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #d4a84355, #8a6a2033);
-      border-radius: 4px;
-    }
-    .achievement-grid::-webkit-scrollbar-thumb:hover { background: #d4a84388; }
-    .achievement-card {
-      position: relative;
-      border: 1px solid #d4a84333;
-      border-radius: 10px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(40,28,10,0.5) 0%, rgba(20,14,6,0.5) 100%);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-      min-height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .achievement-card:hover {
-      border-color: #f0c85066;
-      box-shadow: 0 0 16px rgba(212,168,67,0.12);
-      transform: translateY(-3px);
-    }
-    .achievement-card-placeholder {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.78rem;
-      color: #8a7a50;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 1.5rem 1rem;
-    }
-
-    /* ===== Achievement card filled ===== */
-    .achievement-card.filled {
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 1rem 0.75rem 0.75rem;
-      min-height: auto;
-      text-align: center;
-      overflow: visible;
-    }
-    .achievement-card.filled .ach-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      border: 1px solid #f0c85055;
-      box-shadow: 0 0 10px rgba(240,200,80,0.18);
-      object-fit: cover;
-      flex-shrink: 0;
-      margin-bottom: 0.65rem;
-    }
-    .achievement-card.filled .ach-name {
-      font-family: 'Cinzel Decorative','Cinzel',Georgia,serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--gold-bright);
-      letter-spacing: 0.04em;
-      line-height: 1.3;
-      text-shadow: 0 0 6px rgba(212,168,67,0.2);
-      margin-bottom: 0.3rem;
-      word-break: break-word;
-      overflow-wrap: break-word;
-      min-height: 2.1em;
-    }
-    .achievement-card.filled .ach-character {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.82rem;
-      color: #e8d8a0;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-    .achievement-card.filled .ach-date {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.66rem;
-      color: #8a7a50;
-      letter-spacing: 0.05em;
-      margin-top: 3px;
-    }
-    .achievement-card.filled.unclaimed {
-      opacity: 0.55;
-      filter: grayscale(0.6);
-    }
-    .achievement-card.filled.unclaimed:hover {
-      opacity: 0.85;
-      filter: grayscale(0.3);
-    }
-    .achievement-card.filled .ach-icon-locked {
-      filter: grayscale(0.7) brightness(0.7);
-    }
-    .achievement-card.filled .ach-vacant {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.68rem;
-      color: #6a5a3a;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 0.35rem;
-    }
-    .achievement-card.loading {
-      animation: achPulse 1.5s ease-in-out infinite;
-    }
-    @keyframes achPulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.7; }
-    }
-    .ach-error {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.78rem;
-      color: #a05050;
-      text-align: center;
-      padding: 2rem 1rem;
-      letter-spacing: 0.05em;
-    }
-    .ach-refresh-note {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.7rem;
-      color: #5a4a30;
-      letter-spacing: 0.05em;
-      text-align: right;
-      margin-top: 1rem;
-      opacity: 0.7;
     }
 
     /* ===== Banner horizontal: Armería ===== */
@@ -851,7 +673,6 @@
       .comunidad-layout { grid-template-columns: 1fr !important; }
       .comunidad-layout > div:first-child { order: 2; }
       .comunidad-layout > div:last-child { order: 1; }
-      .achievement-grid { grid-template-columns: 1fr !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
@@ -895,7 +716,7 @@
         <nav class="hidden md:flex items-center gap-1" id="navMenu">
           <a class="nav-link" href="/" data-section="inicio">Inicio</a>
           <a class="nav-link" href="/noticias">Noticias</a>
-          <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle active" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/calculadora">Calculadora</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
+          <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle active" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/calculadora">Calculadora</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
           <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div></div>
           <a class="nav-link" href="/soporte">Soporte</a>
           <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
@@ -916,7 +737,7 @@
       <div id="mobileNav" class="md:hidden hidden pb-4 flex-col gap-1" style="display:none;">
         <a class="nav-link block" href="/">Inicio</a>
         <a class="nav-link block" href="/noticias">Noticias</a>
-        <div class="nav-dropdown-group"><a class="nav-link block active" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/calculadora">Calculadora</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
+        <div class="nav-dropdown-group"><a class="nav-link block active" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/calculadora">Calculadora</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
         <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div>
         <a class="nav-link block" href="/soporte">Soporte</a>
         <a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
@@ -946,7 +767,7 @@
             Donde los héroes dejan su huella
           </h2>
           <p style="font-family:'Cinzel',Georgia,serif; font-size:0.95rem; line-height:1.85; color:#b8d4e8;">
-            El reino abre sus puertas y cada hito está por escribirse. Sigue el progreso de los pioneros, consulta las guías de la comunidad y forma parte de la historia de CoRe Legacy.
+            Consulta las guías de la comunidad, envía tus mejores momentos y forma parte de la historia de CoRe Legacy.
           </p>
         </div>
       </div>
@@ -958,28 +779,27 @@
     <div class="max-w-7xl mx-auto">
       <div class="reveal comunidad-layout" style="display:grid; grid-template-columns:7fr 3fr; gap:2.5rem; align-items:start;">
 
-        <!-- ===== Left column (70%): Muro de Primeros del Reino ===== -->
+        <!-- ===== Left column (70%): Muro teaser + Armería ===== -->
         <div>
-          <div class="muro-panel" style="width:100%;">
-            <div class="muro-panel-header">
-              <img src="/public/muro.png" alt="Muro de Primeros" loading="lazy" decoding="async" />
-              <span class="muro-panel-title">Muro de Primeros del Reino</span>
+          <div class="hl-panel" style="width:100%; border-color:#d4a84344; box-shadow:0 0 25px rgba(212,168,67,0.08), 0 12px 40px rgba(0,0,0,0.5);">
+            <div class="hl-panel-header" style="background:linear-gradient(180deg, rgba(212,168,67,0.12) 0%, rgba(5,13,24,0.3) 100%); border-bottom-color:#d4a84322;">
+              <img src="/public/muro.png" alt="Muro de Primeros del Reino" loading="lazy" decoding="async" style="width:36px; height:36px; object-fit:cover; border-radius:8px; border:1px solid #f0c85055; box-shadow:0 0 10px rgba(240,200,80,0.2);" />
+              <span class="hl-panel-title" style="color:#f0c850; text-shadow:0 0 10px rgba(212,168,67,0.3);">Muro de Primeros del Reino</span>
             </div>
-            <div class="muro-panel-body">
-              <p class="muro-intro">
-                El servidor acaba de abrir sus puertas y el trono está vacío. Esta es tu oportunidad de dejar una marca imborrable en la comunidad. Desde el primer jugador en alcanzar el nivel 80 hasta el maestro indiscutible de cada profesión, los hitos de esta tabla están disponibles y buscan un nombre. Sigue el progreso en tiempo real, elige tu objetivo y demuestra tu dominio.
+            <div class="hl-panel-body">
+              <p style="font-family:'Cinzel',Georgia,serif; font-size:0.9rem; line-height:1.8; color:#d4c080; margin-bottom:1rem;">
+                ¿Quién será el primero en llegar al nivel 80, derrotar a un jefe de banda o dominar una profesión? La carrera ya ha empezado: consulta qué logros tienen dueño, cuáles siguen libres y prepara tu propia hazaña en la nueva página de <strong style="color:#f0c850;">Primeros del Reino</strong>.
               </p>
-              <p style="font-family:'Cinzel',Georgia,serif; font-size:0.82rem; line-height:1.7; color:#8a7a50; margin:0.75rem 0 1.5rem; text-align:center;">
-                Los personajes que utilizan la promoción no pueden conseguir los logros de Primero del Reino Nivel 80.
-              </p>
-
-              <!-- Achievement cards -->
-              <div class="achievement-grid" id="achievementGrid">
-                <div class="achievement-card loading">
-                  <div class="achievement-card-placeholder">Cargando...</div>
-                </div>
-              </div>
-              <div class="ach-refresh-note" id="achRefreshNote" style="display:none;"></div>
+              <a href="/primeros-del-reino"
+                 style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.7rem 1.75rem;
+                        font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:0.85rem; font-weight:700; letter-spacing:0.06em;
+                        color:#1a1208; background:linear-gradient(135deg,#f0c850 0%,#d4a843 50%,#b8861e 100%);
+                        border:1px solid #f0c85088; border-radius:10px; text-decoration:none; cursor:pointer;
+                        box-shadow:0 0 20px rgba(212,168,67,0.3), 0 4px 16px rgba(0,0,0,0.3); transition:all 0.3s ease;"
+                 onmouseover="this.style.boxShadow='0 0 32px rgba(212,168,67,0.5), 0 6px 20px rgba(0,0,0,0.4)'; this.style.transform='translateY(-2px)';"
+                 onmouseout="this.style.boxShadow='0 0 20px rgba(212,168,67,0.3), 0 4px 16px rgba(0,0,0,0.3)'; this.style.transform='translateY(0)';">
+                Abrir el Muro de Primeros
+              </a>
             </div>
           </div>
 
@@ -1492,115 +1312,6 @@
     updateProgress();
   })();
   </script>
-
-  <script>
-  (function () {
-    'use strict';
-
-    var CATEGORY_LABELS = {
-      general:    'General',
-      raids:      'Bandas',
-      class:      'Clase',
-      race:       'Raza',
-      profession: 'Profesión',
-      reputation: 'Reputación'
-    };
-
-    var grid = document.getElementById('achievementGrid');
-    var noteEl = document.getElementById('achRefreshNote');
-    if (!grid) return;
-
-    function escapeHtml(s) {
-      var d = document.createElement('div');
-      d.textContent = s;
-      return d.innerHTML;
-    }
-
-    function buildFilledCard(entry) {
-      var icon = entry.icon_medium || entry.icon_large || entry.icon_small || '';
-      var claimed = entry.claimed === true;
-      var dateStr = entry.date || '';
-      var parts = dateStr.split(/[- :]/);
-      if (parts.length >= 3) {
-        dateStr = parts[2] + '/' + parts[1] + '/' + parts[0];
-        if (parts[3]) dateStr += ' ' + parts[3] + ':' + (parts[4] || '00');
-      }
-
-      var cls = 'achievement-card filled' + (claimed ? '' : ' unclaimed');
-      var html = '<div class="' + cls + '">';
-      if (icon) {
-        html += '<img class="ach-icon' + (claimed ? '' : ' ach-icon-locked') + '" src="' + escapeHtml(icon) + '" alt="' + escapeHtml(entry.name || entry.label || '') + '" loading="lazy" />';
-      }
-      html += '<div class="ach-name">' + escapeHtml(entry.name || entry.label || '') + '</div>';
-      if (claimed) {
-        html += '<div class="ach-character">' + escapeHtml(entry.character_name || '') + '</div>';
-        html += '<div class="ach-date">' + escapeHtml(dateStr) + '</div>';
-      } else {
-        html += '<div class="ach-vacant">Sin reclamar</div>';
-      }
-      html += '</div>';
-      return html;
-    }
-
-    function renderError(msg) {
-      grid.innerHTML = '<div class="ach-error">' + escapeHtml(msg || 'No se pudo cargar el muro.') + '</div>';
-    }
-
-    function renderData(data) {
-      var entries = data.entries || [];
-      if (entries.length === 0) {
-        grid.innerHTML = '<div class="achievement-card"><div class="achievement-card-placeholder">Aún no hay primeros del reino. ¡Sé el primero!</div></div>';
-        return;
-      }
-
-      // Show claimed achievements first, then unclaimed ones.
-      var claimed = [];
-      var unclaimed = [];
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].claimed === true) {
-          claimed.push(entries[i]);
-        } else {
-          unclaimed.push(entries[i]);
-        }
-      }
-      var sorted = claimed.concat(unclaimed);
-
-      var html = '';
-      for (var i = 0; i < sorted.length; i++) {
-        html += buildFilledCard(sorted[i]);
-      }
-      grid.innerHTML = html;
-
-      if (data.updated_at && noteEl) {
-        var d = data.updated_at;
-        var dp = d.split(/[- :]/);
-        var fmt = '';
-        if (dp.length >= 3) fmt = dp[2] + '/' + dp[1] + '/' + dp[0] + ' ' + (dp[3] || '') + ':' + (dp[4] || '00');
-        noteEl.textContent = 'Última actualización: ' + fmt;
-        noteEl.style.display = 'block';
-      }
-    }
-
-    function fetchRealmFirst() {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', '/api/realmfirst.php', true);
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState !== 4) return;
-        if (xhr.status === 200) {
-          try {
-            var data = JSON.parse(xhr.responseText);
-            if (data && data.ok) {
-              renderData(data);
-              return;
-            }
-          } catch (e) {}
-          renderError();
-        } else {
-          renderError();
-        }
-      };
-      xhr.send();
-    }
 
     fetchRealmFirst();
   })();

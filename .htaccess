@@ -133,6 +133,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^miticas-plus/?$ /miticas-plus.html [L]
 
+# Clean URL: /primeros-del-reino -> /primeros-del-reino.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^primeros-del-reino/?$ /primeros-del-reino.html [L]
+
 # Clean URL: /arenas -> /arenas.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

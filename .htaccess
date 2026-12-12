@@ -108,6 +108,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^guias/([a-z0-9-]+)/?$ /guias/$1.html [L]
 
+# Clean URL: /guias -> /guias.html (índice de guías)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^guias/?$ /guias.html [L]
+
 # Clean URL: /kyra-brilloetéreo -> /kyra-brilloetéreo.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

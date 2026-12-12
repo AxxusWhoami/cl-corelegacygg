@@ -34,7 +34,6 @@ Sitio web del servidor privado de World of Warcraft: Wrath of the Lich King (Wot
 │   ├── core.js             # Efectos UI: nieve, scroll, nav movil, back-to-top
 │   ├── tailwind-input.css  # Entrada de Tailwind (directivas @tailwind)
 │   ├── tailwind.css        # Salida compilada (generada por build)
-│   ├── guias.js            # Sistema de guias interactivas (modal + deep linking)
 │   ├── legal.js            # Modales legales (TOS + Privacidad + deep linking)
 │   ├── *.webp / *.png      # Imagenes del sitio (hero, features, iconos)
 │   ├── *.woff2             # Fuentes Cinzel y Cinzel Decorative
@@ -46,7 +45,8 @@ Sitio web del servidor privado de World of Warcraft: Wrath of the Lich King (Wot
 ├── public/
 │   └── *.webp              # Imagenes optimizadas (features, paneles)
 │
-├── sitemap.xml             # Sitemap (7 URLs)
+├── guias/                  # Paginas de guias individuales (guias/<slug>.html)
+├── sitemap.xml             # Sitemap (28 URLs)
 ├── robots.txt               # Allow all, disallow /api/, permite bots de IA
 ├── site.webmanifest        # PWA manifest
 └── favicon.*               # Favicons (svg, ico, png)
@@ -65,11 +65,8 @@ Pagina principal con SEO completo en espanol. Incluye:
 
 ### `comunidad.html` — Comunidad
 - **Muro de Primeros del Reino**: tarjeta de acceso a la landing `/primeros-del-reino` (datos en vivo desde `api/realmfirst.php`)
-- **Guias interactivas**: sistema de modales con deep linking (`/guias/<slug>`)
-- Guias disponibles:
-  - `guia-de-descarga-e-inicio-rapido` — Descarga e instalacion
-  - `requisitos-de-hardware` — Requisitos del sistema
-  - `guia-addon-dungeonclear` — Addon DungeonClear (bot tanque)
+- **Teaser de Guías**: tarjeta de acceso al índice `/guias`
+- Paneles de Recluta a un Amigo, destacados y migraciones
 
 ### `info-changelog.html` — Informacion y Changelog
 - Tarjetas de informacion con 4 variantes de color (oro, escarcha, hielo, matriz)
@@ -104,13 +101,15 @@ Efectos visuales del lado del cliente:
 - Animaciones reveal al hacer scroll (IntersectionObserver)
 - Boton volver arriba
 
-### `assets/guias.js`
-Sistema de guias interactivas:
-- Objeto `GUIDES` con todas las guias (titulo, icono, HTML, meta SEO, JSON-LD)
-- Renderizado automatico de tarjetas en la pagina de comunidad
-- Apertura en modal con deep linking (`/guias/<slug>`)
-- Acordeon FAQ con inyeccion de JSON-LD `FAQPage`
-- Actualizacion dinamica de `document.title` y meta description
+### `guias.html` — Índice de Guías
+Landing `/guias` con el índice de las 6 guías individuales de `guias/`:
+- Hero con titular y lead introductorio
+- Cuadrícula de tarjetas (icono, título, descripción y enlace a `/guias/<slug>`)
+- SEO completo: canonical, hreflang, Open Graph, JSON-LD `CollectionPage` + `BreadcrumbList`
+- Entrada "Guías" en el desplegable Comunidad de todas las páginas
+
+### `guias/<slug>.html` — Guías individuales
+Seis páginas standalone (cabecera simplificada con enlace activo a `/guias`, botón "Volver a Guías", FAQ acordeón, nav "Guías relacionadas").
 
 ### `assets/legal.js`
 Modales legales (TOS y Politica de Privacidad):
@@ -135,7 +134,7 @@ Compilado con `npm run build`. Entrada: `assets/tailwind-input.css` -> Salida: `
 
 - Meta tags en espanol en todas las paginas
 - JSON-LD estructural multipagina (`WebSite`, `VideoGame`, `Organization`, `FAQPage`, `BreadcrumbList`, `SpeakableSpecification`)
-- Sitemap con 7 URLs y prioridades
+- Sitemap con 28 URLs y prioridades
 - `robots.txt` permite bots de IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)
 - URLs limpias via `.htaccess` y `serve.json`
 
@@ -146,7 +145,8 @@ Compilado con `npm run build`. Entrada: `assets/tailwind-input.css` -> Salida: `
 | `/` | `index.html` | Directo |
 | `/comunidad` | `comunidad.html` | Rewrite |
 | `/info-changelog` | `info-changelog.html` | Rewrite |
-| `/guias/<slug>` | `comunidad.html` | Rewrite + JS abre modal |
+| `/guias` | `guias.html` | Rewrite |
+| `/guias/<slug>` | `guias/<slug>.html` | Rewrite |
 | `/terminos-de-servicio` | `index.html` | Rewrite + JS abre modal |
 | `/politica-de-privacidad` | `index.html` | Rewrite + JS abre modal |
 

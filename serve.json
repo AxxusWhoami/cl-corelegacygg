@@ -35,6 +35,12 @@
     { "source": "/challenge-modes", "destination": "/challenge-modes.html" },
     { "source": "/challenge-modes/", "destination": "/challenge-modes.html" },
     { "source": "/discord", "destination": "/discord.html" },
-    { "source": "/discord/", "destination": "/discord.html" }
+    { "source": "/discord/", "destination": "/discord.html" },
+    { "source": "/guias", "destination": "/guias.html" },
+    { "source": "/guias/", "destination": "/guias.html" },
+    { "source": "/primeros-del-reino", "destination": "/primeros-del-reino.html" },
+    { "source": "/primeros-del-reino/", "destination": "/primeros-del-reino.html" },
+    { "source": "/arenas", "destination": "/arenas.html" },
+    { "source": "/arenas/", "destination": "/arenas.html" }
   ]
 }

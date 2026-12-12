@@ -11,15 +11,13 @@
   var STRIDE = CELL + GAP;
   var COLS = 4;
   var ROWS = 11;
-  var API_URL = '/api/analizar-build.php';
   var STORAGE_KEY = 'corelegacy.talentBuilds.v1';
   var MAX_SAVED = 40;
-  var ANALYSIS_TIMEOUT = 45000;
   var GRID_W = COLS * CELL + (COLS - 1) * GAP;
   var GRID_H = ROWS * CELL + (ROWS - 1) * GAP;
 
   var classes = window.TALENT_DATA.classes;
-  var state = { classId: classes[0].id, points: {}, title: '', goal: 'general', removeMode: false };
+  var state = { classId: classes[0].id, points: {}, title: '', removeMode: false };
 
   function $(id) { return document.getElementById(id); }
 
@@ -385,30 +383,6 @@
     showToast('Talentos reiniciados');
   }
 
-  function buildForAnalysis() {
-    var cls = currentClass();
-    var talents = [];
-    cls.trees.forEach(function (tree, treeIndex) {
-      tree.talents.forEach(function (talent, talentIndex) {
-        var rank = rankOf(treeIndex, talentIndex);
-        if (rank > 0) {
-          talents.push({ tree: tree.name, name: talent.name, rank: rank, maxRank: talent.maxRank });
-        }
-      });
-    });
-    var distribution = cls.trees.map(function (tree, treeIndex) {
-      return { tree: tree.name, points: pointsInTree(treeIndex) };
-    });
-    return {
-      class: cls.name,
-      classId: state.classId,
-      goal: state.goal,
-      total: totalPoints(),
-      distribution: distribution,
-      talents: talents,
-    };
-  }
-
   function cellCenterX(col) { return col * STRIDE + CELL / 2; }
   function cellCenterY(row) { return row * STRIDE + CELL / 2; }
 
@@ -512,15 +486,6 @@
     }).join('');
   }
 
-  function renderGoals() {
-    if (typeof document.querySelectorAll !== 'function') return;
-    document.querySelectorAll('.goal-button').forEach(function (button) {
-      var active = button.getAttribute('data-goal') === state.goal;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  }
-
   function showTooltip(treeIndex, talentIndex, x, y) {
     var tooltip = $('tooltip');
     if (!tooltip) return;
@@ -556,14 +521,6 @@
     if (tooltip) tooltip.classList.remove('visible');
   }
 
-  function setAnalysis(message, isError) {
-    var result = $('analysisResult');
-    if (!result) return;
-    result.hidden = false;
-    result.classList.toggle('error', Boolean(isError));
-    result.textContent = message;
-  }
-
   function talentTarget(element) {
     if (!element || !element.closest) return null;
     var cell = element.closest('[data-talent]');
@@ -577,7 +534,6 @@
   function render() {
     renderClasses();
     renderTrees();
-    renderGoals();
     renderSaved();
     updateShareUrl();
     var nameInput = $('buildName');
@@ -691,49 +647,6 @@
       });
     }
 
-    var goalList = $('goalList');
-    if (goalList) {
-      goalList.addEventListener('click', function (e) {
-        var button = e.target.closest('[data-goal]');
-        if (!button) return;
-        state.goal = button.getAttribute('data-goal');
-        renderGoals();
-      });
-    }
-
-    var analyzeButton = $('analyzeButton');
-    if (analyzeButton) {
-      analyzeButton.addEventListener('click', function () {
-        var controller = typeof AbortController === 'function' ? new AbortController() : null;
-        var timer = window.setTimeout(function () {
-          if (controller) controller.abort();
-        }, ANALYSIS_TIMEOUT);
-        analyzeButton.disabled = true;
-        analyzeButton.textContent = 'Analizando build...';
-        setAnalysis('La IA está revisando tu distribución de talentos...', false);
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(buildForAnalysis()),
-          signal: controller ? controller.signal : undefined,
-        }).then(function (response) {
-          return response.json().then(function (data) {
-            return { ok: response.ok, data: data };
-          });
-        }).then(function (result) {
-          if (!result.ok || !result.data || typeof result.data.analysis !== 'string' || result.data.analysis === '') {
-            throw new Error('invalid');
-          }
-          setAnalysis(result.data.analysis, false);
-        }).catch(function () {
-          setAnalysis('No se pudo completar el análisis ahora. Revisa la build e inténtalo de nuevo.', true);
-        }).finally(function () {
-          window.clearTimeout(timer);
-          analyzeButton.disabled = false;
-          analyzeButton.textContent = 'Analizar build con IA';
-        });
-      });
-    }
   }
 
   function init() {
@@ -771,7 +684,6 @@
     renderSaved: renderSaved,
     encodeBuild: encodeBuild,
     decodeBuild: decodeBuild,
-    buildForAnalysis: buildForAnalysis,
     render: render,
   };
 }());

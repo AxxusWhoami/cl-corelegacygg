@@ -197,28 +197,6 @@ test('decodeBuild rechaza códigos corruptos sin alterar el estado', () => {
   assert.equal(after, before);
 });
 
-test('buildForAnalysis solo incluye talentos con puntos y distribución de 3 árboles', () => {
-  const TC = loadMotor();
-  const mago = TC.classes.find((c) => c.id === 'mago');
-  const t0 = mago.trees[0].talents[0];
-  TC.state.classId = 'mago';
-  TC.state.goal = 'pvp';
-  TC.state.points = TC.sanitizePoints({ [`mago-0-0`]: Math.min(2, t0.maxRank) }, 'mago');
-  const payload = TC.buildForAnalysis();
-  assert.equal(payload.classId, 'mago');
-  assert.equal(payload.goal, 'pvp');
-  assert.ok(payload.class && payload.class.length > 0);
-  assert.equal(payload.total, TC.totalPoints());
-  assert.ok(payload.total > 0);
-  assert.equal(payload.distribution.length, 3);
-  assert.ok(payload.talents.length >= 1);
-  for (const talent of payload.talents) {
-    assert.ok(talent.rank > 0, 'solo talentos con puntos');
-    assert.ok(talent.maxRank >= talent.rank, 'el rango no puede superar el máximo');
-    assert.ok(talent.tree && talent.name);
-  }
-});
-
 test('builds guardadas: listar, cargar y eliminar en localStorage sin duplicados, y no guarda builds vacías', () => {
   const TC = loadMotor();
   TC.state.points = TC.sanitizePoints({ 'warrior-0-1': 3 }, 'warrior');

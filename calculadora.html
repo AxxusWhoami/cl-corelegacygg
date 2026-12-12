@@ -165,14 +165,6 @@
     .build-name-input { width:180px; padding:8px 10px; border:1px solid rgba(101,211,245,.28); border-radius:8px; background:rgba(1,10,20,.56); color:#dff4ff; font:600 .74rem 'Cinzel',serif; }
     .build-name-input:focus { outline:none; border-color:var(--calc-accent); box-shadow:0 0 10px rgba(101,211,245,.25); }
     .share-status { color:var(--calc-success); font-size:.72rem; align-self:center; min-height:1em; }
-    .ai-panel { margin:4px 0 18px; padding:15px 16px; border:1px solid rgba(114,221,169,.24); border-radius:11px; background:linear-gradient(120deg,rgba(15,66,59,.32),rgba(6,27,42,.62)); }
-    .ai-panel strong { color:#a9f4d0; font-family:'Cinzel Decorative',serif; font-size:.8rem; }
-    .ai-panel p { color:#9dbfc0; margin:6px 0 12px; font-size:.7rem; line-height:1.55; }
-    .goal-list { display:flex; flex-wrap:wrap; gap:6px; }
-    .goal-button { border:1px solid rgba(114,221,169,.28); border-radius:7px; padding:7px 9px; color:#a9d4cc; background:rgba(8,48,45,.42); font:600 .65rem 'Cinzel',serif; cursor:pointer; transition:all .2s; }
-    .goal-button:hover, .goal-button.active { color:#06231d; border-color:#a9f4d0; background:#a9f4d0; }
-    .analysis-result { margin-top:12px; padding:13px; border-left:2px solid #72dda9; border-radius:0 7px 7px 0; background:rgba(2,18,28,.5); color:#d3eee2; font-size:.74rem; line-height:1.7; white-space:pre-wrap; }
-    .analysis-result.error { color:#ffc6b8; border-left-color:#ef947d; }
     .trees { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .tree { min-width:0; overflow:hidden; border:1px solid rgba(101,211,245,.2); border-radius:11px; background-color:rgba(2,15,28,.82); background-repeat:no-repeat; background-position:center; background-size:cover; }
     .tree-head { padding:13px 12px 12px; background:linear-gradient(135deg,rgba(31,104,143,.35),rgba(5,27,44,.45)); border-bottom:1px solid rgba(101,211,245,.16); }
@@ -289,18 +281,6 @@
           <button id="saveButton" class="btn" type="button">Guardar build</button>
           <span id="shareStatus" class="share-status" role="status"></span>
         </div>
-        <section class="ai-panel" aria-labelledby="aiTitle">
-          <div><strong id="aiTitle">Analiza mi build con IA</strong><p>Recibe una revisión rápida de eficiencia y recomendaciones adaptadas a tu objetivo.</p></div>
-          <div class="goal-list" id="goalList" role="group" aria-label="Objetivo del análisis">
-            <button class="goal-button active" type="button" data-goal="general" aria-pressed="true">Análisis general</button>
-            <button class="goal-button" type="button" data-goal="icc" aria-pressed="false">Optimizar para ICC</button>
-            <button class="goal-button" type="button" data-goal="pvp" aria-pressed="false">Optimizar para PvP</button>
-            <button class="goal-button" type="button" data-goal="ia" aria-pressed="false">Jugar con IA</button>
-            <button class="goal-button" type="button" data-goal="dungeons" aria-pressed="false">Optimizar mazmorras</button>
-          </div>
-          <button id="analyzeButton" class="btn" type="button" style="margin-top:11px;border-color:rgba(114,221,169,.5);color:#c8ffe3;background:rgba(30,123,99,.35);">Analizar build con IA</button>
-          <div id="analysisResult" class="analysis-result" hidden role="status"></div>
-        </section>
         <div id="trees" class="trees"></div>
         <section class="saved-card" aria-labelledby="savedTitle">
           <strong id="savedTitle">Mis builds guardadas</strong>

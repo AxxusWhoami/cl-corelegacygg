@@ -101,7 +101,8 @@
     if (toggles.length === 0) return;
     toggles.forEach(function (toggle) {
       toggle.addEventListener('click', function () {
-        var panel = toggle.nextElementSibling;
+        var group = toggle.closest('.nav-dropdown-group');
+        var panel = group ? group.nextElementSibling : toggle.nextElementSibling;
         if (!panel) return;
         var open = panel.style.display === 'block';
         panel.style.display = open ? 'none' : 'block';

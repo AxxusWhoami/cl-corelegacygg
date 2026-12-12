@@ -303,6 +303,8 @@ body {
 }
 .nav-mobile-dropdown-panel { display: none; padding-left: 1rem; }
 .nav-mobile-dropdown-toggle.open .nav-dropdown-arrow { transform: rotate(180deg); }
+.nav-dropdown-group { display: flex; align-items: center; justify-content: space-between; }
+.nav-dropdown-group .nav-mobile-dropdown-toggle { width: auto; }
 
 /* ===== Reveal on scroll ===== */
 .reveal { opacity: 0; }

@@ -2,7 +2,8 @@
   'use strict';
 
   var SSO_COOKIE = 'cl_sso_token';
-  var API_URL = 'https://apis.corelegacy.gg/api.php';
+  // La API de sesion vive en accounts.corelegacy.gg (apis.corelegacy.gg devuelve 404)
+  var API_URL = 'https://accounts.corelegacy.gg/api.php';
   var ACCOUNTS_URL = 'https://accounts.corelegacy.gg';
   var SESSION_CACHE_KEY = 'cl_sso_session';
   var CACHE_TTL_MS = 5 * 60 * 1000;
@@ -48,9 +49,10 @@
   function validateSession(token) {
     var cached = readCache(token);
     if (cached) return Promise.resolve({ ok: true, data: cached.data, fromCache: true });
+    var headers = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
     return fetch(API_URL + '?function=validate-session', {
       method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      headers: headers,
       body: '{}',
       credentials: 'omit',
       mode: 'cors'
@@ -59,8 +61,23 @@
       return res.json().then(function (json) {
         var data = json && json.data;
         if (!data || !data.username) return { ok: false, status: res.status };
-        writeCache(token, data);
-        return { ok: true, data: data };
+        // La validacion no incluye el apodo; pedirlo por separado y fallar en silencio
+        return fetch(API_URL + '?function=get-account-data', {
+          method: 'POST',
+          headers: headers,
+          body: '{}',
+          credentials: 'omit',
+          mode: 'cors'
+        }).then(function (res2) {
+          if (res2 && res2.ok) {
+            return res2.json().then(function (json2) {
+              var d2 = json2 && json2.data;
+              if (d2 && d2.nickname) data.nickname = d2.nickname;
+              return { ok: true, data: data };
+            }).catch(function () { return { ok: true, data: data }; });
+          }
+          return { ok: true, data: data };
+        }).catch(function () { return { ok: true, data: data }; });
       });
     }).catch(function () {
       return { ok: false, status: 0, networkError: true };

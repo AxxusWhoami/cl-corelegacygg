@@ -114,7 +114,7 @@ Seis páginas standalone (cabecera simplificada con enlace activo a `/guias`, bo
 
 ### `assets/sso.js`
 Inicio de sesión único (SSO) con `accounts.corelegacy.gg`:
-- Lee la cookie compartida `cl_sso_token` (dominio `.corelegacy.gg`) y valida la sesión vía POST a `https://apis.corelegacy.gg/api.php?function=validate-session` (Bearer token)
+- Lee la cookie compartida `cl_sso_token` (dominio `.corelegacy.gg`) y valida la sesión vía POST a `https://accounts.corelegacy.gg/api.php?function=validate-session` (Bearer token); después pide `get-account-data` para obtener el apodo (fallback silencioso si no está disponible)
 - Muestra un icono de usuario tras "Armería" en el menú: sin sesión → "Iniciar sesión" (redirige a `accounts.corelegacy.gg/?return_to=<url actual>`); con sesión → nombre de usuario + "Mi cuenta" + "Cerrar sesión"
 - Logout: POST a `api.php?function=logout` con Bearer, limpia estado local y recarga
 - Cachea la validación en `sessionStorage` (5 min) para no repetir la llamada en cada página; el token nunca se registra ni se envía a dominios distintos de la API

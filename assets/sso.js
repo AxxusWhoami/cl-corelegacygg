@@ -125,12 +125,15 @@
     '</div>';
 
   var mobileHtml =
-    '<div class="nav-link block" id="ssoMobileName" style="display:none;color:var(--gold-bright,#f0c850);font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;"></div>' +
-    '<div class="nav-dropdown-group" id="ssoMobileGroup">' +
-      '<a class="nav-link block" id="ssoMobileLogin" style="flex:1;display:none;">Iniciar sesión</a>' +
-      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer" style="flex:1;display:none;">Gestión de cuentas</a>' +
+    '<button type="button" class="nav-link block nav-mobile-dropdown-toggle" id="ssoMobileToggle" aria-expanded="false" style="display:none;color:var(--gold-bright,#f0c850);font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-align:left;">' +
+      '<span id="ssoMobileName"></span>' +
+      '<span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span>' +
+    '</button>' +
+    '<div class="nav-mobile-dropdown-panel" id="ssoMobilePanel">' +
+      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer" style="display:none;">Gestión de cuentas</a>' +
+      '<a class="nav-link block" id="ssoMobileLogout" style="display:none;">Cerrar sesión</a>' +
     '</div>' +
-    '<a class="nav-link block" id="ssoMobileLogout" style="display:none;">Cerrar sesión</a>';
+    '<a class="nav-link block" id="ssoMobileLogin" style="display:none;">Iniciar sesión</a>';
 
   function insertSlots() {
     var desktopAnchor = document.querySelector('#navMenu a[href="https://armeria.corelegacy.gg"]');
@@ -138,7 +141,7 @@
       desktopAnchor.insertAdjacentHTML('afterend', menuHtml);
     }
     var mobileNav = document.getElementById('mobileNav');
-    if (mobileNav && !document.getElementById('ssoMobileGroup')) {
+    if (mobileNav && !document.getElementById('ssoMobileToggle')) {
       mobileNav.insertAdjacentHTML('beforeend', mobileHtml);
     }
   }
@@ -164,11 +167,14 @@
   }
 
   function setMobileMode(authed) {
-    var nameEl = document.getElementById('ssoMobileName');
+    var toggle = document.getElementById('ssoMobileToggle');
     var login = document.getElementById('ssoMobileLogin');
     var account = document.getElementById('ssoMobileAccount');
     var logoutLink = document.getElementById('ssoMobileLogout');
-    if (nameEl) { nameEl.style.display = authed ? 'block' : 'none'; nameEl.textContent = window.__clSsoUsername || 'Cuenta'; }
+    if (toggle) { toggle.style.display = authed ? 'flex' : 'none'; toggle.style.alignItems = 'center'; toggle.style.justifyContent = 'space-between'; toggle.style.width = '100%';
+      var nameSpan = document.getElementById('ssoMobileName');
+      if (nameSpan) nameSpan.textContent = window.__clSsoUsername || 'Cuenta';
+    }
     if (login) login.style.display = authed ? 'none' : '';
     if (account) account.style.display = authed ? '' : 'none';
     if (logoutLink) logoutLink.style.display = authed ? '' : 'none';
@@ -216,6 +222,17 @@
           drop.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
         }
+      });
+    }
+    var mobileToggle = document.getElementById('ssoMobileToggle');
+    var mobilePanel = document.getElementById('ssoMobilePanel');
+    if (mobileToggle && mobilePanel && !mobileToggle.__ssoBound) {
+      mobileToggle.__ssoBound = true;
+      mobileToggle.addEventListener('click', function () {
+        var open = mobilePanel.style.display === 'block';
+        mobilePanel.style.display = open ? 'none' : 'block';
+        mobileToggle.setAttribute('aria-expanded', String(!open));
+        mobileToggle.classList.toggle('open', !open);
       });
     }
     var loginLink = document.getElementById('ssoPanelLogin');

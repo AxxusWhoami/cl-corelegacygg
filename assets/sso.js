@@ -154,7 +154,7 @@
     var panelLogout = document.getElementById('ssoPanelLogout');
     if (!drop) return;
     if (authed) {
-      if (icon) icon.style.display = 'none';
+      if (icon) icon.style.display = '';
       if (username) { username.style.display = 'inline'; username.style.color = 'var(--gold-bright, #f0c850)'; username.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelName) { panelName.style.display = 'block'; panelName.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelAccount) panelAccount.style.display = '';

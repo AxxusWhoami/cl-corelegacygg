@@ -101,16 +101,18 @@
         '<span id="ssoUsername" style="display:none;max-width:9rem;overflow:hidden;text-overflow:ellipsis;"></span>' +
       '</button>' +
       '<div class="nav-dropdown-panel" id="ssoPanel">' +
-        '<a class="nav-dropdown-item" id="ssoPanelAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer">Mi cuenta</a>' +
+        '<div id="ssoPanelName" style="display:none;padding:0.55rem 1rem 0.4rem;font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;color:var(--gold-bright,#f0c850);border-bottom:1px solid rgba(212,168,67,0.25);margin-bottom:0.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem;"></div>' +
+        '<a class="nav-dropdown-item" id="ssoPanelAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer">Gestión de cuentas</a>' +
         '<a class="nav-dropdown-item" id="ssoPanelLogin" style="display:none;">Iniciar sesión</a>' +
         '<a class="nav-dropdown-item" id="ssoPanelLogout" style="display:none;">Cerrar sesión</a>' +
       '</div>' +
     '</div>';
 
   var mobileHtml =
+    '<div class="nav-link block" id="ssoMobileName" style="display:none;color:var(--gold-bright,#f0c850);font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;"></div>' +
     '<div class="nav-dropdown-group" id="ssoMobileGroup">' +
       '<a class="nav-link block" id="ssoMobileLogin" style="flex:1;display:none;">Iniciar sesión</a>' +
-      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer" style="flex:1;display:none;">Mi cuenta</a>' +
+      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer" style="flex:1;display:none;">Gestión de cuentas</a>' +
     '</div>' +
     '<a class="nav-link block" id="ssoMobileLogout" style="display:none;">Cerrar sesión</a>';
 
@@ -129,19 +131,22 @@
     var drop = document.getElementById('ssoDropdown');
     var icon = document.getElementById('ssoIcon');
     var username = document.getElementById('ssoUsername');
+    var panelName = document.getElementById('ssoPanelName');
     var panelAccount = document.getElementById('ssoPanelAccount');
     var panelLogin = document.getElementById('ssoPanelLogin');
     var panelLogout = document.getElementById('ssoPanelLogout');
     if (!drop) return;
     if (authed) {
       if (icon) icon.style.display = 'none';
-      if (username) { username.style.display = 'inline'; username.textContent = window.__clSsoUsername || 'Cuenta'; }
+      if (username) { username.style.display = 'inline'; username.style.color = 'var(--gold-bright, #f0c850)'; username.textContent = window.__clSsoUsername || 'Cuenta'; }
+      if (panelName) { panelName.style.display = 'block'; panelName.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelAccount) panelAccount.style.display = '';
       if (panelLogin) panelLogin.style.display = 'none';
       if (panelLogout) panelLogout.style.display = '';
     } else {
       if (icon) icon.style.display = '';
-      if (username) username.style.display = 'none';
+      if (username) { username.style.display = 'none'; username.style.color = ''; }
+      if (panelName) panelName.style.display = 'none';
       if (panelAccount) panelAccount.style.display = 'none';
       if (panelLogin) panelLogin.style.display = '';
       if (panelLogout) panelLogout.style.display = 'none';
@@ -149,21 +154,24 @@
   }
 
   function setMobileMode(authed) {
+    var nameEl = document.getElementById('ssoMobileName');
     var login = document.getElementById('ssoMobileLogin');
     var account = document.getElementById('ssoMobileAccount');
     var logoutLink = document.getElementById('ssoMobileLogout');
+    if (nameEl) { nameEl.style.display = authed ? 'block' : 'none'; nameEl.textContent = window.__clSsoUsername || 'Cuenta'; }
     if (login) login.style.display = authed ? 'none' : '';
     if (account) account.style.display = authed ? '' : 'none';
     if (logoutLink) logoutLink.style.display = authed ? '' : 'none';
   }
 
-  function applyAuthed(username) {
-    window.__clSsoUsername = username;
+  function applyAuthed(data) {
+    var nickname = (data && (data.nickname || data.display_name)) || (data && data.username) || 'Cuenta';
+    window.__clSsoUsername = nickname;
     setMenuMode(true);
     setMobileMode(true);
     var nameEl = document.getElementById('ssoUsername');
-    if (nameEl) nameEl.textContent = username;
-    document.dispatchEvent(new CustomEvent('cl:sso-authenticated', { detail: { username: username } }));
+    if (nameEl) nameEl.textContent = nickname;
+    document.dispatchEvent(new CustomEvent('cl:sso-authenticated', { detail: { username: data && data.username, nickname: nickname } }));
   }
 
   function applyAnonymous() {
@@ -174,7 +182,8 @@
   function bindInteractions() {
     var toggle = document.getElementById('ssoToggle');
     var panel = document.getElementById('ssoPanel');
-    if (toggle && panel && !toggle.__ssoBound) {
+    var drop = document.getElementById('ssoDropdown');
+    if (toggle && panel && drop && !toggle.__ssoBound) {
       toggle.__ssoBound = true;
       toggle.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -238,7 +247,7 @@
     var token = readToken();
     if (!token) { applyAnonymous(); return; }
     validateSession(token).then(function (result) {
-      if (result.ok) { applyAuthed(result.data.username); }
+      if (result.ok) { applyAuthed(result.data); }
       else { clearCache(); applyAnonymous(); }
     });
   }

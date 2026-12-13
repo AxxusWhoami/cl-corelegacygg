@@ -115,7 +115,6 @@
     '<div class="nav-dropdown" id="ssoDropdown">' +
       '<button type="button" class="nav-link nav-dropdown-toggle" id="ssoToggle" aria-haspopup="true" aria-expanded="false" aria-label="Cuenta de usuario">' +
         '<span id="ssoIcon">' + svgUser(18) + '</span>' +
-        '<span id="ssoUsername" style="display:none;max-width:9rem;overflow:hidden;text-overflow:ellipsis;"></span>' +
       '</button>' +
       '<div class="nav-dropdown-panel" id="ssoPanel">' +
         '<div id="ssoPanelName" style="display:none;padding:0.55rem 1rem 0.4rem;font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;color:var(--gold-bright,#f0c850);border-bottom:1px solid rgba(212,168,67,0.25);margin-bottom:0.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem;"></div>' +
@@ -146,23 +145,17 @@
 
   function setMenuMode(authed) {
     var drop = document.getElementById('ssoDropdown');
-    var icon = document.getElementById('ssoIcon');
-    var username = document.getElementById('ssoUsername');
     var panelName = document.getElementById('ssoPanelName');
     var panelAccount = document.getElementById('ssoPanelAccount');
     var panelLogin = document.getElementById('ssoPanelLogin');
     var panelLogout = document.getElementById('ssoPanelLogout');
     if (!drop) return;
     if (authed) {
-      if (icon) icon.style.display = '';
-      if (username) { username.style.display = 'inline'; username.style.color = 'var(--gold-bright, #f0c850)'; username.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelName) { panelName.style.display = 'block'; panelName.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelAccount) panelAccount.style.display = '';
       if (panelLogin) panelLogin.style.display = 'none';
       if (panelLogout) panelLogout.style.display = '';
     } else {
-      if (icon) icon.style.display = '';
-      if (username) { username.style.display = 'none'; username.style.color = ''; }
       if (panelName) panelName.style.display = 'none';
       if (panelAccount) panelAccount.style.display = 'none';
       if (panelLogin) panelLogin.style.display = '';
@@ -186,8 +179,6 @@
     window.__clSsoUsername = nickname;
     setMenuMode(true);
     setMobileMode(true);
-    var nameEl = document.getElementById('ssoUsername');
-    if (nameEl) nameEl.textContent = nickname;
     document.dispatchEvent(new CustomEvent('cl:sso-authenticated', { detail: { username: data && data.username, nickname: nickname } }));
   }
 

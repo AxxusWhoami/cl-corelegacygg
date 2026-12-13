@@ -31,6 +31,7 @@ const pages = [
   { url: '/challenge-calculator', file: 'challenge-calculator.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/sobre-nosotros', file: 'sobre-nosotros.html', priority: '0.5', changefreq: 'monthly' },
   { url: '/soporte', file: 'soporte.php', priority: '0.9', changefreq: 'weekly' },
+  { url: '/transfiguracion', file: 'transfiguracion.html', priority: '0.8', changefreq: 'monthly' },
   { url: '/guias', file: 'guias.html', priority: '0.7', changefreq: 'weekly' },
   { url: '/guias/guia-de-descarga-e-inicio-rapido', file: 'guias/guia-de-descarga-e-inicio-rapido.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/requisitos-de-hardware', file: 'guias/requisitos-de-hardware.html', priority: '0.7', changefreq: 'monthly' },

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transfiguración en WoW WotLK 3.3.5a | CoRe Legacy</title>
+  <meta name="description" content="Descubre el sistema de transfiguración de CoRe Legacy para WoW WotLK 3.3.5a: cambia la apariencia de tu equipo, conserva tus estadísticas y administra conjuntos visuales completos." />
+  <meta name="keywords" content="transfiguración wow wotlk, transmog wow 3.3.5a, transfigurador core legacy, conjuntos transfiguración wow, apariencia armadura wow, servidor wow español" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="CoRe Legacy" />
+  <meta name="publisher" content="CoRe Legacy" />
+  <meta name="language" content="es-ES" />
+  <meta name="theme-color" content="#050d18" />
+  <link rel="canonical" href="https://corelegacy.gg/transfiguracion" />
+  <link rel="alternate" hreflang="es-ES" href="https://corelegacy.gg/transfiguracion" />
+  <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/transfiguracion" />
+  <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/transfiguracion" />
+
+  <meta property="og:title" content="Transfiguración en CoRe Legacy | WoW WotLK 3.3.5a" />
+  <meta property="og:description" content="Cambia el aspecto de tu equipo sin renunciar a tus estadísticas y guarda tus estilos favoritos en conjuntos de transfiguración." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://corelegacy.gg/transfiguracion" />
+  <meta property="og:site_name" content="CoRe Legacy" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://corelegacy.gg/assets/transfiguracion_web.webp" />
+  <meta property="og:image:alt" content="Sistema de transfiguración de CoRe Legacy" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="400" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Transfiguración en CoRe Legacy | WoW WotLK 3.3.5a" />
+  <meta name="twitter:description" content="Personaliza la apariencia de tu personaje, conserva tus estadísticas y administra conjuntos visuales completos." />
+  <meta name="twitter:image" content="https://corelegacy.gg/assets/transfiguracion_web.webp" />
+
+  <link rel="preload" as="image" href="/public/hero-citadel.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://accounts.corelegacy.gg" />
+  <link rel="preload" href="/assets/tailwind.css" as="style" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/core.css" />
+  <style>
+    .transmog-hero { position:relative; min-height:58vh; background:url('/public/hero-citadel.webp') center/cover; }
+    .transmog-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,10,25,.48),rgba(0,5,15,.35) 42%,#050d18 100%); pointer-events:none; }
+    .gold-divider { width:120px; height:2px; margin:0 auto; background:linear-gradient(90deg,transparent,rgba(255,215,0,.62),transparent); box-shadow:0 0 8px rgba(255,200,80,.25); border-radius:2px; }
+    .transmog-wrap { background:linear-gradient(180deg,#050d18 0%,#081420 50%,#050d18 100%); }
+    .transmog-panel { position:relative; border:1px solid rgba(77,189,232,.18); border-radius:16px; background:linear-gradient(145deg,rgba(8,28,46,.9),rgba(4,10,20,.96)); box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 24px rgba(77,189,232,.03); }
+    .transmog-panel h2 { font-family:'Cinzel Decorative','Cinzel',Georgia,serif; color:#d4f0ff; font-size:clamp(1.2rem,2.3vw,1.65rem); line-height:1.3; margin:0 0 1rem; }
+    .transmog-panel p { color:#b8d4e8; line-height:1.85; margin:0 0 1rem; }
+    .transmog-panel strong { color:#d4f0ff; }
+    .transmog-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .transmog-feature { padding:1.25rem; border:1px solid rgba(77,189,232,.16); border-radius:12px; background:rgba(4,14,26,.58); }
+    .transmog-feature-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin-bottom:.75rem; border:1px solid rgba(141,214,245,.38); border-radius:12px; color:#8dd6f5; font-family:'Cinzel Decorative',serif; font-size:1.15rem; }
+    .transmog-feature h3 { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:.92rem; line-height:1.45; margin:0 0 .45rem; }
+    .transmog-feature p { color:#9ab8ca; font-size:.82rem; line-height:1.7; margin:0; }
+    .npc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+    .npc-card { overflow:hidden; border:1px solid rgba(77,189,232,.22); border-radius:14px; background:#050d18; transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .npc-card:hover { transform:translateY(-4px); border-color:rgba(77,189,232,.58); box-shadow:0 0 26px rgba(77,189,232,.15); }
+    .npc-card img { display:block; width:100%; aspect-ratio:1.78; object-fit:cover; object-position:center; }
+    .npc-card-body { padding:1rem 1.15rem 1.2rem; }
+    .npc-card h3 { font-family:'Cinzel Decorative','Cinzel',Georgia,serif; color:#d4f0ff; font-size:1rem; margin:0 0 .4rem; }
+    .npc-card p { color:#9ab8ca; font-size:.82rem; line-height:1.7; margin:0; }
+    .step-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; counter-reset:steps; }
+    .step { counter-increment:steps; padding:1.3rem; border-left:2px solid rgba(141,214,245,.5); background:linear-gradient(90deg,rgba(26,159,212,.1),transparent); }
+    .step::before { content:'0' counter(steps); display:block; color:#8dd6f5; font-family:'Cinzel Decorative',serif; font-size:1.25rem; font-weight:700; margin-bottom:.65rem; }
+    .step h3 { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:.94rem; margin:0 0 .45rem; }
+    .step p { color:#9ab8ca; font-size:.82rem; line-height:1.7; margin:0; }
+    .faq-list { display:grid; gap:.85rem; }
+    .faq-item { padding:1.1rem 1.25rem; border:1px solid rgba(77,189,232,.16); border-radius:10px; background:rgba(4,14,26,.48); }
+    .faq-item h3 { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:.92rem; margin:0 0 .45rem; }
+    .faq-item p { color:#9ab8ca; font-size:.82rem; line-height:1.75; margin:0; }
+    .transmog-cta { display:inline-flex; align-items:center; justify-content:center; padding:.85rem 1.8rem; border:1px solid #8dd6f5; border-radius:10px; background:linear-gradient(135deg,#d4f0ff,#4bbde8); color:#050d18; font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:.82rem; font-weight:800; letter-spacing:.05em; text-decoration:none; box-shadow:0 0 24px rgba(77,189,232,.28); transition:transform .3s ease,box-shadow .3s ease; }
+    .transmog-cta:hover { transform:translateY(-2px); box-shadow:0 0 34px rgba(77,189,232,.48); }
+    .skip-link { position:fixed; top:-100px; left:1rem; z-index:10000; padding:.7rem 1.5rem; background:#1a9fd4; color:#fff; border-radius:0 0 10px 10px; text-decoration:none; }
+    .skip-link:focus { top:0; }
+    @media (max-width:768px) { .transmog-feature-grid,.npc-grid,.step-list { grid-template-columns:1fr; } .transmog-hero { min-height:52vh; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Transfiguración en CoRe Legacy",
+    "description":"Guía del sistema de transfiguración de CoRe Legacy para WoW Wrath of the Lich King 3.3.5a.",
+    "url":"https://corelegacy.gg/transfiguracion",
+    "inLanguage":"es-ES",
+    "isPartOf":{"@type":"WebSite","name":"CoRe Legacy","url":"https://corelegacy.gg/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Inicio","item":"https://corelegacy.gg/"},
+      {"@type":"ListItem","position":2,"name":"Transfiguración","item":"https://corelegacy.gg/transfiguracion"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"¿Qué es la transfiguración en CoRe Legacy?","acceptedAnswer":{"@type":"Answer","text":"La transfiguración permite cambiar la apariencia visual de armas y piezas de armadura equipadas por la de otros objetos compatibles, manteniendo intactas las estadísticas y engarces del equipo."}},
+      {"@type":"Question","name":"¿La transfiguración cambia las estadísticas de mi equipo?","acceptedAnswer":{"@type":"Answer","text":"No. La transfiguración modifica únicamente el aspecto visual. Las estadísticas, encantamientos y engarces pertenecen al objeto equipado y no se alteran."}},
+      {"@type":"Question","name":"¿Puedo guardar conjuntos de transfiguración?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes administrar conjuntos visuales para guardar combinaciones completas y cambiar de estilo con mayor rapidez cuando quieras preparar a tu personaje para otra actividad."}},
+      {"@type":"Question","name":"¿Dónde puedo transfigurar mi equipo?","acceptedAnswer":{"@type":"Answer","text":"Visita a un Tejedor de Distorsiones, como Dushar o Hashorm, y utiliza el servicio de transfiguración para revisar y aplicar tus apariencias."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#transmog-content" class="skip-link">Saltar al contenido</a>
+  <div id="snowContainer"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="header" style="background:linear-gradient(180deg,rgba(2,14,30,.92) 0%,rgba(2,14,30,.6) 80%,transparent 100%);backdrop-filter:blur(6px);border-bottom:1px solid transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <nav class="hidden md:flex items-center gap-1" id="navMenu">
+          <a class="nav-link" href="/" data-section="inicio">Inicio</a>
+          <a class="nav-link" href="/noticias">Noticias</a>
+          <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/guias">Guías</a><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/calculadora">Calculadora</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div></div>
+          <a class="nav-link" href="/soporte">Soporte</a>
+          <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+          <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
+        </nav>
+        <button id="mobileToggle" class="md:hidden text-ice-200 p-2" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobileNav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+      <div id="mobileNav" class="md:hidden hidden pb-4 flex-col gap-1" style="display:none;">
+        <a class="nav-link block" href="/">Inicio</a><a class="nav-link block" href="/noticias">Noticias</a>
+        <div class="nav-dropdown-group"><a class="nav-link block" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/guias">Guías</a><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/calculadora">Calculadora</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a></div>
+        <a class="nav-link block" href="/soporte">Soporte</a><a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a><a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="transmog-hero relative flex flex-col items-center justify-center overflow-hidden">
+      <div class="max-w-7xl mx-auto relative z-10 w-full" style="padding:7rem 1rem 3rem;"><div class="text-center reveal">
+        <p style="font-family:'Cinzel',Georgia,serif;color:#8dd6f5;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;margin-bottom:1rem;">Personaliza tu leyenda</p>
+        <h1 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif;font-weight:900;font-size:clamp(2rem,5.5vw,4rem);line-height:1.1;background:linear-gradient(180deg,#fff 0%,#d4f0ff 15%,#8dd6f5 35%,#4bbde8 60%,#0d6ea8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:textGlow 3s ease-in-out infinite;margin-bottom:1rem;">Transfiguración</h1>
+        <div class="gold-divider" style="margin-bottom:2rem;"></div>
+        <p style="max-width:760px;margin:0 auto;color:#c8e0f0;font-family:'Cinzel',Georgia,serif;font-size:1.05rem;line-height:1.85;">Tu equipo puede ser poderoso y tener tu propio estilo. Cambia la apariencia de tus armas y armaduras, conserva tus estadísticas y crea una identidad visual única en Azeroth.</p>
+      </div></div>
+    </section>
+
+    <section id="transmog-content" class="transmog-wrap relative pt-16 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,3rem);margin-bottom:1.5rem;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:center;">
+            <div><h2>¿Qué es la transfiguración?</h2><p>La transfiguración es el sistema que te permite reemplazar el aspecto visual de tus piezas equipadas por la apariencia de otros objetos compatibles que poseas.</p><p>El cambio es puramente estético: <strong>tus estadísticas, encantamientos y engarces permanecen intactos</strong>. Así puedes llevar el equipo que necesitas para progresar mientras muestras el conjunto que mejor representa a tu personaje.</p></div>
+            <img src="/assets/transfiguracion_web.webp" alt="Interfaz del sistema de transfiguración de CoRe Legacy" width="600" height="400" loading="lazy" style="width:100%;border-radius:12px;border:1px solid rgba(141,214,245,.28);" />
+          </div>
+        </div>
+
+        <div class="transmog-feature-grid reveal" style="margin-bottom:1.5rem;">
+          <article class="transmog-feature"><div class="transmog-feature-icon">✦</div><h3>Aspecto separado del poder</h3><p>Combina el rendimiento de tu equipo actual con la apariencia de tus objetos favoritos sin sacrificar ninguna estadística.</p></article>
+          <article class="transmog-feature"><div class="transmog-feature-icon">◆</div><h3>Estilo para cada ocasión</h3><p>Prepara una identidad para raids, PvP, mazmorras o simplemente para recorrer las capitales con tu conjunto preferido.</p></article>
+          <article class="transmog-feature"><div class="transmog-feature-icon">◇</div><h3>Tu colección, tus reglas</h3><p>Recupera apariencias de contenido clásico, combina piezas y construye un armario que haga reconocible a tu personaje.</p></article>
+        </div>
+
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;">
+          <div style="text-align:center;margin-bottom:1.5rem;"><h2>Encuentra a tu Tejedor de Distorsiones</h2><p style="max-width:720px;margin:0 auto;">Cuando quieras cambiar tu aspecto, busca a uno de los especialistas del reino. Dushar y Hashorm son los puntos de referencia para preparar tu siguiente conjunto.</p></div>
+          <div class="npc-grid">
+            <article class="npc-card"><img src="/assets/tejedor_de_distorsiones_dushar.png" alt="Tejedor de distorsiones Dushar, transfigurador" width="1024" height="1024" loading="lazy" /><div class="npc-card-body"><h3>Dushar</h3><p>Un Tejedor de Distorsiones listo para ayudarte a transformar el aspecto de tu equipo y dar forma a tu colección visual.</p></div></article>
+            <article class="npc-card"><img src="/assets/tejedor_de_distorsiones_hashorm.png" alt="Tejedor de distorsiones Hashorm, transfigurador" width="1024" height="1024" loading="lazy" /><div class="npc-card-body"><h3>Hashorm</h3><p>Otro punto de acceso al servicio de transfiguración para que puedas preparar tus apariencias durante tus aventuras.</p></div></article>
+          </div>
+        </div>
+
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;">
+          <h2>Requisitos para transfigurar</h2><p>Antes de aplicar una apariencia, asegúrate de tener preparados estos elementos:</p>
+          <ul style="display:grid;gap:.75rem;margin:1.25rem 0 0;padding:0;list-style:none;">
+            <li style="padding:.9rem 1rem;border-left:2px solid #8dd6f5;background:rgba(26,159,212,.08);color:#b8d4e8;line-height:1.7;"><strong>Un objeto equipado compatible:</strong> la pieza que quieres mostrar debe corresponder con el tipo de ranura y apariencia que vas a cambiar.</li>
+            <li style="padding:.9rem 1rem;border-left:2px solid #8dd6f5;background:rgba(26,159,212,.08);color:#b8d4e8;line-height:1.7;"><strong>La apariencia que quieres utilizar:</strong> conserva o consigue el objeto cuya apariencia quieras incorporar a tu colección.</li>
+            <li style="padding:.9rem 1rem;border-left:2px solid #8dd6f5;background:rgba(26,159,212,.08);color:#b8d4e8;line-height:1.7;"><strong>Acceso a un Tejedor de Distorsiones:</strong> visita a Dushar, Hashorm u otro transfigurador disponible en el reino.</li>
+            <li style="padding:.9rem 1rem;border-left:2px solid #8dd6f5;background:rgba(26,159,212,.08);color:#b8d4e8;line-height:1.7;"><strong>Una combinación que quieras guardar:</strong> revisa el resultado y administra el conjunto para volver a usarlo cuando quieras.</li>
+          </ul>
+        </div>
+
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;">
+          <div style="text-align:center;margin-bottom:1.5rem;"><h2>Cómo crear tu próximo estilo</h2><p style="max-width:720px;margin:0 auto;">El proceso está pensado para que pases de una idea a un conjunto completo sin perder tiempo.</p></div>
+          <div class="step-list"><article class="step"><h3>Elige tu base</h3><p>Equipa las piezas cuyas estadísticas vas a utilizar y decide qué partes quieres transformar.</p></article><article class="step"><h3>Construye la apariencia</h3><p>Busca las apariencias compatibles, combina colores y siluetas y revisa cómo queda el conjunto.</p></article><article class="step"><h3>Guarda y cambia</h3><p>Administra el conjunto para conservarlo y volver a cambiar de estilo cuando la ocasión lo pida.</p></article></div>
+        </div>
+
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);">
+          <h2>Administra conjuntos de transfiguración</h2><p>Un solo personaje puede tener muchas facetas. Guarda tus combinaciones favoritas como conjuntos visuales para no tener que reconstruirlas pieza a pieza.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin-top:1.25rem;"><div style="padding:1rem;border:1px solid rgba(77,189,232,.15);border-radius:10px;color:#b8d4e8;line-height:1.7;"><strong>Conjunto de raid</strong><br><span style="color:#9ab8ca;font-size:.84rem;">La presencia legendaria para tus noches de progresión.</span></div><div style="padding:1rem;border:1px solid rgba(77,189,232,.15);border-radius:10px;color:#b8d4e8;line-height:1.7;"><strong>Conjunto de PvP</strong><br><span style="color:#9ab8ca;font-size:.84rem;">Una silueta intimidante para entrar en la arena.</span></div><div style="padding:1rem;border:1px solid rgba(77,189,232,.15);border-radius:10px;color:#b8d4e8;line-height:1.7;"><strong>Conjunto de ciudad</strong><br><span style="color:#9ab8ca;font-size:.84rem;">Tu estilo personal para capitales y eventos.</span></div></div>
+        </div>
+
+        <div class="transmog-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-top:1.5rem;">
+          <h2>Preguntas frecuentes sobre transfiguración</h2><div class="faq-list"><article class="faq-item"><h3>¿La transfiguración cambia mis estadísticas?</h3><p>No. Solo cambia la apariencia visual; el poder, los encantamientos y los engarces siguen perteneciendo a tu equipo equipado.</p></article><article class="faq-item"><h3>¿Puedo combinar objetos de conjuntos diferentes?</h3><p>Sí. La idea es que puedas crear una apariencia propia combinando piezas compatibles y decidir qué conjunto representa mejor a tu personaje.</p></article><article class="faq-item"><h3>¿Puedo guardar más de un estilo?</h3><p>El sistema permite administrar conjuntos de transfiguración para conservar varias combinaciones y cambiar entre ellas con mayor comodidad.</p></article><article class="faq-item"><h3>¿La transfiguración sirve también para armas?</h3><p>Sí. Las armas también forman parte de la identidad visual de tu personaje y pueden integrarse en tus combinaciones cuando sean compatibles.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:3rem 1.5rem 3.5rem;background:linear-gradient(180deg,#020a14 0%,#050d18 60%,#020a14 100%);border-top:1px solid #1a3a5a33;text-align:center;"><div style="max-width:680px;margin:0 auto;"><div class="gold-divider" style="margin-bottom:1.5rem;"></div><h2 style="font-family:'Cinzel Decorative',Georgia,serif;color:#d4f0ff;font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 1rem;">Haz que tu personaje sea inconfundible</h2><p style="color:#b8d4e8;font-family:'Cinzel',Georgia,serif;line-height:1.8;margin:0 0 1.75rem;">Reúne tus apariencias favoritas y crea un estilo propio para cada aventura en CoRe Legacy.</p><a href="/guias" class="transmog-cta">Explorar las guías de la comunidad</a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="site-footer-bg"><div class="site-footer-content"><p class="site-footer-disclaimer">CoRe Legacy es un servidor privado de World of Warcraft: Wrath of the Lich King 3.3.5a. Todo el contenido relacionado con WoW es propiedad de Blizzard Entertainment.</p><div class="site-footer-links"><button class="site-footer-link" data-legal="tos">Términos de Servicio</button><span class="site-footer-sep">·</span><button class="site-footer-link" data-legal="privacy">Política de Privacidad</button><span class="site-footer-sep">·</span><a class="site-footer-link" href="/sobre-nosotros">Sobre nosotros</a></div><div class="site-footer-social"><a class="site-footer-social-link" href="https://www.facebook.com/corelegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a class="site-footer-social-link" href="https://discord.gg/62pvRzGhGM" target="_blank" rel="noopener noreferrer nofollow" aria-label="Discord de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><a class="site-footer-social-link" href="https://www.instagram.com/corelegacygg/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Instagram de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a class="site-footer-social-link" href="https://www.youtube.com/@CoReLegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="YouTube de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div><p class="site-footer-copy">© 2026 CoRe Legacy. Todos los derechos reservados.</p></div></div></footer>
+
+  <div id="legalTosModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTosTitle"><div class="legal-modal"><div class="legal-modal-header"><h1 class="legal-modal-title" id="legalTosTitle">Términos de Servicio</h1><button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button></div><div class="legal-modal-body"></div><div class="legal-modal-footer"><span class="legal-modal-note">CoRe Legacy — Términos de Servicio</span><button class="legal-modal-accept" type="button">Entendido</button></div></div></div>
+  <div id="legalPrivacyModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyTitle"><div class="legal-modal"><div class="legal-modal-header"><h1 class="legal-modal-title" id="legalPrivacyTitle">Política de Privacidad</h1><button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button></div><div class="legal-modal-body"></div><div class="legal-modal-footer"><span class="legal-modal-note">CoRe Legacy — Política de Privacidad</span><button class="legal-modal-accept" type="button">Entendido</button></div></div></div>
+  <script src="/assets/core.js"></script><script src="/assets/legal.js"></script><div class="reading-progress" id="readingProgress" aria-hidden="true"></div><button class="back-to-top" type="button" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+  <script>(function(){'use strict';var bar=document.getElementById('readingProgress');if(!bar)return;function updateProgress(){var st=window.scrollY||document.documentElement.scrollTop;var sh=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(sh>0?(st/sh)*100:0)+'%';}window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();})();</script><script src="/assets/sso.js" defer></script>
+</body>
+</html>

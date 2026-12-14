@@ -118,7 +118,8 @@
       '</button>' +
       '<div class="nav-dropdown-panel" id="ssoPanel">' +
         '<div id="ssoPanelName" style="display:none;padding:0.55rem 1rem 0.4rem;font-family:\'Cinzel\',Georgia,serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;color:var(--gold-bright,#f0c850);border-bottom:1px solid rgba(212,168,67,0.25);margin-bottom:0.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem;"></div>' +
-        '<a class="nav-dropdown-item" id="ssoPanelAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer">Gestión de cuentas</a>' +
+        '<a class="nav-dropdown-item" id="ssoPanelAccount" href="' + ACCOUNTS_URL + '/resumen" target="_blank" rel="noopener noreferrer">Gestión de cuentas</a>' +
+        '<a class="nav-dropdown-item" id="ssoPanelShop" href="' + ACCOUNTS_URL + '/compra-de-creditos" target="_blank" rel="noopener noreferrer">Tienda</a>' +
         '<a class="nav-dropdown-item" id="ssoPanelLogin" style="display:none;">Iniciar sesión</a>' +
         '<a class="nav-dropdown-item" id="ssoPanelLogout" style="display:none;">Cerrar sesión</a>' +
       '</div>' +
@@ -130,7 +131,8 @@
       '<span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span>' +
     '</button>' +
     '<div class="nav-mobile-dropdown-panel" id="ssoMobilePanel">' +
-      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '" target="_blank" rel="noopener noreferrer" style="display:none;">Gestión de cuentas</a>' +
+      '<a class="nav-link block" id="ssoMobileAccount" href="' + ACCOUNTS_URL + '/resumen" target="_blank" rel="noopener noreferrer" style="display:none;">Gestión de cuentas</a>' +
+      '<a class="nav-link block" id="ssoMobileShop" href="' + ACCOUNTS_URL + '/compra-de-creditos" target="_blank" rel="noopener noreferrer" style="display:none;">Tienda</a>' +
       '<a class="nav-link block" id="ssoMobileLogout" style="display:none;">Cerrar sesión</a>' +
     '</div>' +
     '<a class="nav-link block" id="ssoMobileLogin" style="display:none;">Iniciar sesión</a>';
@@ -150,17 +152,20 @@
     var drop = document.getElementById('ssoDropdown');
     var panelName = document.getElementById('ssoPanelName');
     var panelAccount = document.getElementById('ssoPanelAccount');
+    var panelShop = document.getElementById('ssoPanelShop');
     var panelLogin = document.getElementById('ssoPanelLogin');
     var panelLogout = document.getElementById('ssoPanelLogout');
     if (!drop) return;
     if (authed) {
       if (panelName) { panelName.style.display = 'block'; panelName.textContent = window.__clSsoUsername || 'Cuenta'; }
       if (panelAccount) panelAccount.style.display = '';
+      if (panelShop) panelShop.style.display = '';
       if (panelLogin) panelLogin.style.display = 'none';
       if (panelLogout) panelLogout.style.display = '';
     } else {
       if (panelName) panelName.style.display = 'none';
       if (panelAccount) panelAccount.style.display = 'none';
+      if (panelShop) panelShop.style.display = 'none';
       if (panelLogin) panelLogin.style.display = '';
       if (panelLogout) panelLogout.style.display = 'none';
     }
@@ -170,6 +175,7 @@
     var toggle = document.getElementById('ssoMobileToggle');
     var login = document.getElementById('ssoMobileLogin');
     var account = document.getElementById('ssoMobileAccount');
+    var shop = document.getElementById('ssoMobileShop');
     var logoutLink = document.getElementById('ssoMobileLogout');
     if (toggle) { toggle.style.display = authed ? 'flex' : 'none'; toggle.style.alignItems = 'center'; toggle.style.justifyContent = 'space-between'; toggle.style.width = '100%';
       var nameSpan = document.getElementById('ssoMobileName');
@@ -177,6 +183,7 @@
     }
     if (login) login.style.display = authed ? 'none' : '';
     if (account) account.style.display = authed ? '' : 'none';
+    if (shop) shop.style.display = authed ? '' : 'none';
     if (logoutLink) logoutLink.style.display = authed ? '' : 'none';
   }
 

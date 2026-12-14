@@ -52,15 +52,28 @@
     .cost-list li { padding:.9rem 1rem; border-left:2px solid #d4a843; background:rgba(212,168,67,.06); color:#b8d4e8; line-height:1.7; }
     .cost-list strong { color:#d4f0ff; }
     .pack-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .pack-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:1.75rem 1.1rem 1.4rem; border:1px solid rgba(77,189,232,.22); border-radius:14px; background:rgba(4,14,26,.66); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
-    .pack-card:hover { transform:translateY(-5px); border-color:rgba(212,168,67,.6); box-shadow:0 0 28px rgba(212,168,67,.16); }
-    .pack-card.featured { border-color:rgba(212,168,67,.55); background:linear-gradient(180deg,rgba(38,30,10,.55),rgba(4,14,26,.8)); }
-    .pack-badge { position:absolute; top:-.75rem; left:50%; transform:translateX(-50%); padding:.2rem .8rem; border-radius:999px; background:linear-gradient(135deg,#d4a843,#f0c850); color:#050d18; font-family:'Cinzel',Georgia,serif; font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
-    .pack-credits { font-family:'Cinzel Decorative','Cinzel',Georgia,serif; color:var(--gold-bright,#f0c850); font-size:1.7rem; font-weight:700; line-height:1.2; text-shadow:0 0 16px rgba(212,168,67,.35); }
-    .pack-label { color:#8dd6f5; font-family:'Cinzel',Georgia,serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; margin-top:.25rem; }
-    .pack-price { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:1.05rem; margin:.85rem 0 1.1rem; }
-    .pack-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:.7rem 1rem; border:1px solid #d4a843; border-radius:10px; background:linear-gradient(135deg,#f0c850,#c89030); color:#050d18; font-family:'Cinzel',Georgia,serif; font-size:.76rem; font-weight:800; letter-spacing:.06em; text-decoration:none; transition:transform .3s ease,box-shadow .3s ease; }
-    .pack-btn:hover { transform:translateY(-2px); box-shadow:0 0 22px rgba(212,168,67,.45); }
+    .pack-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; min-height:366px; padding:1.75rem 1.1rem 1.4rem; border:2px solid var(--quality); border-radius:14px; background:linear-gradient(180deg,var(--quality-bg),rgba(4,14,26,.9)); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .pack-card:hover { transform:translateY(-5px); border-color:var(--quality); box-shadow:0 0 28px var(--quality-glow); }
+    .pack-card.basic { --quality:#d9d9d9; --quality-bg:rgba(157,157,157,.08); --quality-glow:rgba(157,157,157,.28); }
+    .pack-card.advanced { --quality:#1eff00; --quality-bg:rgba(30,255,0,.06); --quality-glow:rgba(30,255,0,.25); }
+    .pack-card.heroic { --quality:#0070dd; --quality-bg:rgba(0,112,221,.08); --quality-glow:rgba(0,112,221,.3); }
+    .pack-card.epic { --quality:#a335ee; --quality-bg:rgba(163,53,238,.09); --quality-glow:rgba(163,53,238,.3); }
+    .pack-card.featured { box-shadow:0 0 18px var(--quality-glow); }
+    .pack-badge { position:absolute; top:-.75rem; left:50%; transform:translateX(-50%); padding:.2rem .8rem; border-radius:999px; background:linear-gradient(135deg,#ffb71b,#ffc933); color:#151515; font-family:'Cinzel',Georgia,serif; font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+    .pack-badge.value { background:linear-gradient(135deg,#ff6816,#f04a0c); color:#fff; }
+    .pack-name { color:var(--quality); font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:1.1rem; font-weight:700; line-height:1.2; text-transform:uppercase; }
+    .pack-credits { color:#ffc933; font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:1.7rem; font-weight:700; line-height:1.2; margin-top:.75rem; text-shadow:0 0 16px rgba(255,201,51,.35); }
+    .pack-label { color:#ffc933; font-family:'Cinzel',Georgia,serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; margin-top:.25rem; }
+    .pack-price { color:#f3f6fa; font-family:'Cinzel',Georgia,serif; font-size:1.7rem; font-weight:700; margin:.55rem 0 .55rem; }
+    .pack-bonus { min-height:1.5rem; color:#1eff00; font-family:'Cinzel',Georgia,serif; font-size:.78rem; font-weight:700; line-height:1.5; }
+    .pack-value { min-height:1.5rem; color:#7b838d; font-family:'Cinzel',Georgia,serif; font-size:.73rem; line-height:1.5; }
+    .pack-extra { min-height:1.5rem; color:#1eff00; font-family:'Cinzel',Georgia,serif; font-size:.78rem; font-weight:700; line-height:1.5; }
+    .pack-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; margin-top:auto; padding:.7rem 1rem; border:1px solid var(--quality); border-radius:10px; background:var(--quality); color:#fff; font-family:'Cinzel',Georgia,serif; font-size:.76rem; font-weight:800; letter-spacing:.06em; text-decoration:none; transition:filter .3s ease,transform .3s ease,box-shadow .3s ease; }
+    .pack-card.basic .pack-btn { color:#fff; background:linear-gradient(135deg,#d9d9d9,#a8a8a8); }
+    .pack-card.advanced .pack-btn { background:linear-gradient(135deg,#1eff00,#11bd00); color:#071107; }
+    .pack-card.heroic .pack-btn { background:linear-gradient(135deg,#1687ed,#0055ac); }
+    .pack-card.epic .pack-btn { background:linear-gradient(135deg,#a335ee,#7620ae); }
+    .pack-btn:hover { filter:brightness(1.12); transform:translateY(-2px); box-shadow:0 0 22px var(--quality-glow); }
     .pack-note { margin-top:1.1rem; color:#8ab0c8; font-size:.8rem; line-height:1.7; text-align:center; }
     .soon-note { margin-top:.5rem; padding:1.1rem 1.25rem; border:1px dashed rgba(212,168,67,.4); border-radius:12px; background:rgba(212,168,67,.05); color:#b8d4e8; line-height:1.8; }
     .soon-note strong { color:var(--gold-bright,#f0c850); }
@@ -167,26 +180,29 @@
         <div class="don-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;" id="paquetes">
           <div style="text-align:center;margin-bottom:1.75rem;"><h2>Paquetes de créditos</h2><p style="max-width:720px;margin:0 auto;">Estos son los paquetes de créditos disponibles. Elige el que prefieras y lo añadiremos a tu cuenta para que lo uses en la tienda.</p></div>
           <div class="pack-grid">
-            <article class="pack-card">
+            <article class="pack-card basic">
+              <div class="pack-name">Básico</div><div class="pack-price">5&nbsp;€</div>
               <div class="pack-credits">50</div><div class="pack-label">Créditos</div>
-              <div class="pack-price">2,99&nbsp;€</div>
-              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+              <div class="pack-value">0,100&nbsp;€ por crédito</div><div class="pack-bonus">&nbsp;</div><div class="pack-extra">&nbsp;</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Comprar</a>
             </article>
-            <article class="pack-card">
-              <div class="pack-credits">125</div><div class="pack-label">Créditos</div>
-              <div class="pack-price">6,49&nbsp;€</div>
-              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            <article class="pack-card advanced">
+              <div class="pack-name">Avanzado</div><div class="pack-price">10&nbsp;€</div>
+              <div class="pack-credits">110</div><div class="pack-label">Créditos</div>
+              <div class="pack-bonus">+10 Bonus</div><div class="pack-value">0,091&nbsp;€ por crédito</div><div class="pack-extra">+10% extra</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Comprar</a>
             </article>
-            <article class="pack-card featured">
-              <div class="pack-badge">Más popular</div>
+            <article class="pack-card heroic featured">
+              <div class="pack-badge">Recomendado</div><div class="pack-name">Heroico</div><div class="pack-price">25&nbsp;€</div>
               <div class="pack-credits">300</div><div class="pack-label">Créditos</div>
-              <div class="pack-price">14,99&nbsp;€</div>
-              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+              <div class="pack-bonus">+50 Bonus</div><div class="pack-value">0,083&nbsp;€ por crédito</div><div class="pack-extra">+20% extra</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Comprar</a>
             </article>
-            <article class="pack-card">
-              <div class="pack-credits">700</div><div class="pack-label">Créditos</div>
-              <div class="pack-price">29,99&nbsp;€</div>
-              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            <article class="pack-card epic featured">
+              <div class="pack-badge value">Mejor valor</div><div class="pack-name">Épico</div><div class="pack-price">50&nbsp;€</div>
+              <div class="pack-credits">650</div><div class="pack-label">Créditos</div>
+              <div class="pack-bonus">+150 Bonus</div><div class="pack-value">0,077&nbsp;€ por crédito</div><div class="pack-extra">+30% extra</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Comprar</a>
             </article>
           </div>
           <p class="pack-note">Los créditos se acreditan en tu cuenta de CoRe Legacy y no caducan. Puedes consultar tu saldo y el historial desde la gestión de cuentas.</p>

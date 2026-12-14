@@ -124,6 +124,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^transfiguración/?$ /transfiguracion.html [L]
 
+# Clean URL: /donaciones -> /donaciones.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^donaciones/?$ /donaciones.html [L]
+
 # Clean URL: /kyra-brilloetéreo -> /kyra-brilloetéreo.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

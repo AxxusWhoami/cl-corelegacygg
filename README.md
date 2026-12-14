@@ -47,7 +47,7 @@ Sitio web del servidor privado de World of Warcraft: Wrath of the Lich King (Wot
 │   └── *.webp              # Imagenes optimizadas (features, paneles)
 │
 ├── guias/                  # Paginas de guias individuales (guias/<slug>.html)
-├── sitemap.xml             # Sitemap (28 URLs)
+├── sitemap.xml             # Sitemap (30 URLs)
 ├── robots.txt               # Allow all, disallow /api/, permite bots de IA
 ├── site.webmanifest        # PWA manifest
 └── favicon.*               # Favicons (svg, ico, png)
@@ -63,6 +63,13 @@ Pagina principal con SEO completo en espanol. Incluye:
 - Modales de newsletter y enlaces legales
 - JSON-LD estructural: `WebSite`, `VideoGame`, `FAQPage`, `Organization`, etc.
 - Redes sociales: Facebook y Discord
+
+### `donaciones.html` — Donaciones
+Landing `/donaciones` que explica el modelo de financiación del servidor:
+- Hero a ancho completo y panel introductorio (costes de alojamiento, desarrollo y soporte; jugar es gratis, donación voluntaria)
+- Cuadrícula de paquetes de créditos (50/125/300/700) con CTA a `accounts.corelegacy.gg/compra-de-creditos`
+- Bloque preparado para añadir el catálogo de servicios de la tienda (próxima revisión)
+- SEO completo: canonical, hreflang, Open Graph, JSON-LD `WebPage` + `BreadcrumbList` + `FAQPage`
 
 ### `comunidad.html` — Comunidad
 - **Muro de Primeros del Reino**: tarjeta de acceso a la landing `/primeros-del-reino` (datos en vivo desde `api/realmfirst.php`)
@@ -143,7 +150,7 @@ Compilado con `npm run build`. Entrada: `assets/tailwind-input.css` -> Salida: `
 
 - Meta tags en espanol en todas las paginas
 - JSON-LD estructural multipagina (`WebSite`, `VideoGame`, `Organization`, `FAQPage`, `BreadcrumbList`, `SpeakableSpecification`)
-- Sitemap con 28 URLs y prioridades
+- Sitemap con 30 URLs y prioridades
 - `robots.txt` permite bots de IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)
 - URLs limpias via `.htaccess` y `serve.json`
 
@@ -155,6 +162,7 @@ Compilado con `npm run build`. Entrada: `assets/tailwind-input.css` -> Salida: `
 | `/comunidad` | `comunidad.html` | Rewrite |
 | `/info-changelog` | `info-changelog.html` | Rewrite |
 | `/guias` | `guias.html` | Rewrite |
+| `/donaciones` | `donaciones.html` | Rewrite |
 | `/guias/<slug>` | `guias/<slug>.html` | Rewrite |
 | `/terminos-de-servicio` | `index.html` | Rewrite + JS abre modal |
 | `/politica-de-privacidad` | `index.html` | Rewrite + JS abre modal |

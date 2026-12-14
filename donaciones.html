@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donaciones y Créditos | CoRe Legacy - WoW WotLK 3.3.5a</title>
+  <meta name="description" content="Descubre cómo se financia CoRe Legacy, un servidor privado de WoW WotLK 3.3.5a: donaciones voluntarias que se recompensan con créditos canjeables en la tienda." />
+  <meta name="keywords" content="donaciones core legacy, créditos core legacy, tienda core legacy, servidor wow wotlk 3.3.5a, mantener servidor wow, servidor wow español" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="CoRe Legacy" />
+  <meta name="publisher" content="CoRe Legacy" />
+  <meta name="language" content="es-ES" />
+  <meta name="theme-color" content="#050d18" />
+  <link rel="canonical" href="https://corelegacy.gg/donaciones" />
+  <link rel="alternate" hreflang="es-ES" href="https://corelegacy.gg/donaciones" />
+  <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/donaciones" />
+  <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/donaciones" />
+
+  <meta property="og:title" content="Donaciones y Créditos | CoRe Legacy" />
+  <meta property="og:description" content="CoRe Legacy se mantiene gracias a donaciones voluntarias. Te contamos, con transparencia, en qué se invierte y qué recibes a cambio: créditos para la tienda." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://corelegacy.gg/donaciones" />
+  <meta property="og:site_name" content="CoRe Legacy" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://corelegacy.gg/public/hero-citadel.webp" />
+  <meta property="og:image:alt" content="Donaciones en CoRe Legacy" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Donaciones y Créditos | CoRe Legacy" />
+  <meta name="twitter:description" content="Cómo se financia el servidor y cómo las donaciones se convierten en créditos para la tienda." />
+  <meta name="twitter:image" content="https://corelegacy.gg/public/hero-citadel.webp" />
+
+  <link rel="preload" as="image" href="/public/hero-citadel.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://accounts.corelegacy.gg" />
+  <link rel="preload" href="/assets/tailwind.css" as="style" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/core.css" />
+  <style>
+    .don-hero { position:relative; min-height:58vh; background:url('/public/hero-citadel.webp') center/cover; }
+    .don-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,10,25,.48),rgba(0,5,15,.35) 42%,#050d18 100%); pointer-events:none; }
+    .gold-divider { width:120px; height:2px; margin:0 auto; background:linear-gradient(90deg,transparent,rgba(255,215,0,.62),transparent); box-shadow:0 0 8px rgba(255,200,80,.25); border-radius:2px; }
+    .don-wrap { background:linear-gradient(180deg,#050d18 0%,#081420 50%,#050d18 100%); }
+    .don-panel { position:relative; border:1px solid rgba(77,189,232,.18); border-radius:16px; background:linear-gradient(145deg,rgba(8,28,46,.9),rgba(4,10,20,.96)); box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 24px rgba(77,189,232,.03); }
+    .don-panel h2 { font-family:'Cinzel Decorative','Cinzel',Georgia,serif; color:#d4f0ff; font-size:clamp(1.2rem,2.3vw,1.65rem); line-height:1.3; margin:0 0 1rem; }
+    .don-panel p { color:#b8d4e8; line-height:1.85; margin:0 0 1rem; }
+    .don-panel strong { color:#d4f0ff; }
+    .don-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .don-feature { padding:1.25rem; border:1px solid rgba(77,189,232,.16); border-radius:12px; background:rgba(4,14,26,.58); }
+    .don-feature-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin-bottom:.75rem; border:1px solid rgba(212,168,67,.45); border-radius:12px; color:var(--gold,#d4a843); font-family:'Cinzel Decorative',serif; font-size:1.15rem; }
+    .don-feature h3 { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:.92rem; line-height:1.45; margin:0 0 .45rem; }
+    .don-feature p { color:#9ab8ca; font-size:.82rem; line-height:1.7; margin:0; }
+    .cost-list { display:grid; gap:.75rem; margin:1.25rem 0 0; padding:0; list-style:none; }
+    .cost-list li { padding:.9rem 1rem; border-left:2px solid #d4a843; background:rgba(212,168,67,.06); color:#b8d4e8; line-height:1.7; }
+    .cost-list strong { color:#d4f0ff; }
+    .pack-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+    .pack-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:1.75rem 1.1rem 1.4rem; border:1px solid rgba(77,189,232,.22); border-radius:14px; background:rgba(4,14,26,.66); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .pack-card:hover { transform:translateY(-5px); border-color:rgba(212,168,67,.6); box-shadow:0 0 28px rgba(212,168,67,.16); }
+    .pack-card.featured { border-color:rgba(212,168,67,.55); background:linear-gradient(180deg,rgba(38,30,10,.55),rgba(4,14,26,.8)); }
+    .pack-badge { position:absolute; top:-.75rem; left:50%; transform:translateX(-50%); padding:.2rem .8rem; border-radius:999px; background:linear-gradient(135deg,#d4a843,#f0c850); color:#050d18; font-family:'Cinzel',Georgia,serif; font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+    .pack-credits { font-family:'Cinzel Decorative','Cinzel',Georgia,serif; color:var(--gold-bright,#f0c850); font-size:1.7rem; font-weight:700; line-height:1.2; text-shadow:0 0 16px rgba(212,168,67,.35); }
+    .pack-label { color:#8dd6f5; font-family:'Cinzel',Georgia,serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; margin-top:.25rem; }
+    .pack-price { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:1.05rem; margin:.85rem 0 1.1rem; }
+    .pack-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:.7rem 1rem; border:1px solid #d4a843; border-radius:10px; background:linear-gradient(135deg,#f0c850,#c89030); color:#050d18; font-family:'Cinzel',Georgia,serif; font-size:.76rem; font-weight:800; letter-spacing:.06em; text-decoration:none; transition:transform .3s ease,box-shadow .3s ease; }
+    .pack-btn:hover { transform:translateY(-2px); box-shadow:0 0 22px rgba(212,168,67,.45); }
+    .pack-note { margin-top:1.1rem; color:#8ab0c8; font-size:.8rem; line-height:1.7; text-align:center; }
+    .soon-note { margin-top:.5rem; padding:1.1rem 1.25rem; border:1px dashed rgba(212,168,67,.4); border-radius:12px; background:rgba(212,168,67,.05); color:#b8d4e8; line-height:1.8; }
+    .soon-note strong { color:var(--gold-bright,#f0c850); }
+    .faq-list { display:grid; gap:.85rem; }
+    .faq-item { padding:1.1rem 1.25rem; border:1px solid rgba(77,189,232,.16); border-radius:10px; background:rgba(4,14,26,.48); }
+    .faq-item h3 { color:#d4f0ff; font-family:'Cinzel',Georgia,serif; font-size:.92rem; margin:0 0 .45rem; }
+    .faq-item p { color:#9ab8ca; font-size:.82rem; line-height:1.75; margin:0; }
+    .don-cta { display:inline-flex; align-items:center; justify-content:center; padding:.85rem 1.8rem; border:1px solid #f0c850; border-radius:10px; background:linear-gradient(135deg,#f0c850,#c89030); color:#050d18; font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:.82rem; font-weight:800; letter-spacing:.05em; text-decoration:none; box-shadow:0 0 24px rgba(212,168,67,.3); transition:transform .3s ease,box-shadow .3s ease; }
+    .don-cta:hover { transform:translateY(-2px); box-shadow:0 0 34px rgba(212,168,67,.5); }
+    .skip-link { position:fixed; top:-100px; left:1rem; z-index:10000; padding:.7rem 1.5rem; background:#1a9fd4; color:#fff; border-radius:0 0 10px 10px; text-decoration:none; }
+    .skip-link:focus { top:0; }
+    @media (max-width:768px) { .don-feature-grid,.pack-grid { grid-template-columns:1fr; } .don-hero { min-height:52vh; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Donaciones y Créditos en CoRe Legacy",
+    "description":"Cómo se financia CoRe Legacy, servidor privado de WoW Wrath of the Lich King 3.3.5a: donaciones voluntarias recompensadas con créditos para la tienda.",
+    "url":"https://corelegacy.gg/donaciones",
+    "inLanguage":"es-ES",
+    "isPartOf":{"@type":"WebSite","name":"CoRe Legacy","url":"https://corelegacy.gg/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Inicio","item":"https://corelegacy.gg/"},
+      {"@type":"ListItem","position":2,"name":"Donaciones","item":"https://corelegacy.gg/donaciones"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"¿Es obligatorio donar para jugar en CoRe Legacy?","acceptedAnswer":{"@type":"Answer","text":"No. Jugar en CoRe Legacy es completamente gratis: crear una cuenta, descargar el cliente y jugar no requiere ningún pago. Las donaciones son siempre voluntarias."}},
+      {"@type":"Question","name":"¿En qué se utilizan las donaciones del servidor?","acceptedAnswer":{"@type":"Answer","text":"Las donaciones cubren los costes de funcionamiento del servidor: alojamiento y ancho de banda, mantenimiento del hardware, desarrollo de contenido y sistemas propios, y soporte a la comunidad."}},
+      {"@type":"Question","name":"¿Qué son los créditos de CoRe Legacy?","acceptedAnswer":{"@type":"Answer","text":"Los créditos son nuestra forma de agradecer las donaciones. Cada paquete de créditos se añade a tu cuenta y puedes canjearlos en la tienda por servicios y ventajas disponibles."}},
+      {"@type":"Question","name":"¿Dónde puedo gastar mis créditos?","acceptedAnswer":{"@type":"Answer","text":"En la tienda de CoRe Legacy, dentro de la gestión de cuentas. Allí encontrarás los servicios disponibles y el precio en créditos de cada uno."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#donaciones-content" class="skip-link">Saltar al contenido</a>
+  <div id="snowContainer"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="header" style="background:linear-gradient(180deg,rgba(2,14,30,.92) 0%,rgba(2,14,30,.6) 80%,transparent 100%);backdrop-filter:blur(6px);border-bottom:1px solid transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <nav class="hidden md:flex items-center gap-1" id="navMenu">
+          <a class="nav-link" href="/" data-section="inicio">Inicio</a>
+          <a class="nav-link" href="/noticias">Noticias</a>
+          <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/guias">Guías</a><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/calculadora">Calculadora</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-dropdown-item" href="/transfiguracion">Transfiguración</a></div></div>
+          <a class="nav-link" href="/soporte">Soporte</a>
+          <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
+          <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
+        </nav>
+        <button id="mobileToggle" class="md:hidden text-ice-200 p-2" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobileNav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+      <div id="mobileNav" class="md:hidden hidden pb-4 flex-col gap-1" style="display:none;">
+        <a class="nav-link block" href="/">Inicio</a><a class="nav-link block" href="/noticias">Noticias</a>
+        <div class="nav-dropdown-group"><a class="nav-link block" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/guias">Guías</a><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/calculadora">Calculadora</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-link block" href="/transfiguracion">Transfiguración</a></div>
+        <a class="nav-link block" href="/soporte">Soporte</a><a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a><a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="don-hero relative flex flex-col items-center justify-center overflow-hidden">
+      <div class="max-w-7xl mx-auto relative z-10 w-full" style="padding:7rem 1rem 3rem;"><div class="text-center reveal">
+        <p style="font-family:'Cinzel',Georgia,serif;color:#f0c850;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;margin-bottom:1rem;">Un servidor vivo gracias a su comunidad</p>
+        <h1 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif;font-weight:900;font-size:clamp(2rem,5.5vw,4rem);line-height:1.1;background:linear-gradient(180deg,#fff 0%,#fdf3d0 15%,#f0c850 35%,#d4a843 60%,#8a6a1e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:textGlow 3s ease-in-out infinite;margin-bottom:1rem;">Donaciones</h1>
+        <div class="gold-divider" style="margin-bottom:2rem;"></div>
+        <p style="max-width:760px;margin:0 auto;color:#c8e0f0;font-family:'Cinzel',Georgia,serif;font-size:1.05rem;line-height:1.85;">CoRe Legacy es un proyecto gratuito y lo será siempre. Si quieres apoyar su mantenimiento, aquí te explicamos con transparencia a dónde va cada aporte y qué recibes a cambio.</p>
+      </div></div>
+    </section>
+
+    <section id="donaciones-content" class="don-wrap relative pt-16 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="don-panel reveal" style="padding:clamp(1.5rem,4vw,3rem);margin-bottom:1.5rem;">
+          <h2>Cómo se financia un servidor privado</h2>
+          <p>Mantener un servidor de World of Warcraft: Wrath of the Lich King con calidad de trabajo en equipo y estabilidad no es gratis. Detrás de CoRe Legacy hay <strong>máquinas encendidas 24/7</strong>, conexiones de banda ancha, copias de seguridad y muchas horas de desarrollo, pruebas y soporte que el equipo realiza por afición y por la comunidad.</p>
+          <p>Nuestra apuesta es sencilla: <strong>jugar es gratis y siempre lo será</strong>. No vendemos poder, no hay suscripciones y nadie recibe ventajas por pagar. Quien quiera y pueda contribuir, hace una donación voluntaria; como agradecimiento, añadimos <strong>créditos</strong> a su cuenta para canjear en la tienda.</p>
+          <ul class="cost-list">
+            <li><strong>Alojamiento y conectividad:</strong> servidores, electricidad y ancho de banda para que el reino esté disponible cada día del año.</li>
+            <li><strong>Desarrollo y mantenimiento:</strong> sistemas propios como Míticas+, Forja de Escarcha, Bot Finder o la transfiguración, además de correcciones y seguridad.</li>
+            <li><strong>Soporte e infraestructura web:</strong> la página, las cuentas, la armería y las herramientas que usas a diario.</li>
+          </ul>
+        </div>
+
+        <div class="don-feature-grid reveal" style="margin-bottom:1.5rem;">
+          <article class="don-feature"><div class="don-feature-icon">✦</div><h3>Jugar es gratis</h3><p>Crear tu cuenta, descargar el cliente y progresar en el reino no cuesta nada y nunca lo hará. Las donaciones no son obligatorias.</p></article>
+          <article class="don-feature"><div class="don-feature-icon">◆</div><h3>Donación voluntaria</h3><p>Cada aportación es libre en importe y en frecuencia. Ningún contenido del juego queda bloqueado detrás de un pago.</p></article>
+          <article class="don-feature"><div class="don-feature-icon">◇</div><h3>Créditos como agradecimiento</h3><p>Al donar recibes créditos proporcionales al paquete elegido, que puedes gastar en la tienda cuando tú quieras.</p></article>
+        </div>
+
+        <div class="don-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;" id="paquetes">
+          <div style="text-align:center;margin-bottom:1.75rem;"><h2>Paquetes de créditos</h2><p style="max-width:720px;margin:0 auto;">Estos son los paquetes de créditos disponibles. Elige el que prefieras y lo añadiremos a tu cuenta para que lo uses en la tienda.</p></div>
+          <div class="pack-grid">
+            <article class="pack-card">
+              <div class="pack-credits">50</div><div class="pack-label">Créditos</div>
+              <div class="pack-price">2,99&nbsp;€</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            </article>
+            <article class="pack-card">
+              <div class="pack-credits">125</div><div class="pack-label">Créditos</div>
+              <div class="pack-price">6,49&nbsp;€</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            </article>
+            <article class="pack-card featured">
+              <div class="pack-badge">Más popular</div>
+              <div class="pack-credits">300</div><div class="pack-label">Créditos</div>
+              <div class="pack-price">14,99&nbsp;€</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            </article>
+            <article class="pack-card">
+              <div class="pack-credits">700</div><div class="pack-label">Créditos</div>
+              <div class="pack-price">29,99&nbsp;€</div>
+              <a class="pack-btn" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer">Adquirir</a>
+            </article>
+          </div>
+          <p class="pack-note">Los créditos se acreditan en tu cuenta de CoRe Legacy y no caducan. Puedes consultar tu saldo y el historial desde la gestión de cuentas.</p>
+        </div>
+
+        <div class="don-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;">
+          <h2>¿En qué puedo gastar mis créditos?</h2>
+          <p>Los créditos se canjean en la <a href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer" style="color:#8dd6f5;">tienda de CoRe Legacy</a> por los servicios disponibles en cada momento. En breve publicaremos aquí mismo el catálogo completo de la tienda, con el coste en créditos de cada servicio.</p>
+          <div class="soon-note"><strong>Próximamente en esta página:</strong> la lista de servicios de la tienda con su precio en créditos, para que sepas exactamente qué puedes conseguir antes de donar.</div>
+        </div>
+
+        <div class="don-panel reveal" style="padding:clamp(1.5rem,4vw,2.5rem);">
+          <h2>Preguntas frecuentes sobre las donaciones</h2>
+          <div class="faq-list">
+            <article class="faq-item"><h3>¿Es obligatorio donar para jugar?</h3><p>No. Jugar en CoRe Legacy es completamente gratis: crear una cuenta, descargar el cliente y progresar no requiere ningún pago. Las donaciones son siempre voluntarias.</p></article>
+            <article class="faq-item"><h3>¿En qué se utilizan las donaciones?</h3><p>Cubren los costes de funcionamiento del servidor: alojamiento y ancho de banda, mantenimiento del hardware, desarrollo de contenido y sistemas propios, y soporte a la comunidad.</p></article>
+            <article class="faq-item"><h3>¿Qué son los créditos?</h3><p>Son nuestra forma de agradecer las donaciones. Cada paquete se añade a tu cuenta y puedes canjearlo en la tienda por los servicios disponibles.</p></article>
+            <article class="faq-item"><h3>¿Dónde puedo gastar mis créditos?</h3><p>En la tienda de CoRe Legacy, dentro de la gestión de cuentas. Allí encontrarás los servicios disponibles y el precio en créditos de cada uno.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:3rem 1.5rem 3.5rem;background:linear-gradient(180deg,#020a14 0%,#050d18 60%,#020a14 100%);border-top:1px solid #1a3a5a33;text-align:center;"><div style="max-width:680px;margin:0 auto;"><div class="gold-divider" style="margin-bottom:1.5rem;"></div><h2 style="font-family:'Cinzel Decorative',Georgia,serif;color:#d4f0ff;font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 1rem;">Apoya el reino</h2><p style="color:#b8d4e8;font-family:'Cinzel',Georgia,serif;line-height:1.8;margin:0 0 1.75rem;">Si disfrutas de CoRe Legacy y quieres ayudar a que siga creciendo, tu donación mantendrá el reino vivo. Gracias por ser parte de esta comunidad.</p><a href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer" class="don-cta">Ir a la tienda de créditos</a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="site-footer-bg"><div class="site-footer-content"><p class="site-footer-disclaimer">CoRe Legacy es un servidor privado de World of Warcraft: Wrath of the Lich King 3.3.5a. Todo el contenido relacionado con WoW es propiedad de Blizzard Entertainment.</p><div class="site-footer-links"><button class="site-footer-link" data-legal="tos">Términos de Servicio</button><span class="site-footer-sep">·</span><button class="site-footer-link" data-legal="privacy">Política de Privacidad</button><span class="site-footer-sep">·</span><a class="site-footer-link" href="/sobre-nosotros">Sobre nosotros</a></div><div class="site-footer-social"><a class="site-footer-social-link" href="https://www.facebook.com/corelegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a class="site-footer-social-link" href="https://discord.gg/62pvRzGhGM" target="_blank" rel="noopener noreferrer nofollow" aria-label="Discord de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><a class="site-footer-social-link" href="https://www.instagram.com/corelegacygg/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Instagram de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a class="site-footer-social-link" href="https://www.youtube.com/@CoReLegacygg" target="_blank" rel="noopener noreferrer nofollow" aria-label="YouTube de CoRe Legacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div><p class="site-footer-copy">© 2026 CoRe Legacy. Todos los derechos reservados.</p></div></div></footer>
+
+  <div id="legalTosModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTosTitle"><div class="legal-modal"><div class="legal-modal-header"><h1 class="legal-modal-title" id="legalTosTitle">Términos de Servicio</h1><button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button></div><div class="legal-modal-body"></div><div class="legal-modal-footer"><span class="legal-modal-note">CoRe Legacy — Términos de Servicio</span><button class="legal-modal-accept" type="button">Entendido</button></div></div></div>
+  <div id="legalPrivacyModal" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalPrivacyTitle"><div class="legal-modal"><div class="legal-modal-header"><h1 class="legal-modal-title" id="legalPrivacyTitle">Política de Privacidad</h1><button class="legal-modal-close" type="button" aria-label="Cerrar">&times;</button></div><div class="legal-modal-body"></div><div class="legal-modal-footer"><span class="legal-modal-note">CoRe Legacy — Política de Privacidad</span><button class="legal-modal-accept" type="button">Entendido</button></div></div></div>
+  <script src="/assets/core.js"></script><script src="/assets/legal.js"></script><div class="reading-progress" id="readingProgress" aria-hidden="true"></div><button class="back-to-top" type="button" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+  <script>(function(){'use strict';var bar=document.getElementById('readingProgress');if(!bar)return;function updateProgress(){var st=window.scrollY||document.documentElement.scrollTop;var sh=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(sh>0?(st/sh)*100:0)+'%';}window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();})();</script><script src="/assets/sso.js" defer></script>
+</body>
+</html>

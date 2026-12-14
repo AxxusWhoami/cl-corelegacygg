@@ -40,6 +40,8 @@
     { "source": "/transfiguracion/", "destination": "/transfiguracion.html" },
     { "source": "/transfiguración", "destination": "/transfiguracion.html" },
     { "source": "/transfiguración/", "destination": "/transfiguracion.html" },
+    { "source": "/donaciones", "destination": "/donaciones.html" },
+    { "source": "/donaciones/", "destination": "/donaciones.html" },
     { "source": "/guias", "destination": "/guias.html" },
     { "source": "/guias/", "destination": "/guias.html" },
     { "source": "/primeros-del-reino", "destination": "/primeros-del-reino.html" },

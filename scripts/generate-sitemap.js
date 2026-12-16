@@ -33,6 +33,7 @@ const pages = [
   { url: '/soporte', file: 'soporte.php', priority: '0.9', changefreq: 'weekly' },
   { url: '/transfiguracion', file: 'transfiguracion.html', priority: '0.8', changefreq: 'monthly' },
   { url: '/donaciones', file: 'donaciones.html', priority: '0.7', changefreq: 'monthly' },
+  { url: '/underdevelopment', file: 'underdevelopment.html', priority: '0.7', changefreq: 'weekly' },
   { url: '/guias', file: 'guias.html', priority: '0.7', changefreq: 'weekly' },
   { url: '/guias/guia-de-descarga-e-inicio-rapido', file: 'guias/guia-de-descarga-e-inicio-rapido.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/guias/requisitos-de-hardware', file: 'guias/requisitos-de-hardware.html', priority: '0.7', changefreq: 'monthly' },

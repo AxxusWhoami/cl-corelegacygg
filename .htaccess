@@ -154,6 +154,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^miticas-plus/?$ /miticas-plus.html [L]
 
+# Clean URL: /underdevelopment -> /underdevelopment.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^underdevelopment/?$ /underdevelopment.html [L]
+
 # Clean URL: /primeros-del-reino -> /primeros-del-reino.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

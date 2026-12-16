@@ -388,6 +388,21 @@
     .news-panel-body {
       padding: 1.5rem 1.5rem 2rem;
     }
+    .news-banner {
+      display: block;
+      margin: 0 0 1.5rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #d4a84344;
+      box-shadow: 0 0 18px rgba(212,168,67,0.12), 0 8px 24px rgba(0,0,0,0.4);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .news-banner:hover {
+      border-color: #d4a84399;
+      box-shadow: 0 0 30px rgba(212,168,67,0.3), 0 12px 32px rgba(0,0,0,0.5);
+      transform: translateY(-2px);
+    }
+    .news-banner img { display: block; width: 100%; height: auto; }
 
     /* ===== Accordion ===== */
     .news-accordion {
@@ -738,6 +753,9 @@
               <span class="news-panel-title">Boletín del Reino</span>
             </div>
             <div class="news-panel-body">
+              <a class="news-banner" href="https://accounts.corelegacy.gg/compra-de-creditos" target="_blank" rel="noopener noreferrer" aria-label="Nuevos precios de la Credit Store — ir a la tienda de créditos">
+                <img src="/assets/creditstore_nuevos_precios.png" alt="Nuevos precios de la Credit Store de CoRe Legacy" width="1200" height="400" loading="lazy" />
+              </a>
               <div class="news-accordion" id="newsAccordion">
 
                 <!-- News 17 -->

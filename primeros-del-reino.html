@@ -177,8 +177,6 @@
     .ach-date { color:#8a7a50; font:.65rem 'Cinzel',serif; }
     .ach-vacant { color:#7c6a45; font:.66rem 'Cinzel',serif; letter-spacing:.08em; text-transform:uppercase; }
     .achievement-placeholder,.ach-error { grid-column:1/-1; padding:36px 18px; color:#9a875a; font:.8rem/1.7 'Cinzel',serif; text-align:center; }
-    .ach-error { color:#d19a8e; }
-    .refresh-note { display:none; margin-top:15px; color:#7d6b48; font:.68rem 'Cinzel',serif; text-align:right; }
     .text-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
     .info-card { padding:22px; border:1px solid rgba(75,189,232,.2); border-radius:12px; background:linear-gradient(145deg,rgba(8,28,46,.9),rgba(4,13,24,.92)); }
     .info-card h3 { margin:0 0 10px; color:#d4f0ff; font:700 .92rem/1.35 'Cinzel Decorative',serif; }
@@ -284,7 +282,6 @@
               <button class="filter" type="button" data-filter="reputation" aria-pressed="false">Reputación</button>
             </div>
             <div class="achievement-grid" id="achievementGrid" aria-live="polite"><div class="achievement-placeholder">Cargando los logros del reino...</div></div>
-            <div class="refresh-note" id="achRefreshNote"></div>
           </div>
         </div>
       </section>
@@ -449,7 +446,6 @@
   (function () {
     'use strict';
     var grid = document.getElementById('achievementGrid');
-    var note = document.getElementById('achRefreshNote');
     var filters = document.querySelectorAll('[data-filter]');
     var entries = [];
     var activeFilter = 'all';
@@ -507,10 +503,6 @@
       if (!data || data.ok !== true || !Array.isArray(data.entries)) throw new Error('payload');
       entries = data.entries;
       render();
-      if (data.updated_at) {
-        note.textContent = 'Última actualización: ' + formatDate(data.updated_at);
-        note.style.display = 'block';
-      }
     }).catch(function () {
       grid.innerHTML = '<div class="ach-error">No se pudo cargar el muro ahora. Vuelve a intentarlo en unos minutos.</div>';
     });

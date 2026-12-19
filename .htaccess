@@ -164,6 +164,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^primeros-del-reino/?$ /primeros-del-reino.html [L]
 
+# Clean URL: /buscador-de-hermandades -> /buscador-hermandades.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^buscador-de-hermandades/?$ /buscador-hermandades.php [L]
+
 # Clean URL: /arenas -> /arenas.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

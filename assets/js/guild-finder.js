@@ -363,8 +363,15 @@
 
   /* ===== Portapapeles ===== */
 
+  function trackEvent(action, label) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', action, { event_category: 'guild_finder', event_label: label || '' });
+    } catch (e) { /* sin op */ }
+  }
+
   function copyWhisper(name) {
     var command = '/w ' + name + ' ¡Hola! Vi vuestra hermandad en el buscador web y me gustaría unirme.';
+    trackEvent('copy_whisper', name);
     function done() { showToast('Susurro copiado: pégalo en el chat del juego.'); }
 
     if (navigator.clipboard && window.isSecureContext) {
@@ -443,7 +450,11 @@
       if (openBtn) {
         var id = openBtn.getAttribute('data-open-guild');
         for (var i = 0; i < guilds.length; i++) {
-          if (String(guilds[i].id) === id) { openModal(guilds[i]); return; }
+          if (String(guilds[i].id) === id) {
+            trackEvent('view_guild_detail', guilds[i].name);
+            openModal(guilds[i]);
+            return;
+          }
         }
       }
     });
@@ -455,6 +466,7 @@
     }
 
     document.getElementById('gf-modal-apply').addEventListener('click', function () {
+      trackEvent('apply_request', modalGuild ? modalGuild.name : '');
       showToast('La solicitud directa llegará con la Fase 2. De momento usa «Copiar /w» con un oficial.');
     });
 

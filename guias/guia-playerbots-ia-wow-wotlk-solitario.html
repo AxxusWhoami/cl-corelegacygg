@@ -111,6 +111,16 @@
     ]
   }
   </script>
+
+  <!-- Google tag (gtag.js) — defer para no bloquear el renderizado -->
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-29RVG4TWST"></script>
+  <script defer>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-29RVG4TWST');
+  </script>
 </head>
 <body>
   <div id="snowContainer"></div>

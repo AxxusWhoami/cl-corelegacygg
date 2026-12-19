@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buscador de Hermandades — CoRe Legacy</title>
+  <title>Buscador de Hermandad — CoRe Legacy</title>
   <meta name="description" content="Encuentra hermandades que reclutan en CoRe Legacy: filtra por facción, enfoque PvE/PvP, horario de raid, rol y clase. Copia el susurro directo del oficial conectado y únete hoy." />
   <meta name="keywords" content="buscador de hermandades wow, hermandades wotlk 3.3.5a, guild finder core legacy, reclutamiento hermandades español, raid horario hermandad wow, unirse hermandad wotlk" />
   <meta name="robots" content="index, follow" />
@@ -12,20 +12,20 @@
   <meta name="publisher" content="CoRe Legacy" />
   <meta name="language" content="es-ES" />
   <meta name="theme-color" content="#050d18" />
-  <link rel="canonical" href="https://corelegacy.gg/buscador-de-hermandades" />
-  <link rel="alternate" hreflang="es-ES" href="https://corelegacy.gg/buscador-de-hermandades" />
-  <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/buscador-de-hermandades" />
-  <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/buscador-de-hermandades" />
+  <link rel="canonical" href="https://corelegacy.gg/buscador-de-hermandad" />
+  <link rel="alternate" hreflang="es-ES" href="https://corelegacy.gg/buscador-de-hermandad" />
+  <link rel="alternate" hreflang="es-419" href="https://corelegacy.gg/buscador-de-hermandad" />
+  <link rel="alternate" hreflang="x-default" href="https://corelegacy.gg/buscador-de-hermandad" />
 
-  <meta property="og:title" content="Buscador de Hermandades — CoRe Legacy" />
+  <meta property="og:title" content="Buscador de Hermandad — CoRe Legacy" />
   <meta property="og:description" content="Encuentra hermandades que reclutan: filtra por facción, enfoque, horario y clase. Copia el susurro directo del oficial conectado." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://corelegacy.gg/buscador-de-hermandades" />
+  <meta property="og:url" content="https://corelegacy.gg/buscador-de-hermandad" />
   <meta property="og:site_name" content="CoRe Legacy" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Buscador de Hermandades — CoRe Legacy" />
+  <meta name="twitter:title" content="Buscador de Hermandad — CoRe Legacy" />
   <meta name="twitter:description" content="Encuentra hermandades que reclutan: filtra por facción, enfoque, horario y clase." />
   <meta name="twitter:image" content="https://corelegacy.gg/assets/corelegacy_og-fb_images.png" />
 
@@ -49,9 +49,9 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Buscador de Hermandades — CoRe Legacy",
+    "name": "Buscador de Hermandad — CoRe Legacy",
     "description": "Encuentra hermandades que reclutan en CoRe Legacy: filtra por facción, enfoque, horario, rol y clase.",
-    "url": "https://corelegacy.gg/buscador-de-hermandades",
+    "url": "https://corelegacy.gg/buscador-de-hermandad",
     "inLanguage": "es-ES",
     "isPartOf": { "@type": "WebSite", "name": "CoRe Legacy", "url": "https://corelegacy.gg/" }
   }
@@ -62,7 +62,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://corelegacy.gg/" },
-      { "@type": "ListItem", "position": 2, "name": "Buscador de Hermandades", "item": "https://corelegacy.gg/buscador-de-hermandades" }
+      { "@type": "ListItem", "position": 2, "name": "Buscador de Hermandad", "item": "https://corelegacy.gg/buscador-de-hermandad" }
     ]
   }
   </script>
@@ -96,7 +96,7 @@
       background: linear-gradient(90deg, #1a9fd4 0%, #7dd8f8 50%, #c8f0ff 100%);
       box-shadow: 0 0 10px #56c8f088; transition: width 0.1s linear; pointer-events: none;
     }
-    .gold-divider { width:120px; height:2px; margin:0 auto; background:linear-gradient(90deg,transparent,rgba(255,215,0,.62),transparent); box-shadow:0 0 8px rgba(255,200,80,.25); border-radius:2px; }
+    .gold-divider { width:120px; height:2px; margin:0 auto; background:linear-gradient(90deg,transparent,rgba(168,228,255,.75),transparent); box-shadow:0 0 8px rgba(86,200,240,.35); border-radius:2px; }
     .btn-cta-primary, .btn-cta-secondary { position: relative; overflow: hidden; }
     .btn-cta-primary::after, .btn-cta-secondary::after {
       content: ''; position: absolute; top: 50%; left: 50%;
@@ -131,7 +131,7 @@
           <a class="nav-link" href="/" data-section="inicio">Inicio</a>
           <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle" href="/noticias" aria-haspopup="true">Noticias <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/underdevelopment">En Desarrollo</a><a class="nav-dropdown-item" href="/historia-wow-core">Historia de WoW CoRe</a></div></div>
           <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle active" href="/comunidad" aria-haspopup="true">Comunidad <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/arenas">Arenas</a><a class="nav-dropdown-item" href="/challenge-tops">Ranking Desafíos</a><a class="nav-dropdown-item" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-dropdown-item" href="/discord">Discord</a><a class="nav-dropdown-item" href="/calculadora">Calculadora</a><a class="nav-dropdown-item" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div></div>
-          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/buscador-de-hermandades">Buscador de Hermandades</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-dropdown-item" href="/transfiguracion">Transfiguración</a><a class="nav-dropdown-item" href="/descargar-wow-wotlk-hd">Cliente HD</a></div></div>
+          <div class="nav-dropdown"><button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/info-changelog">Server y Changelog</a><a class="nav-dropdown-item" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-dropdown-item" href="/challenge-modes">Modos Desafío</a><a class="nav-dropdown-item" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-dropdown-item" href="/migraciones">Migraciones</a><a class="nav-dropdown-item" href="/miticas-plus">Míticas+</a><a class="nav-dropdown-item" href="/botfinder">Bot Finder</a><a class="nav-dropdown-item" href="/buscador-de-hermandad">Buscador de Hermandad</a><a class="nav-dropdown-item" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-dropdown-item" href="/transfiguracion">Transfiguración</a><a class="nav-dropdown-item" href="/descargar-wow-wotlk-hd">Cliente HD</a></div></div>
           <div class="nav-dropdown"><a class="nav-link nav-dropdown-toggle" href="/soporte" aria-haspopup="true">Soporte <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></a><div class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/guias">Guías</a></div></div>
           <a class="nav-link" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
           <a class="nav-link" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
@@ -152,7 +152,7 @@
         <a class="nav-link block" href="/">Inicio</a>
         <div class="nav-dropdown-group"><a class="nav-link block" href="/noticias" style="flex:1;">Noticias</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Noticias"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/underdevelopment">En Desarrollo</a><a class="nav-link block" href="/historia-wow-core">Historia de WoW CoRe</a></div>
         <div class="nav-dropdown-group"><a class="nav-link block active" href="/comunidad" style="flex:1;">Comunidad</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Comunidad"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/arenas">Arenas</a><a class="nav-link block" href="/challenge-tops">Ranking Desafíos</a><a class="nav-link block" href="/primeros-del-reino">Primeros del Reino</a><a class="nav-link block" href="/discord">Discord</a><a class="nav-link block" href="/calculadora">Calculadora</a><a class="nav-link block" href="/recluta-a-un-amigo">Recluta a un Amigo</a></div>
-        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/buscador-de-hermandades">Buscador de Hermandades</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-link block" href="/transfiguracion">Transfiguración</a><a class="nav-link block" href="/descargar-wow-wotlk-hd">Cliente HD</a></div>
+        <button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false">Reino <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/info-changelog">Server y Changelog</a><a class="nav-link block" href="/paseo-en-el-tiempo">Paseo en el Tiempo TBC</a><a class="nav-link block" href="/challenge-modes">Modos Desafío</a><a class="nav-link block" href="/forja-de-escarcha">Forja de Escarcha</a><a class="nav-link block" href="/migraciones">Migraciones</a><a class="nav-link block" href="/miticas-plus">Míticas+</a><a class="nav-link block" href="/botfinder">Bot Finder</a><a class="nav-link block" href="/buscador-de-hermandad">Buscador de Hermandad</a><a class="nav-link block" href="/kyra-brilloet%C3%A9reo">Apuestas de Dalaran</a><a class="nav-link block" href="/transfiguracion">Transfiguración</a><a class="nav-link block" href="/descargar-wow-wotlk-hd">Cliente HD</a></div>
         <div class="nav-dropdown-group"><a class="nav-link block" href="/soporte" style="flex:1;">Soporte</a><button type="button" class="nav-link block nav-mobile-dropdown-toggle" aria-expanded="false" aria-label="Abrir submenú de Soporte"><span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button></div><div class="nav-mobile-dropdown-panel"><a class="nav-link block" href="/guias">Guías</a></div>
         <a class="nav-link block" href="https://accounts.corelegacy.gg" target="_blank" rel="noopener noreferrer">Cuenta y Tienda</a>
         <a class="nav-link block" href="https://armeria.corelegacy.gg" target="_blank" rel="noopener noreferrer">Armería</a> <span id="ssoSlot" style="display:contents;"></span>
@@ -171,7 +171,7 @@
           font-size: clamp(2rem,5.5vw,4.5rem); line-height:1.1;
           background: linear-gradient(180deg,#fff 0%,#d4f0ff 15%,#8dd6f5 30%,#4bbde8 50%,#1a9fd4 70%,#0d6ea8 85%,#063d6b 100%);
           -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-          animation: textGlow 3s ease-in-out infinite; margin-bottom:1rem;">Buscador de Hermandades</h1>
+          animation: textGlow 3s ease-in-out infinite; margin-bottom:1rem;">Buscador de Hermandad</h1>
         <div class="gold-divider" style="margin:0 auto 2.5rem;"></div>
         <div style="max-width:780px; margin:0 auto;">
           <h2 style="font-family:'Cinzel Decorative','Cinzel',Georgia,serif; font-size:clamp(1.1rem,2.5vw,1.6rem); font-weight:800; line-height:1.3; margin-bottom:1.5rem;

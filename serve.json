@@ -48,9 +48,9 @@
     { "source": "/primeros-del-reino/", "destination": "/primeros-del-reino.html" },
     { "source": "/arenas", "destination": "/arenas.html" },
     { "source": "/arenas/", "destination": "/arenas.html" },
-    { "source": "/buscador-de-hermandades", "destination": "/buscador-hermandades.php" },
-    { "source": "/buscador-de-hermandades/", "destination": "/buscador-hermandades.php" },
-    { "source": "/buscador-de-hermandad", "destination": "/buscador-hermandades.php" },
-    { "source": "/buscador-hermandades", "destination": "/buscador-hermandades.php" }
+    { "source": "/buscador-de-hermandad", "destination": "/buscador-hermandad.php" },
+    { "source": "/buscador-de-hermandad/", "destination": "/buscador-hermandad.php" },
+    { "source": "/buscador-de-hermandades", "destination": "/buscador-hermandad.php" },
+    { "source": "/buscador-hermandades", "destination": "/buscador-hermandad.php" }
   ]
 }

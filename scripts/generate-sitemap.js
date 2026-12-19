@@ -28,7 +28,7 @@ const pages = [
   { url: '/challenge-modes', file: 'challenge-modes.html', priority: '0.7', changefreq: 'weekly' },
   { url: '/challenge-tops', file: 'challenge-tops.html', priority: '0.7', changefreq: 'daily' },
   { url: '/primeros-del-reino', file: 'primeros-del-reino.html', priority: '0.7', changefreq: 'daily' },
-  { url: '/buscador-de-hermandades', file: 'buscador-hermandades.php', priority: '0.7', changefreq: 'daily' },
+  { url: '/buscador-de-hermandad', file: 'buscador-hermandad.php', priority: '0.7', changefreq: 'daily' },
   { url: '/challenge-calculator', file: 'challenge-calculator.html', priority: '0.7', changefreq: 'monthly' },
   { url: '/sobre-nosotros', file: 'sobre-nosotros.html', priority: '0.5', changefreq: 'monthly' },
   { url: '/soporte', file: 'soporte.php', priority: '0.9', changefreq: 'weekly' },

@@ -197,7 +197,7 @@
     ];
     var pal = palettes[seed % palettes.length];
     var main = pal[0], light = pal[1];
-    var factionTint = guild.faction === 'horde' ? '#b87333' : '#e2b755';
+    var factionTint = guild.faction === 'horde' ? '#c88a5a' : '#d4f0ff';
 
     return '<svg class="gf-crest" width="64" height="72" viewBox="0 0 64 72" role="img" aria-label="Tabardo de ' + escapeHtml(guild.name) + '">' +
       '<defs><linearGradient id="gf-cg-' + seed + '" x1="0" y1="0" x2="0" y2="1">' +
@@ -251,7 +251,7 @@
         '<span><span class="gf-online-dot"></span><strong>' + (guild.online || 0) + '</strong> conectados ahora</span>' +
       '</div>' +
       (officer
-        ? '<div class="gf-officer-badge"><span><strong>Oficial conectado:</strong> <span class="gf-officer-name" style="color:' + (CLASSES[officer.class] ? CLASSES[officer.class].color : '#e8dcc0') + '">' + escapeHtml(officer.name) + '</span></span>' +
+        ? '<div class="gf-officer-badge"><span><strong>Oficial conectado:</strong> <span class="gf-officer-name" style="color:' + (CLASSES[officer.class] ? CLASSES[officer.class].color : '#d4f0ff') + '">' + escapeHtml(officer.name) + '</span></span>' +
           '<button type="button" class="gf-btn-copy" data-copy-whisper="' + escapeHtml(officer.name) + '" data-tooltip-title="Copiar susurro" data-tooltip-body="Copia el /w directo para presentararte.">Copiar /w</button></div>'
         : '') +
       '<div class="gf-class-matrix">' + classMatrixHtml(guild) + '</div>' +
@@ -285,7 +285,7 @@
     if (!title && !body) return;
 
     var tip = ensureTooltip();
-    tip.innerHTML = (title ? '<div class="gf-tooltip-title" style="color:#ffd100;">' + escapeHtml(title) + '</div>' : '') +
+    tip.innerHTML = (title ? '<div class="gf-tooltip-title" style="color:#a8e4ff;">' + escapeHtml(title) + '</div>' : '') +
       (body ? '<div>' + escapeHtml(body) + '</div>' : '');
     tip.classList.add('is-visible');
 
@@ -319,7 +319,7 @@
     }).join('');
 
     var officersHtml = (guild.officers || []).map(function (o) {
-      var classColor = CLASSES[o.class] ? CLASSES[o.class].color : '#e8dcc0';
+      var classColor = CLASSES[o.class] ? CLASSES[o.class].color : '#d4f0ff';
       return '<div class="gf-officer-row">' +
         '<span class="gf-officer-name" style="color:' + classColor + '">' + escapeHtml(o.name) + '</span>' +
         '<span>' + escapeHtml(o.rank || 'Oficial') + '</span>' +

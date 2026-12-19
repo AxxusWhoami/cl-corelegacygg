@@ -1,5 +1,6 @@
 /* ============================================================
-   Buscador de Hermandades — Hoja de estilos aislada (prefijo .gf-)
+   Buscador de Hermandad — Hoja de estilos aislada (prefijo .gf-)
+   Paleta integrada con la web anfitriona: hielo/azul Core Legacy.
    ============================================================
    CÓMO VINCULARLA CON TU WEB:
    Todos los colores y fuentes viven en las variables --gf-* de
@@ -16,24 +17,24 @@
 
 .gf-wrapper {
   /* Paleta base (estilo WoW por defecto) */
-  --gf-bg-page: #0b0d12;
-  --gf-bg-card: #141821;
-  --gf-bg-panel: #10131a;
-  --gf-border-gold: #c89b3c;
-  --gf-border-gold-dim: #7a5c24;
-  --gf-border-subtle: rgba(200, 155, 60, 0.25);
-  --gf-text-primary: #e8dcc0;
-  --gf-text-muted: #9a9078;
-  --gf-text-gold: #ffd100;
-  --gf-accent-red: #7a1212;
-  --gf-accent-red-hover: #9e1c1c;
+  --gf-bg-page: #050d18;
+  --gf-bg-card: #08182c;
+  --gf-bg-panel: #02152e;
+  --gf-border-gold: #56c8f0;
+  --gf-border-gold-dim: #0d6ea8;
+  --gf-border-subtle: rgba(86, 200, 240, 0.25);
+  --gf-text-primary: #d4f0ff;
+  --gf-text-muted: #8fb8d8;
+  --gf-text-gold: #a8e4ff;
+  --gf-accent-red: #0d6ea8;
+  --gf-accent-red-hover: #1a9fd4;
   --gf-online-green: #4caf50;
 
   /* Facciones */
-  --gf-alliance-blue: #1b4b8a;
-  --gf-alliance-gold: #e2b755;
+  --gf-alliance-blue: #0d6ea8;
+  --gf-alliance-gold: #d4f0ff;
   --gf-horde-crimson: #7a1616;
-  --gf-horde-bronze: #b87333;
+  --gf-horde-bronze: #c88a5a;
 
   /* Tipografía */
   --gf-font-display: 'Cinzel', Georgia, serif;
@@ -138,7 +139,7 @@
   border: 1px solid var(--gf-border-subtle);
   border-radius: 14px;
   background: var(--gf-bg-panel);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 0 18px rgba(0, 10, 22, 0.55);
   padding: 1.25rem 1.5rem 1.5rem;
   margin-bottom: 2rem;
 }
@@ -177,7 +178,7 @@
 .gf-input:focus,
 .gf-select:focus {
   border-color: var(--gf-border-gold);
-  box-shadow: 0 0 12px rgba(200, 155, 60, 0.25);
+  box-shadow: 0 0 12px rgba(86, 200, 240, 0.25);
 }
 
 .gf-select option { background: var(--gf-bg-card); color: var(--gf-text-primary); }
@@ -205,8 +206,8 @@
 .gf-chip.is-active {
   color: var(--gf-text-gold);
   border-color: var(--gf-border-gold);
-  background: rgba(200, 155, 60, 0.14);
-  box-shadow: 0 0 10px rgba(200, 155, 60, 0.2);
+  background: rgba(86, 200, 240, 0.14);
+  box-shadow: 0 0 10px rgba(86, 200, 240, 0.2);
 }
 
 .gf-toggle {
@@ -268,7 +269,7 @@
   border: 1px solid var(--gf-border-subtle);
   border-radius: 14px;
   background: var(--gf-bg-card);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 18px rgba(0, 10, 22, 0.55), 0 10px 30px rgba(0, 0, 0, 0.45);
   padding: 1.5rem;
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -276,7 +277,7 @@
 .gf-card:hover {
   border-color: var(--gf-border-gold);
   transform: translateY(-3px);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(200, 155, 60, 0.12);
+  box-shadow: inset 0 0 18px rgba(0, 10, 22, 0.55), 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(86, 200, 240, 0.12);
 }
 
 /* Esquinas ornamentales doradas */
@@ -389,7 +390,7 @@
 }
 
 .gf-class-cell.is-recruiting { cursor: help; }
-.gf-class-cell.is-recruiting:hover { transform: translateY(-2px); box-shadow: 0 0 10px rgba(255, 209, 0, 0.25); }
+.gf-class-cell.is-recruiting:hover { transform: translateY(-2px); box-shadow: 0 0 10px rgba(168, 228, 255, 0.25); }
 .gf-class-cell.is-closed {
   filter: grayscale(1);
   opacity: 0.28;
@@ -398,7 +399,7 @@
   color: #888 !important;
 }
 
-/* ===== Botones estilo WoW ===== */
+/* ===== Botón principal (mismo estilo que los CTA de la web) ===== */
 .gf-btn-cta {
   display: inline-flex;
   align-items: center;
@@ -408,21 +409,20 @@
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-  color: var(--gf-text-gold);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  background: linear-gradient(180deg, var(--gf-accent-red-hover) 0%, var(--gf-accent-red) 55%, #4a0909 100%);
-  border: 1px solid #a8802e;
-  border-radius: 9px;
+  color: #050d18;
+  background: linear-gradient(135deg, #d4f0ff 0%, #8dd6f5 40%, #4bbde8 100%);
+  border: 1px solid #8dd6f5;
+  border-radius: 10px;
   padding: 0.7rem 1.4rem;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 209, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 24px rgba(77, 189, 232, 0.35), 0 4px 16px rgba(0, 0, 0, 0.3);
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .gf-btn-cta:hover {
-  background: linear-gradient(180deg, #b02323 0%, var(--gf-accent-red-hover) 55%, #5a0e0e 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 209, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 18px rgba(158, 28, 28, 0.4);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #e4f6ff 0%, #a5e2fa 40%, #6cccf0 100%);
+  box-shadow: 0 0 36px rgba(77, 189, 232, 0.55), 0 6px 20px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
 }
 
 .gf-btn-cta:active { transform: translateY(0); }
@@ -442,8 +442,8 @@
 
 .gf-btn-copy:hover {
   border-color: var(--gf-border-gold);
-  background: rgba(200, 155, 60, 0.12);
-  box-shadow: 0 0 10px rgba(200, 155, 60, 0.25);
+  background: rgba(86, 200, 240, 0.12);
+  box-shadow: 0 0 10px rgba(86, 200, 240, 0.25);
 }
 
 /* ===== Badge de oficial conectado ===== */
@@ -484,7 +484,7 @@
   border: 1px solid var(--gf-border-gold-dim);
   border-radius: 16px;
   background: linear-gradient(180deg, var(--gf-bg-card) 0%, var(--gf-bg-panel) 100%);
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85), 0 24px 70px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 0 24px rgba(0, 10, 22, 0.55), 0 24px 70px rgba(0, 0, 0, 0.7);
   animation: gfSlideUp 0.25s ease;
 }
 
@@ -552,7 +552,7 @@
 .gf-table td {
   padding: 0.5rem 0.75rem;
   text-align: left;
-  border-bottom: 1px solid rgba(200, 155, 60, 0.14);
+  border-bottom: 1px solid rgba(86, 200, 240, 0.14);
 }
 
 .gf-table th { color: var(--gf-text-muted); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -627,8 +627,8 @@
   font-size: 0.74rem;
   line-height: 1.55;
   color: var(--gf-text-primary);
-  background: rgba(10, 12, 16, 0.96);
-  border: 1px solid rgba(200, 155, 60, 0.45);
+  background: rgba(2, 21, 46, 0.96);
+  border: 1px solid rgba(86, 200, 240, 0.45);
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   pointer-events: none;
@@ -652,10 +652,10 @@
   font-family: var(--gf-font-display);
   font-size: 0.82rem;
   color: var(--gf-text-gold);
-  background: rgba(10, 12, 16, 0.96);
+  background: rgba(2, 21, 46, 0.96);
   border: 1px solid var(--gf-border-gold);
   border-radius: 10px;
-  box-shadow: 0 0 24px rgba(200, 155, 60, 0.3), 0 10px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 24px rgba(86, 200, 240, 0.3), 0 10px 30px rgba(0, 0, 0, 0.6);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
